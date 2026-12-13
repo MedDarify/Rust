@@ -8,6 +8,7 @@ use console::{style, Term};
 use dialoguer::theme::ColorfulTheme;
 use dialoguer::{Input, Select};
 
+// ───────────────────────── Formatting helpers ─────────────────────────
 
 fn format_money(amount: u64) -> String {
     let digits = amount.to_string();
@@ -31,6 +32,7 @@ fn truncate(s: &str, max: usize) -> String {
     }
 }
 
+// ───────────────────────── Domain ─────────────────────────
 
 #[derive(Debug, Clone)]
 enum Transaction {
@@ -282,7 +284,7 @@ impl Bank {
         if from_id == to_id {
             return Err(BankError::SameAccountTransfer);
         }
-        if amount <= 0 {
+        if amount == 0 {
             return Err(BankError::InvalidAmount);
         }
         if !self.accounts.contains_key(&from_id) || !self.accounts.contains_key(&to_id) {
@@ -355,6 +357,7 @@ impl Bank {
     }
 }
 
+// ───────────────────────── Rendering ─────────────────────────
 
 fn header_cell(text: &str) -> Cell {
     Cell::new(text)
@@ -501,6 +504,7 @@ fn print_accounts_table(accounts: &[&Account], total: u64) {
     println!("{table}");
 }
 
+// ───────────────────────── Prompts ─────────────────────────
 
 fn pick_account(bank: &Bank, prompt: &str) -> dialoguer::Result<Option<u32>> {
     let accounts = bank.all_accounts();
@@ -573,6 +577,7 @@ fn pause(term: &Term) {
     let _ = term.read_key();
 }
 
+// ───────────────────────── Actions ─────────────────────────
 
 fn handle_create(bank: &mut Bank) -> dialoguer::Result<()> {
     print_section_header("CREATE NEW ACCOUNT");
@@ -679,6 +684,7 @@ fn handle_all_operations(bank: &Bank) {
     }
 }
 
+// ───────────────────────── Entry point ─────────────────────────
 
 fn run() -> dialoguer::Result<()> {
     let term = Term::stdout();
@@ -700,6 +706,7 @@ fn run() -> dialoguer::Result<()> {
             .interact()?;
 
         let action = Action::ALL[choice];
+
         match action {
             Action::Create => handle_create(&mut bank)?,
             Action::Deposit => handle_deposit(&mut bank)?,

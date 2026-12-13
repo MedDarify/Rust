@@ -1,0 +1,13 @@
+[package]
+name = "bank"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "system"
+path = "main.rs"
+
+[dependencies]
+comfy-table = "7"
+console = "0.16.8"
+dialoguer = "0.12.1"
