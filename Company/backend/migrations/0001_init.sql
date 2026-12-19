@@ -1,4 +1,3 @@
--- Initial schema: company roles.
 
 CREATE TABLE roles (
     id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
