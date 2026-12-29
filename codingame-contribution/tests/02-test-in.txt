@@ -1,0 +1,7 @@
+6
+new a
+borrow a r
+read r
+write a
+move a b
+read b

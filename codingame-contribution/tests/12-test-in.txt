@@ -1,0 +1,9 @@
+8
+new one
+move one two
+move two three
+borrow three r
+read r
+move three four
+read four
+move two five

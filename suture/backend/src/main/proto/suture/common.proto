@@ -1,0 +1,50 @@
+syntax = "proto3";
+package suture;
+option java_package = "app.suture.proto";
+option java_multiple_files = true;
+
+message Empty {}
+message Id { string id = 1; }
+
+// What a list may be asked for. A service reads the parts that make sense for the list.
+message Find {
+  string q = 1;
+  string status = 2;
+  string kind = 3;
+  string clinic_id = 4;
+  string staff_id = 5;
+  string patient_id = 6;
+  string payer = 7;
+  // Calendar days, such as 2026-12-27. "to" is part of the range.
+  string from = 8;
+  string to = 9;
+  int32 page = 10;
+}
+
+// Something that happened in one service and matters to another. It is sent again until it is taken.
+message Event {
+  string id = 1;
+  string topic = 2;
+  string body = 3;
+  string actor = 4;
+  string at = 5;
+}
+service Inbox {
+  rpc Take(Event) returns (Empty);
+}
+
+message Hit {
+  string kind = 1;
+  string id = 2;
+  string title = 3;
+  string note = 4;
+}
+message Hits { repeated Hit hits = 1; }
+
+// One bar, slice or point of a chart.
+message Slice {
+  string key = 1;
+  string label = 2;
+  double value = 3;
+  double other = 4;
+}

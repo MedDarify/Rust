@@ -1,0 +1,7 @@
+6
+new road
+borrow_mut road east
+write east
+borrow_mut road west
+write west
+read east

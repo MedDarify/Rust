@@ -1,0 +1,117 @@
+name: gloam
+
+services:
+    db:
+        image: postgres:17-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${POSTGRES_DB:-gloam}
+            POSTGRES_USER: ${POSTGRES_USER:-gloam}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        ports:
+            # This computer only, so the database is not open to the network.
+            - "127.0.0.1:${DB_PORT:-5438}:5432"
+        healthcheck:
+            test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+            interval: 3s
+            timeout: 5s
+            retries: 20
+        security_opt: [ "no-new-privileges:true" ]
+
+    # NestJS + TypeORM. One REST API, documented at /api/docs.
+    backend:
+        build: ./backend
+        image: gloam-backend:${IMAGE_TAG:-latest}
+        restart: unless-stopped
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            DATABASE_URL: postgres://${POSTGRES_USER:-gloam}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-gloam}
+            PORT: 4700
+            COOKIE_SECURE: ${COOKIE_SECURE:-false}
+            AGENT_TICK_SECONDS: ${AGENT_TICK_SECONDS:-30}
+            WORKSPACE_TIMEZONE: ${WORKSPACE_TIMEZONE:-UTC}
+            SAMPLE_PASSWORD: ${SAMPLE_PASSWORD:-}
+            ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+            OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT-http://jaeger:4318}
+        ports:
+            - "127.0.0.1:${BACKEND_PORT:-4700}:4700"
+        healthcheck:
+            test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:4700/api/health" ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            # The first start also writes the sample workspace.
+            start_period: 40s
+        read_only: true
+        cap_drop: [ ALL ]
+        security_opt: [ "no-new-privileges:true" ]
+
+    # Next.js. It passes /api/* on to the back end, so the browser sees one site.
+    frontend:
+        build:
+            context: ./frontend
+            args:
+                API_URL: http://backend:4700
+        image: gloam-frontend:${IMAGE_TAG:-latest}
+        restart: unless-stopped
+        depends_on:
+            backend:
+                condition: service_healthy
+        ports:
+            - "${FRONTEND_PORT:-3700}:3000"
+        healthcheck:
+            test: [ "CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1" ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            start_period: 10s
+        security_opt: [ "no-new-privileges:true" ]
+
+    # Shows the way of every request: from the web app through the API into the database.
+    jaeger:
+        image: jaegertracing/jaeger:2.11.0
+        restart: unless-stopped
+        environment:
+            MEMORY_MAX_TRACES: 5000
+        ports:
+            - "127.0.0.1:${JAEGER_PORT:-16689}:16686"
+        security_opt: [ "no-new-privileges:true" ]
+
+    # The pipeline. It starts only when you ask for it:  docker compose --profile ci up -d --build jenkins
+    jenkins:
+        profiles: [ ci ]
+        build: ./ci
+        image: gloam-jenkins
+        restart: unless-stopped
+        environment:
+            JENKINS_USER: ${JENKINS_USER:-admin}
+            JENKINS_PASSWORD: ${JENKINS_PASSWORD:-}
+            JENKINS_PORT: ${JENKINS_PORT:-8089}
+        ports:
+            # This computer only. Whoever controls this Jenkins controls Docker here.
+            - "127.0.0.1:${JENKINS_PORT:-8089}:8080"
+        volumes:
+            - jenkins_home:/var/jenkins_home
+            - .:/project:ro
+            - /var/run/docker.sock:/var/run/docker.sock
+        secrets: [ gloam_env ]
+        # The group that owns the Docker socket. 0 fits Docker Desktop, on Linux use:  stat -c %g /var/run/docker.sock
+        group_add: [ "${DOCKER_GID:-0}" ]
+        healthcheck:
+            test: [ "CMD-SHELL", "curl -sf http://127.0.0.1:8080/login >/dev/null || exit 1" ]
+            interval: 10s
+            timeout: 5s
+            retries: 12
+            start_period: 90s
+
+secrets:
+    gloam_env:
+        file: ./.env
+
+volumes:
+    db_data:
+    jenkins_home:

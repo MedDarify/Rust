@@ -1,0 +1,5 @@
+4
+new score
+borrow score old
+write score
+read old

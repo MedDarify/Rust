@@ -1,0 +1,4 @@
+/target
+# Saved company data (contains personal details)
+company_data.json
+company_data.json.tmp

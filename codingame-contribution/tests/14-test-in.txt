@@ -1,0 +1,8 @@
+7
+new egg
+borrow_mut egg hen
+borrow egg fox
+write fox
+move egg nest
+read egg
+read hen

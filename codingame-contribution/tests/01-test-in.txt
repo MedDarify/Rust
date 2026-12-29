@@ -1,0 +1,5 @@
+4
+new box
+write box
+move box crate
+read box

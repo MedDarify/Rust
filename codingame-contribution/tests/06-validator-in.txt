@@ -1,0 +1,8 @@
+7
+new wall
+write wall
+borrow_mut wall brush
+read brush
+write brush
+read wall
+read brush

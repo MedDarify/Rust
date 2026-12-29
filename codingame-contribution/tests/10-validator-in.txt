@@ -1,0 +1,7 @@
+6
+new ship
+borrow_mut ship crew
+write crew
+move ship ferry
+read ferry
+read crew

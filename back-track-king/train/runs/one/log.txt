@@ -1,0 +1,27 @@
+settings {"games": 1024, "turns": 16, "epochs": 2, "parts": 8, "lr": 0.00025, "clip": 0.2, "ent": 0.003, "gamma": 0.997, "lam": 0.95, "shape": 0.0025, "pool": 0.25, "warm": 8, "avg": 0.98, "check": 20, "seed": 1, "vlr": 0.001, "kl": 0.03}
+5 1.4min play 3.0s learn 14.1s value explained 0.47 entropy 6.64 kl -0.0000 clipped 0.00 turns 56 against old 0.519 (1)
+10 2.8min play 3.2s learn 15.0s value explained 0.68 entropy 6.31 kl 0.0135 clipped 0.18 turns 59 against old 0.493 (1)
+15 4.3min play 3.2s learn 15.0s value explained 0.72 entropy 5.33 kl 0.0115 clipped 0.15 turns 60 against old 0.540 (1)
+20 5.9min play 3.2s learn 15.0s value explained 0.73 entropy 4.97 kl 0.0136 clipped 0.17 turns 61 against old 0.718 (1)
+   CHECK 20: against the start 0.503   against the previous 0.561
+25 7.7min play 3.2s learn 15.1s value explained 0.75 entropy 4.47 kl 0.0106 clipped 0.14 turns 59 against old 0.857 (2)
+30 9.2min play 3.1s learn 13.7s value explained 0.75 entropy 4.43 kl 0.0108 clipped 0.15 turns 58 against old 0.886 (2)
+35 10.5min play 3.0s learn 13.4s value explained 0.75 entropy 4.18 kl 0.0103 clipped 0.14 turns 58 against old 0.914 (2)
+40 11.9min play 3.0s learn 13.4s value explained 0.73 entropy 4.08 kl 0.0108 clipped 0.15 turns 57 against old 0.929 (2)
+   CHECK 40: against the start 0.678   against the previous 0.637
+45 13.6min play 3.0s learn 13.7s value explained 0.77 entropy 3.93 kl 0.0109 clipped 0.14 turns 57 against old 0.926 (3)
+50 15.0min play 3.0s learn 13.4s value explained 0.75 entropy 3.87 kl 0.0102 clipped 0.13 turns 57 against old 0.960 (3)
+55 16.5min play 3.2s learn 15.1s value explained 0.75 entropy 3.90 kl 0.0115 clipped 0.15 turns 56 against old 0.956 (3)
+60 17.9min play 3.0s learn 13.6s value explained 0.76 entropy 3.73 kl 0.0111 clipped 0.14 turns 56 against old 0.964 (3)
+   CHECK 60: against the start 0.762   against the previous 0.674
+65 19.6min play 3.0s learn 13.4s value explained 0.76 entropy 3.86 kl 0.0125 clipped 0.16 turns 55 against old 0.916 (4)
+70 21.0min play 3.0s learn 13.7s value explained 0.72 entropy 4.08 kl 0.0103 clipped 0.14 turns 55 against old 0.955 (4)
+75 22.4min play 3.0s learn 13.4s value explained 0.76 entropy 4.29 kl 0.0111 clipped 0.14 turns 56 against old 0.956 (4)
+80 23.8min play 3.0s learn 13.4s value explained 0.74 entropy 4.22 kl 0.0115 clipped 0.15 turns 54 against old 0.927 (4)
+   CHECK 80: against the start 0.837   against the previous 0.638
+85 25.5min play 3.0s learn 13.6s value explained 0.77 entropy 4.25 kl 0.0099 clipped 0.13 turns 54 against old 0.940 (5)
+90 26.9min play 3.2s learn 13.9s value explained 0.76 entropy 4.10 kl 0.0114 clipped 0.15 turns 55 against old 0.915 (5)
+95 28.3min play 3.1s learn 13.6s value explained 0.76 entropy 4.09 kl 0.0118 clipped 0.15 turns 55 against old 0.916 (5)
+100 29.7min play 3.1s learn 13.5s value explained 0.75 entropy 4.18 kl 0.0125 clipped 0.16 turns 55 against old 0.963 (5)
+   CHECK 100: against the start 0.842   against the previous 0.603
+105 31.4min play 3.0s learn 13.4s value explained 0.78 entropy 4.08 kl 0.0113 clipped 0.14 turns 55 against old 0.893 (6)

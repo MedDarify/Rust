@@ -1,0 +1,15 @@
+14
+new hat
+new coat
+new shoe
+borrow hat h
+borrow_mut coat c
+move shoe boot
+read hat
+write c
+write boot
+read h
+write hat
+borrow coat d
+read c
+read d

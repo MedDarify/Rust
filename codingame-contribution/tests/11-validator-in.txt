@@ -1,0 +1,10 @@
+9
+new sky
+borrow sky a
+borrow_mut sky b
+write sky
+borrow_mut sky c
+read sky
+move sky air
+borrow_mut air d
+write air

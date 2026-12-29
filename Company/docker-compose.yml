@@ -46,6 +46,12 @@ services:
             DATABASE_URL: postgres://${POSTGRES_USER:-company}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-company}
             JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your .env file (at least 32 characters)}
             CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+            # Set to true when the site is served over HTTPS.
+            COOKIE_SECURE: ${COOKIE_SECURE:-false}
+            # Loads sample people, tasks and history once. Not for real use:
+            # every sample account shares DEMO_PASSWORD.
+            SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+            DEMO_PASSWORD: ${DEMO_PASSWORD:-}
         ports:
             - "${BACKEND_PORT:-8080}:8080"
         healthcheck:
@@ -69,7 +75,7 @@ services:
     frontend:
         build:
             context: ./frontend
-            dockerfile: Dockerfile
+            dockerfile: dockerfile
             args:
                 # Baked into the browser bundle at build time: this must be a URL the
                 # user's browser can reach (not the internal Docker hostname).

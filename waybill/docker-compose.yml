@@ -1,0 +1,163 @@
+name: waybill
+
+x-service: &service
+    image: ${BACKEND_IMAGE:-waybill-backend:latest}
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+        db: { condition: service_healthy }
+        rabbitmq: { condition: service_healthy }
+    mem_limit: 160m
+
+x-env: &env
+    RABBITMQ_URL: 'amqp://waybill:${RABBITMQ_PASSWORD:?Run "node ci/env.mjs" first}@rabbitmq:5672/'
+    SAMPLE_COMPANY: "${SAMPLE_COMPANY:-false}"
+    SAMPLE_PASSWORD: ${SAMPLE_PASSWORD:-}
+    COMPANY_TIMEZONE: ${COMPANY_TIMEZONE:-Africa/Casablanca}
+    # What every request did goes to Jaeger.
+    OTLP_ENDPOINT: ${OTLP_ENDPOINT-http://jaeger:4318}
+
+services:
+    db:
+        image: postgres:18-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: waybill
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "node ci/env.mjs" first}
+        ports: [ "127.0.0.1:${DB_PORT:-5437}:5432" ]
+        volumes: [ db:/var/lib/postgresql ]
+        configs: [ { source: databases, target: /docker-entrypoint-initdb.d/databases.sql } ]
+        healthcheck:
+            test: [ "CMD-SHELL", "psql -U waybill -d waybill_agents -c 'SELECT 1' >/dev/null" ]
+            interval: 5s
+            timeout: 3s
+            retries: 20
+            start_period: 30s
+            start_interval: 1s
+        mem_limit: 512m
+
+    # All services talk over this. Its own page shows every queue: http://localhost:15673
+    rabbitmq:
+        image: rabbitmq:4.2-management-alpine
+        restart: unless-stopped
+        hostname: rabbitmq
+        environment:
+            RABBITMQ_DEFAULT_USER: waybill
+            RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Run "node ci/env.mjs" first}
+        ports: [ "127.0.0.1:${RABBITMQ_PORT:-5673}:5672", "127.0.0.1:${RABBITMQ_PAGE_PORT:-15673}:15672" ]
+        volumes: [ rabbitmq:/var/lib/rabbitmq ]
+        healthcheck:
+            test: [ "CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity" ]
+            interval: 10s
+            timeout: 10s
+            retries: 12
+            start_period: 40s
+            start_interval: 3s
+        mem_limit: 512m
+
+    identity:
+        <<: *service
+        environment: { <<: *env, SERVICE: identity, DATABASE_URL: "postgres://waybill:${POSTGRES_PASSWORD}@db:5432/waybill_identity" }
+    freight:
+        <<: *service
+        environment: { <<: *env, SERVICE: freight, DATABASE_URL: "postgres://waybill:${POSTGRES_PASSWORD}@db:5432/waybill_freight" }
+    fleet:
+        <<: *service
+        environment: { <<: *env, SERVICE: fleet, DATABASE_URL: "postgres://waybill:${POSTGRES_PASSWORD}@db:5432/waybill_fleet" }
+    desk:
+        <<: *service
+        environment: { <<: *env, SERVICE: desk, DATABASE_URL: "postgres://waybill:${POSTGRES_PASSWORD}@db:5432/waybill_desk" }
+    agents:
+        <<: *service
+        environment: { <<: *env, SERVICE: agents, DATABASE_URL: "postgres://waybill:${POSTGRES_PASSWORD}@db:5432/waybill_agents" }
+
+    gateway:
+        <<: *service
+        environment:
+            <<: *env
+            SERVICE: gateway
+            PORT: 4600
+            COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+            TRACES_URL: "http://localhost:${JAEGER_PORT:-16688}"
+            QUEUES_URL: "http://localhost:${RABBITMQ_PAGE_PORT:-15673}"
+        # This computer only: people come in through the web app.
+        ports: [ "127.0.0.1:${API_PORT:-4600}:4600" ]
+        depends_on: { rabbitmq: { condition: service_healthy } }
+
+    web:
+        image: ${FRONTEND_IMAGE:-waybill-frontend:latest}
+        build: ./frontend
+        restart: unless-stopped
+        environment: { API_URL: "http://gateway:4600" }
+        ports: [ "${APP_PORT:-3600}:3600" ]
+        depends_on: [ gateway ]
+        mem_limit: 400m
+
+    jaeger:
+        image: jaegertracing/jaeger:2.11.0
+        restart: unless-stopped
+        ports: [ "127.0.0.1:${JAEGER_PORT:-16688}:16686", "127.0.0.1:${OTLP_PORT:-4319}:4318" ]
+        mem_limit: 300m
+
+    # The pipeline. Both start only when you ask for them:  docker compose --profile ci up -d --build jenkins sonarqube
+    jenkins:
+        profiles: [ ci ]
+        build: ./ci
+        image: waybill-jenkins
+        restart: unless-stopped
+        environment:
+            JENKINS_USER: ${JENKINS_USER:-admin}
+            JENKINS_PASSWORD: ${JENKINS_PASSWORD:-}
+            JENKINS_PORT: ${JENKINS_PORT:-8088}
+            SONAR_PORT: ${SONAR_PORT:-9002}
+            SONAR_PASSWORD: ${SONAR_PASSWORD:-}
+        # This computer only. Whoever controls this Jenkins controls Docker here.
+        ports: [ "127.0.0.1:${JENKINS_PORT:-8088}:8080" ]
+        volumes:
+            - jenkins:/var/jenkins_home
+            - .:/project:ro
+            - /var/run/docker.sock:/var/run/docker.sock
+        secrets: [ waybill_env ]
+        group_add: [ "${DOCKER_GID:-0}" ]
+        healthcheck:
+            test: [ "CMD-SHELL", "curl -sf http://127.0.0.1:8080/login >/dev/null || exit 1" ]
+            interval: 10s
+            timeout: 5s
+            retries: 12
+            start_period: 90s
+        mem_limit: 1200m
+
+    # Keeps its results in its own small database, which is fine for one team on one computer.
+    sonarqube:
+        profiles: [ ci ]
+        image: sonarqube:community
+        restart: unless-stopped
+        environment:
+            SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+            SONAR_WEB_JAVAOPTS: -Xmx512m
+            SONAR_CE_JAVAOPTS: -Xmx640m
+            SONAR_SEARCH_JAVAOPTS: -Xms512m -Xmx512m -XX:MaxDirectMemorySize=256m
+        ports: [ "127.0.0.1:${SONAR_PORT:-9002}:9000" ]
+        volumes: [ sonar_data:/opt/sonarqube/data, sonar_extensions:/opt/sonarqube/extensions ]
+        mem_limit: 2600m
+
+# Postgres runs this once, on its first start. Every service has a database of its own, and only talks to that one.
+configs:
+    databases:
+        content: |
+            CREATE DATABASE waybill_identity;
+            CREATE DATABASE waybill_freight;
+            CREATE DATABASE waybill_fleet;
+            CREATE DATABASE waybill_desk;
+            CREATE DATABASE waybill_agents;
+
+secrets:
+    waybill_env:
+        file: ./.env
+
+volumes:
+    db:
+    rabbitmq:
+    jenkins:
+    sonar_data:
+    sonar_extensions:

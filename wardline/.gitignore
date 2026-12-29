@@ -1,0 +1,8 @@
+.env
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+.DS_Store
+/backend/reports/
+/frontend/reports/

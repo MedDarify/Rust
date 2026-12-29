@@ -1,0 +1,13 @@
+[package]
+name = "back-track-king"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "btk"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+debug = 1
+panic = "abort"

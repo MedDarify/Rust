@@ -7,6 +7,9 @@ pub struct Config {
     pub jwt_secret: String,
     pub cors_origin: HeaderValue,
     pub port: u16,
+    pub cookie_secure: bool,
+    /// Set only when SEED_DEMO_DATA=true.
+    pub demo_password: Option<String>,
 }
 
 impl Config {
@@ -25,15 +28,31 @@ impl Config {
             .unwrap_or_else(|_| "8080".to_string())
             .parse()?;
 
+        let demo_password = if flag("SEED_DEMO_DATA") {
+            let password = required_env("DEMO_PASSWORD")?;
+            if password.len() < 8 {
+                return Err("DEMO_PASSWORD must be at least 8 characters long".into());
+            }
+            Some(password)
+        } else {
+            None
+        };
+
         Ok(Self {
             database_url,
             jwt_secret,
             cors_origin,
             port,
+            cookie_secure: flag("COOKIE_SECURE"),
+            demo_password,
         })
     }
 }
 
 fn required_env(name: &str) -> Result<String, Box<dyn Error>> {
     env::var(name).map_err(|_| format!("missing required environment variable: {name}").into())
+}
+
+fn flag(name: &str) -> bool {
+    env::var(name).is_ok_and(|value| matches!(value.trim(), "1" | "true" | "yes"))
 }

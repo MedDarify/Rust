@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * A bright ward in the morning: pale green light from the top left, white cards, one black
+ * bar to move around with. Green is a person being looked after, black is work that is done.
+ */
+:root {
+  --page: #eef2f0;
+  --page-a: #dcefe4;
+  --page-b: #f0eff6;
+  --sheet: #ffffff;
+  --well: #eef0f1;
+  --ink: #14171a;
+  --soft: #5c646b;
+  --line: #e6e9eb;
+  --bar: #14171a;
+  --bar-ink: #a9b0b6;
+  --brand: #0c7a4d;
+  --brand-soft: #e4f6ec;
+  --brand-line: #a4dfbf;
+  --glow-a: #7ddba4;
+  --glow-b: #0e8a57;
+  --warn: #ec9d2a;
+  --warn-soft: #fdf1dc;
+  --warn-ink: #7d4a00;
+  --bad: #e2483f;
+  --bad-soft: #fdeae8;
+  --bad-ink: #ab2a22;
+  --info: #3f7fd0;
+  --info-soft: #e6eff9;
+  --info-ink: #235897;
+  --good: #0a6b43;
+  --good-soft: #e4f6ec;
+  --quiet: #c9cfd3;
+
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--well);
+  --secondary-foreground: var(--ink);
+  --muted: #f5f6f7;
+  --muted-foreground: var(--soft);
+  --accent: var(--well);
+  --accent-foreground: var(--ink);
+  --destructive: #c0352d;
+  --border: var(--line);
+  --input: #d5dade;
+  --ring: #2aa870;
+  --radius: 0.875rem;
+  --lift: 0 1px 1px rgb(20 40 30 / 0.03), 0 8px 24px -14px rgb(20 40 30 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0c0f0e;
+  --page-a: #10221a;
+  --page-b: #12121a;
+  --sheet: #171b1a;
+  --well: #222827;
+  --ink: #eef2f0;
+  --soft: #9da7a3;
+  --line: #29302e;
+  --bar: #212726;
+  --bar-ink: #aab4b0;
+  --brand: #46d38c;
+  --brand-soft: #143325;
+  --brand-line: #246a48;
+  --glow-a: #46d38c;
+  --glow-b: #0f7048;
+  --warn: #eba63c;
+  --warn-soft: #362812;
+  --warn-ink: #f6cb83;
+  --bad: #ee655c;
+  --bad-soft: #3b1d1b;
+  --bad-ink: #ffa59e;
+  --info: #6aa3ea;
+  --info-soft: #17273a;
+  --info-ink: #a3c8f5;
+  --good: #6be0a6;
+  --good-soft: #143325;
+  --quiet: #414a47;
+
+  --primary-foreground: #101413;
+  --muted: #1d2221;
+  --destructive: #ff8b83;
+  --input: #38413e;
+  --ring: #46d38c;
+  --lift: 0 0 0 1px var(--line);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-onest);
+  --color-page: var(--page);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-bar: var(--bar);
+  --color-bar-ink: var(--bar-ink);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ink: var(--bad-ink);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-quiet: var(--quiet);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 7px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
+  --radius-xl: 20px;
+  --radius-2xl: 26px;
+
+  /* Aceternity's spotlight and ripple */
+  --animate-spotlight: spotlight 2s ease 0.4s 1 forwards;
+  --animate-cell-ripple: cell-ripple var(--duration, 200ms) ease-out none 1 var(--delay, 0ms);
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+  @keyframes cell-ripple {
+    0% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0.4;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply text-ink;
+    background: linear-gradient(135deg, var(--page-a), var(--page) 34%, var(--page) 62%, var(--page-b)) fixed;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility wide {
+  letter-spacing: -0.028em;
+}
+@utility figure {
+  font-variant-numeric: tabular-nums;
+}
+/* The big numbers. */
+@utility numeral {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+/* The soft shadow under a white card. In the dark it is a thin line. */
+@utility lift {
+  box-shadow: var(--lift);
+}
+/* The green light of the one thing that is happening now. White text on it needs the dark end. */
+@utility glow {
+  background: linear-gradient(170deg, var(--glow-a), var(--glow-b) 78%);
+}
+/* A deep green with light in one corner, for the few places that may be loud. */
+@utility deep {
+  background: radial-gradient(120% 140% at 92% 0%, #23b877, transparent 60%), linear-gradient(200deg, #0c8a56, #07492f 85%);
+  color: #fff;
+}
+@utility ring-focus {
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 55%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

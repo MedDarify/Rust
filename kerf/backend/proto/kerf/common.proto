@@ -1,0 +1,40 @@
+syntax = "proto3";
+package kerf;
+
+// Rules for every message in this folder:
+// - money is a whole number of cents,
+// - a moment is an ISO 8601 string in UTC, a day is "2026-12-26",
+// - a field marked "optional" is left out when there is nothing to say.
+
+message Empty {}
+
+message Id {
+  string id = 1;
+}
+
+// How many days back a report looks.
+message Range {
+  int32 days = 1;
+}
+
+message Text {
+  string text = 1;
+}
+
+// One hit of the search box.
+message Hit {
+  string kind = 1;
+  string id = 2;
+  string title = 3;
+  string note = 4;
+}
+
+message Hits {
+  repeated Hit hits = 1;
+}
+
+// One point of a chart with a single line or bar.
+message Point {
+  string label = 1;
+  double value = 2;
+}

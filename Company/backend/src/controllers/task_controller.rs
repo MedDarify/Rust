@@ -1,40 +1,56 @@
 use axum::{
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
     Json,
 };
 use uuid::Uuid;
 
 use crate::{
-    models::{CreateTask, Task},
+    core::{access::CurrentUser, error::AppResult, extract::Body},
+    models::{CreateTask, Task, TaskFilter, UpdateTask},
     services::task_service,
     state::AppState,
 };
 
-pub async fn list(State(state): State<AppState>) -> Result<Json<Vec<Task>>, StatusCode> {
-    task_service::list(&state.pool)
-        .await
-        .map(Json)
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+pub async fn list(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Query(filter): Query<TaskFilter>,
+) -> AppResult<Json<Vec<Task>>> {
+    Ok(Json(task_service::list(&state.pool, &user, filter).await?))
+}
+
+pub async fn get_by_id(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Path(id): Path<Uuid>,
+) -> AppResult<Json<Task>> {
+    Ok(Json(task_service::get_by_id(&state.pool, &user, id).await?))
 }
 
 pub async fn create(
     State(state): State<AppState>,
-    Json(payload): Json<CreateTask>,
-) -> Result<(StatusCode, Json<Task>), StatusCode> {
-    task_service::create(&state.pool, payload)
-        .await
-        .map(|t| (StatusCode::CREATED, Json(t)))
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+    user: CurrentUser,
+    Body(payload): Body<CreateTask>,
+) -> AppResult<(StatusCode, Json<Task>)> {
+    let created = task_service::create(&state.pool, &user, payload).await?;
+    Ok((StatusCode::CREATED, Json(created)))
+}
+
+pub async fn update(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Path(id): Path<Uuid>,
+    Body(payload): Body<UpdateTask>,
+) -> AppResult<Json<Task>> {
+    Ok(Json(task_service::update(&state.pool, &user, id, payload).await?))
 }
 
 pub async fn delete(
     State(state): State<AppState>,
+    user: CurrentUser,
     Path(id): Path<Uuid>,
-) -> Result<StatusCode, StatusCode> {
-    match task_service::delete(&state.pool, id).await {
-        Ok(true) => Ok(StatusCode::NO_CONTENT),
-        Ok(false) => Err(StatusCode::NOT_FOUND),
-        Err(_) => Err(StatusCode::INTERNAL_SERVER_ERROR),
-    }
+) -> AppResult<StatusCode> {
+    task_service::delete(&state.pool, &user, id).await?;
+    Ok(StatusCode::NO_CONTENT)
 }

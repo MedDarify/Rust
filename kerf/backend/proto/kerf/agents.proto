@@ -1,0 +1,88 @@
+syntax = "proto3";
+package kerf.agents;
+
+import "kerf/common.proto";
+
+// Rules that look at the other services and suggest what to do. A person decides.
+service Agents {
+  rpc ListSuggestions(SuggestionQuery) returns (SuggestionList);
+  rpc GetSuggestion(kerf.Id) returns (Suggestion);
+  rpc Decide(DecideRequest) returns (Suggestion);
+  rpc ListAgents(kerf.Empty) returns (AgentList);
+  rpc SaveAgent(SaveAgentRequest) returns (Agent);
+  // Looks at everything now instead of at the next round.
+  rpc Look(kerf.Empty) returns (SuggestionList);
+  rpc Ask(kerf.Text) returns (Answer);
+}
+
+message Suggestion {
+  string id = 1;
+  // SCHEDULER, BUYER, QUALITY, MAINTENANCE or ESTIMATOR
+  string agent = 2;
+  string title = 3;
+  string reason = 4;
+  // What pressing "Approve" does, in one sentence.
+  string effect = 5;
+  repeated Fact facts = 6;
+  // PENDING, DONE, REJECTED, EXPIRED or FAILED
+  string status = 7;
+  string created_at = 8;
+  optional string decided_at = 9;
+  optional string decided_by = 10;
+  optional string note = 11;
+  // The page it is about, such as "inventory/<id>".
+  string target = 12;
+  // Cents at stake, when that can be said.
+  optional int64 amount = 13;
+  bool automatic = 14;
+}
+
+message Fact {
+  string label = 1;
+  string value = 2;
+}
+
+message SuggestionQuery {
+  // PENDING, or DECIDED for everything else.
+  string status = 1;
+  string agent = 2;
+}
+
+message SuggestionList {
+  repeated Suggestion suggestions = 1;
+}
+
+message DecideRequest {
+  string id = 1;
+  bool approve = 2;
+  string reason = 3;
+}
+
+message Agent {
+  string kind = 1;
+  bool enabled = 2;
+  // May act without a person, up to the limit.
+  bool automatic = 3;
+  int64 limit = 4;
+  int32 pending = 5;
+  int32 approved = 6;
+  int32 rejected = 7;
+  optional string last_look = 8;
+}
+
+message AgentList {
+  repeated Agent agents = 1;
+}
+
+message SaveAgentRequest {
+  string kind = 1;
+  bool enabled = 2;
+  bool automatic = 3;
+  int64 limit = 4;
+}
+
+message Answer {
+  string text = 1;
+  repeated kerf.Hit links = 2;
+  repeated kerf.Point figures = 3;
+}

@@ -1,0 +1,340 @@
+syntax = "proto3";
+package kerf.supply;
+
+import "kerf/common.proto";
+
+// Everything that lies on a shelf, and everyone it is bought from.
+service Supply {
+  rpc ListItems(ItemQuery) returns (ItemPage);
+  rpc GetItem(kerf.Id) returns (ItemDetail);
+  rpc SaveItem(SaveItemRequest) returns (Item);
+  rpc AdjustStock(AdjustRequest) returns (Item);
+  rpc ListLots(LotQuery) returns (LotList);
+  rpc SetLotStatus(SetLotStatusRequest) returns (Lot);
+  rpc ListMovements(MovementQuery) returns (MovementPage);
+
+  rpc ListSuppliers(kerf.Empty) returns (SupplierList);
+  rpc GetSupplier(kerf.Id) returns (SupplierDetail);
+  rpc SaveSupplier(Supplier) returns (Supplier);
+  rpc ListPurchaseOrders(PurchaseOrderQuery) returns (PurchaseOrderList);
+  rpc GetPurchaseOrder(kerf.Id) returns (PurchaseOrder);
+  rpc CreatePurchaseOrder(CreatePurchaseOrderRequest) returns (PurchaseOrder);
+  rpc MovePurchaseOrder(MovePurchaseOrderRequest) returns (PurchaseOrder);
+  rpc ReceivePurchaseOrder(ReceiveRequest) returns (PurchaseOrder);
+
+  // Called by production. "ref" is the number of the work order. Calling twice changes nothing.
+  rpc GetNeeds(BuildRequest) returns (NeedList);
+  rpc Reserve(BuildRequest) returns (NeedList);
+  rpc Release(Ref) returns (kerf.Empty);
+  rpc Issue(Ref) returns (Issued);
+  rpc Produce(ProduceRequest) returns (kerf.Empty);
+  // Called by sales. Takes every line or none.
+  rpc Ship(ShipRequest) returns (kerf.Empty);
+  rpc Unship(Ref) returns (kerf.Empty);
+
+  rpc GetSummary(kerf.Empty) returns (SupplySummary);
+  rpc GetAnalytics(kerf.Range) returns (SupplyAnalytics);
+  rpc Search(kerf.Text) returns (kerf.Hits);
+}
+
+message Item {
+  string id = 1;
+  string sku = 2;
+  string name = 3;
+  // RAW, PART, CONSUMABLE or FINISHED
+  string kind = 4;
+  string unit = 5;
+  int64 cost = 6;
+  double on_hand = 7;
+  double reserved = 8;
+  double on_order = 9;
+  double reorder_at = 10;
+  double reorder_qty = 11;
+  string bin = 12;
+  optional string supplier_id = 13;
+  optional string supplier = 14;
+  int32 lead_days = 15;
+  // OK, LOW or OUT
+  string level = 16;
+  // How long the free stock lasts at the pace of the last 60 days.
+  optional int32 days_left = 17;
+  // In lots that quality put on hold.
+  double held = 18;
+}
+
+message ItemQuery {
+  string q = 1;
+  string kind = 2;
+  string level = 3;
+  int32 page = 4;
+}
+
+message ItemPage {
+  repeated Item items = 1;
+  int32 total = 2;
+  int64 value = 3;
+  int32 low = 4;
+}
+
+message BomLine {
+  string item_id = 1;
+  string sku = 2;
+  string name = 3;
+  string unit = 4;
+  double qty = 5;
+}
+
+message ItemDetail {
+  Item item = 1;
+  repeated Lot lots = 2;
+  repeated Movement movements = 3;
+  repeated BomLine made_of = 4;
+  repeated BomLine used_in = 5;
+  // The stock at the end of each of the last 90 days.
+  repeated kerf.Point balance = 6;
+  repeated PurchaseOrder orders = 7;
+}
+
+message SaveItemRequest {
+  // Empty for a new item.
+  string id = 1;
+  string sku = 2;
+  string name = 3;
+  string kind = 4;
+  string unit = 5;
+  int64 cost = 6;
+  double reorder_at = 7;
+  double reorder_qty = 8;
+  string bin = 9;
+  optional string supplier_id = 10;
+}
+
+message AdjustRequest {
+  string id = 1;
+  // What was really counted on the shelf.
+  double counted = 2;
+  string reason = 3;
+}
+
+message Lot {
+  string id = 1;
+  string code = 2;
+  string item_id = 3;
+  string sku = 4;
+  string item_name = 5;
+  string unit = 6;
+  double qty = 7;
+  double received = 8;
+  string received_at = 9;
+  // OK or HOLD
+  string status = 10;
+  string source = 11;
+}
+
+message LotQuery {
+  string q = 1;
+  string status = 2;
+}
+
+message LotList {
+  repeated Lot lots = 1;
+}
+
+message SetLotStatusRequest {
+  string id = 1;
+  string status = 2;
+  string reason = 3;
+}
+
+message Movement {
+  string id = 1;
+  string at = 2;
+  string item_id = 3;
+  string sku = 4;
+  string item_name = 5;
+  string unit = 6;
+  // RECEIVE, ISSUE, PRODUCE, SHIP, RETURN or ADJUST
+  string kind = 7;
+  double qty = 8;
+  double balance = 9;
+  string ref = 10;
+  string actor = 11;
+}
+
+message MovementQuery {
+  string q = 1;
+  string kind = 2;
+  int32 page = 3;
+}
+
+message MovementPage {
+  repeated Movement movements = 1;
+  int32 total = 2;
+}
+
+message Supplier {
+  string id = 1;
+  string name = 2;
+  string contact = 3;
+  string email = 4;
+  string city = 5;
+  int32 lead_days = 6;
+  double on_time = 7;
+  int32 open_orders = 8;
+  int64 spent = 9;
+}
+
+message SupplierList {
+  repeated Supplier suppliers = 1;
+}
+
+message SupplierDetail {
+  Supplier supplier = 1;
+  repeated Item items = 2;
+  repeated PurchaseOrder orders = 3;
+}
+
+message PurchaseLine {
+  string id = 1;
+  string item_id = 2;
+  string sku = 3;
+  string name = 4;
+  string unit = 5;
+  double qty = 6;
+  double received = 7;
+  int64 price = 8;
+}
+
+message PurchaseOrder {
+  string id = 1;
+  string number = 2;
+  string supplier_id = 3;
+  string supplier = 4;
+  // DRAFT, SENT, PARTIAL, RECEIVED or CANCELLED
+  string status = 5;
+  string created_at = 6;
+  string expected = 7;
+  optional string received_at = 8;
+  string created_by = 9;
+  int64 total = 10;
+  repeated PurchaseLine lines = 11;
+  bool late = 12;
+}
+
+message PurchaseOrderQuery {
+  string status = 1;
+  string q = 2;
+}
+
+message PurchaseOrderList {
+  repeated PurchaseOrder orders = 1;
+}
+
+message NewPurchaseLine {
+  string item_id = 1;
+  double qty = 2;
+}
+
+message CreatePurchaseOrderRequest {
+  string supplier_id = 1;
+  repeated NewPurchaseLine lines = 2;
+  // Sends it right away instead of keeping a draft.
+  bool send = 3;
+  // The same key never makes two orders.
+  optional string key = 4;
+}
+
+message MovePurchaseOrderRequest {
+  string id = 1;
+  // SEND or CANCEL
+  string action = 2;
+}
+
+message ReceivedLine {
+  string line_id = 1;
+  double qty = 2;
+}
+
+message ReceiveRequest {
+  string id = 1;
+  repeated ReceivedLine lines = 2;
+}
+
+message BuildRequest {
+  string ref = 1;
+  string sku = 2;
+  int32 qty = 3;
+}
+
+message Need {
+  string item_id = 1;
+  string sku = 2;
+  string name = 3;
+  string unit = 4;
+  double need = 5;
+  double reserved = 6;
+  double issued = 7;
+  double available = 8;
+  int64 cost = 9;
+}
+
+message NeedList {
+  repeated Need needs = 1;
+}
+
+message Ref {
+  string ref = 1;
+}
+
+message Issued {
+  int64 cost = 1;
+}
+
+message ProduceRequest {
+  string ref = 1;
+  string sku = 2;
+  int32 qty = 3;
+}
+
+message ShipLine {
+  string sku = 1;
+  int32 qty = 2;
+}
+
+message ShipRequest {
+  string ref = 1;
+  repeated ShipLine lines = 2;
+}
+
+message SupplySummary {
+  int64 value = 1;
+  int32 low = 2;
+  int32 out = 3;
+  int32 open_purchase_orders = 4;
+  int32 late_purchase_orders = 5;
+  repeated Item shortest = 6;
+}
+
+message SupplyAnalytics {
+  repeated StockValue value = 1;
+  repeated kerf.Point spend = 2;
+  repeated SupplierScore suppliers = 3;
+  double turns = 4;
+  int64 value_now = 5;
+  int64 value_before = 6;
+}
+
+message StockValue {
+  string label = 1;
+  int64 raw = 2;
+  int64 part = 3;
+  int64 consumable = 4;
+  int64 finished = 5;
+}
+
+message SupplierScore {
+  string name = 1;
+  double on_time = 2;
+  double lead_days = 3;
+  int64 spend = 4;
+}

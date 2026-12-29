@@ -1,0 +1,240 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * A clean machine hall: warm off-white walls, white sheets, charcoal steel, and one lime
+ * light for what moves. Lime is a light to stand behind dark text, never a text color on white.
+ */
+:root {
+  --page: #f4f4ed;
+  --page-a: #f8f9ee;
+  --page-b: #eeefe6;
+  --sheet: #ffffff;
+  --well: #f0f0e9;
+  --ink: #1b1b17;
+  --soft: #62625a;
+  --line: #e8e8df;
+  --bar: #1b1b17;
+  --bar-ink: #b4b4a8;
+  --lime: #c9f235;
+  --lime-deep: #a5cf0c;
+  --brand: #4d6900;
+  --brand-soft: #eff8cd;
+  --brand-line: #cfe586;
+  --warn: #ea9a1f;
+  --warn-soft: #fdf1da;
+  --warn-ink: #7d4a00;
+  --bad: #dd463c;
+  --bad-soft: #fdeae7;
+  --bad-ink: #a92b21;
+  --info: #2f8f9d;
+  --info-soft: #e2f2f4;
+  --info-ink: #17626d;
+  --good: #3f6200;
+  --good-soft: #eff8cd;
+  --quiet: #cfcfc3;
+  /* Chart colors, checked for color blindness against the white sheet. */
+  --c1: #7d9f00;
+  --c2: #2f6db5;
+  --c3: #d9791a;
+  --c4: #8a55b8;
+
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--well);
+  --secondary-foreground: var(--ink);
+  --muted: #f7f7f2;
+  --muted-foreground: var(--soft);
+  --accent: var(--well);
+  --accent-foreground: var(--ink);
+  --destructive: #c0352b;
+  --border: var(--line);
+  --input: #dadacf;
+  --ring: #8fb400;
+  --radius: 0.875rem;
+  --lift: 0 1px 1px rgb(40 40 20 / 0.03), 0 10px 26px -18px rgb(40 40 20 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --page: #121210;
+  --page-a: #181a10;
+  --page-b: #121210;
+  --sheet: #1e1e1a;
+  --well: #2a2a25;
+  --ink: #f2f2ea;
+  --soft: #a8a89c;
+  --line: #32322c;
+  --bar: #2a2a25;
+  --bar-ink: #b4b4a8;
+  --brand: #c9f235;
+  --brand-soft: #2b3311;
+  --brand-line: #55691a;
+  --warn: #e9a63f;
+  --warn-soft: #382a12;
+  --warn-ink: #f6cb83;
+  --bad: #ec665c;
+  --bad-soft: #3d1f1b;
+  --bad-ink: #ffa89f;
+  --info: #55b3c0;
+  --info-soft: #153238;
+  --info-ink: #9adbe4;
+  --good: #c3e65a;
+  --good-soft: #2b3311;
+  --quiet: #4b4b43;
+  --c1: #8bae0c;
+  --c2: #4a86d6;
+  --c3: #c9731c;
+  --c4: #9a68cc;
+
+  --primary-foreground: #14140f;
+  --muted: #24241f;
+  --destructive: #ff8b80;
+  --input: #42423a;
+  --ring: #c9f235;
+  --lift: 0 0 0 1px var(--line);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-onest);
+  --color-page: var(--page);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-bar: var(--bar);
+  --color-bar-ink: var(--bar-ink);
+  --color-lime: var(--lime);
+  --color-lime-deep: var(--lime-deep);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ink: var(--bad-ink);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-quiet: var(--quiet);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 7px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
+  --radius-xl: 20px;
+  --radius-2xl: 26px;
+
+  /* Aceternity's spotlight */
+  --animate-spotlight: spotlight 2s ease 0.4s 1 forwards;
+  --animate-blink: blink 2s ease-in-out infinite;
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply text-ink;
+    background: linear-gradient(180deg, var(--page-a), var(--page) 40%, var(--page-b)) fixed;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility wide {
+  letter-spacing: -0.028em;
+}
+/* Numbers in text. Onest spaces its equally wide digits so far apart that "11" reads as "1 1", so they stay natural. */
+@utility figure {
+  font-variant-numeric: normal;
+}
+/* The big numbers. */
+@utility numeral {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+/* The soft shadow under a white card. In the dark it is a thin line. */
+@utility lift {
+  box-shadow: var(--lift);
+}
+/* Charcoal with lime light falling in from one corner. For the one loud card of a page. */
+@utility deep {
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgb(201 242 53 / 0.62), rgb(150 185 30 / 0.28) 38%, transparent 72%), #1d1d18;
+  color: #fff;
+}
+/* The slanted lines of a scrapped or blocked thing. */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, rgb(0 0 0 / 0.09) 0 5px, transparent 5px 10px);
+}
+@utility ring-focus {
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 55%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

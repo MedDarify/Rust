@@ -1,0 +1,131 @@
+// Source → checks → API tests → images → smoke test → deploy (only when asked).
+// Every step runs in Docker, so Jenkins itself needs no Node.js.
+pipeline {
+    agent any
+
+    parameters {
+        booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Also start the new version on this computer.')
+    }
+
+    options {
+        timestamps()
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
+    environment {
+        IMAGE_TAG = "${BUILD_NUMBER}"
+        CI_NAME = "wardline-ci-${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Source') {
+            steps {
+                script {
+                    if (fileExists('/project/Jenkinsfile')) {
+                        // The job in ci/jenkins.yaml: the folder on this computer, without .env and build output.
+                        sh 'rm -rf wardline && mkdir wardline && tar -C /project --exclude=./.env --exclude=node_modules --exclude=.next --exclude=dist --exclude=./backend/reports --exclude=./frontend/reports -cf - . | tar -C wardline -xf -'
+                    } else {
+                        checkout scm
+                    }
+                    env.APP = fileExists('wardline/docker-compose.yml') ? 'wardline' : '.'
+                }
+            }
+        }
+
+        stage('Checks') {
+            parallel {
+                stage('Backend') {
+                    steps {
+                        dir("${env.APP}/backend") {
+                            sh 'docker build --target check -t wardline-backend-check:$IMAGE_TAG .'
+                            sh 'docker run --name $CI_NAME-back wardline-backend-check:$IMAGE_TAG'
+                        }
+                    }
+                    post { always { dir("${env.APP}/backend") { sh 'docker cp $CI_NAME-back:/app/reports . || true'; junit testResults: 'reports/unit.xml', allowEmptyResults: true } } }
+                }
+                stage('Frontend') {
+                    steps {
+                        dir("${env.APP}/frontend") {
+                            sh 'docker build --target check -t wardline-frontend-check:$IMAGE_TAG .'
+                            sh 'docker run --name $CI_NAME-front wardline-frontend-check:$IMAGE_TAG'
+                        }
+                    }
+                    post { always { dir("${env.APP}/frontend") { sh 'docker cp $CI_NAME-front:/app/reports . || true'; junit testResults: 'reports/unit.xml', allowEmptyResults: true } } }
+                }
+            }
+        }
+
+        stage('API tests') {
+            steps {
+                dir("${env.APP}/backend") {
+                    // The real server against a real PostgreSQL that lives in memory and is thrown away.
+                    sh '''
+                        docker network create $CI_NAME-net
+                        docker run -d --name $CI_NAME-db --network $CI_NAME-net --network-alias db --tmpfs /var/lib/postgresql/data \
+                            -e POSTGRES_PASSWORD=ci -e POSTGRES_DB=wardline postgres:17-alpine
+                        for i in $(seq 30); do docker exec $CI_NAME-db pg_isready -h 127.0.0.1 -q && break; sleep 1; done
+                        docker run --name $CI_NAME-api --network $CI_NAME-net -e DATABASE_URL=postgres://postgres:ci@db:5432/wardline \
+                            wardline-backend-check:$IMAGE_TAG npm run test:api
+                    '''
+                }
+            }
+            post { always { dir("${env.APP}/backend") { sh 'docker cp $CI_NAME-api:/app/reports . || true'; junit testResults: 'reports/api.xml', allowEmptyResults: true } } }
+        }
+
+        stage('Images') {
+            steps {
+                dir(env.APP) { sh 'POSTGRES_PASSWORD=unused docker compose build backend frontend' }
+            }
+        }
+
+        stage('Smoke test') {
+            steps {
+                dir(env.APP) {
+                    // The whole app once more under another name, on free ports and with an empty database.
+                    sh '''
+                        export POSTGRES_PASSWORD=smoke DEMO_PASSWORD=smoke-test-only DB_PORT=0 BACKEND_PORT=0 FRONTEND_PORT=0
+                        docker compose -p $CI_NAME up -d --no-build --wait db backend frontend
+                        docker compose -p $CI_NAME exec -T backend node --input-type=module - < ci/smoke.mjs
+                    '''
+                }
+            }
+            post {
+                failure { dir(env.APP) { sh 'POSTGRES_PASSWORD=smoke docker compose -p $CI_NAME logs --tail 60 || true' } }
+                always { dir(env.APP) { sh 'POSTGRES_PASSWORD=smoke docker compose -p $CI_NAME down -v || true' } }
+            }
+        }
+
+        stage('Deploy') {
+            when { expression { params.DEPLOY } }
+            steps {
+                dir(env.APP) {
+                    withCredentials([file(credentialsId: 'wardline-env', variable: 'ENV_FILE')]) {
+                        sh '''
+                            docker compose -p wardline --env-file "$ENV_FILE" up -d --no-build --wait db backend frontend
+                            docker tag wardline-backend:$IMAGE_TAG wardline-backend:latest
+                            docker tag wardline-frontend:$IMAGE_TAG wardline-frontend:latest
+                        '''
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            // Only what this build made.
+            sh '''
+                docker rm -fv $CI_NAME-back $CI_NAME-front $CI_NAME-api $CI_NAME-db >/dev/null 2>&1 || true
+                docker network rm $CI_NAME-net >/dev/null 2>&1 || true
+                docker image rm wardline-backend-check:$IMAGE_TAG wardline-frontend-check:$IMAGE_TAG >/dev/null 2>&1 || true
+            '''
+            script {
+                // A version that runs keeps its image, so an older one can be started again.
+                if (!params.DEPLOY) sh 'docker image rm wardline-backend:$IMAGE_TAG wardline-frontend:$IMAGE_TAG >/dev/null 2>&1 || true'
+            }
+        }
+    }
+}

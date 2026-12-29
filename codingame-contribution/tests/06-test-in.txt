@@ -1,0 +1,6 @@
+5
+new page
+borrow_mut page pen
+write pen
+read page
+write pen

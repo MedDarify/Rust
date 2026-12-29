@@ -1,0 +1,43 @@
+# Read by the Configuration as Code plugin on every start.
+jenkins:
+  systemMessage: "Wardline pipeline. Open the job “wardline” and press Build with Parameters."
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_USER}"
+          password: "${JENKINS_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - file:
+              scope: GLOBAL
+              id: "wardline-env"
+              description: "The .env file, for the deploy step"
+              fileName: ".env"
+              secretBytes: "${readFileBase64:/run/secrets/wardline_env}"
+
+unclassified:
+  location:
+    url: "http://localhost:${JENKINS_PORT}/"
+
+jobs:
+  - script: |
+      pipelineJob('wardline') {
+        description('Checks, builds and (when you ask for it) deploys the folder on this computer, also what is not committed yet.')
+        parameters { booleanParam('DEPLOY', false, 'Also start the new version on this computer.') }
+        logRotator { numToKeep(20) }
+        definition {
+          cps {
+            // The Jenkinsfile is read again for every build, so a change to it counts at once.
+            script("def file = node { readFile('/project/Jenkinsfile') }\nevaluate(file)")
+            sandbox()
+          }
+        }
+      }

@@ -6,46 +6,50 @@ use axum::{
 use uuid::Uuid;
 
 use crate::{
-    models::{Company, CreateCompany},
+    core::{access::CurrentUser, error::AppResult, extract::Body},
+    models::{Company, CreateCompany, UpdateCompany},
     services::company_service,
     state::AppState,
 };
 
-pub async fn list(State(state): State<AppState>) -> Result<Json<Vec<Company>>, StatusCode> {
-    company_service::list(&state.pool)
-        .await
-        .map(Json)
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+pub async fn list(
+    State(state): State<AppState>,
+    user: CurrentUser,
+) -> AppResult<Json<Vec<Company>>> {
+    Ok(Json(company_service::list(&state.pool, &user).await?))
 }
 
 pub async fn get_by_id(
     State(state): State<AppState>,
+    user: CurrentUser,
     Path(id): Path<Uuid>,
-) -> Result<Json<Company>, StatusCode> {
-    match company_service::get_by_id(&state.pool, id).await {
-        Ok(Some(company)) => Ok(Json(company)),
-        Ok(None) => Err(StatusCode::NOT_FOUND),
-        Err(_) => Err(StatusCode::INTERNAL_SERVER_ERROR),
-    }
+) -> AppResult<Json<Company>> {
+    Ok(Json(company_service::get_by_id(&state.pool, &user, id).await?))
 }
 
 pub async fn create(
     State(state): State<AppState>,
-    Json(payload): Json<CreateCompany>,
-) -> Result<(StatusCode, Json<Company>), StatusCode> {
-    company_service::create(&state.pool, payload)
-        .await
-        .map(|company| (StatusCode::CREATED, Json(company)))
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+    user: CurrentUser,
+    Body(payload): Body<CreateCompany>,
+) -> AppResult<(StatusCode, Json<Company>)> {
+    let created = company_service::create(&state.pool, &user, payload).await?;
+    Ok((StatusCode::CREATED, Json(created)))
+}
+
+pub async fn update(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Path(id): Path<Uuid>,
+    Body(payload): Body<UpdateCompany>,
+) -> AppResult<Json<Company>> {
+    Ok(Json(company_service::update(&state.pool, &user, id, payload).await?))
 }
 
 pub async fn delete(
     State(state): State<AppState>,
+    user: CurrentUser,
     Path(id): Path<Uuid>,
-) -> Result<StatusCode, StatusCode> {
-    match company_service::delete(&state.pool, id).await {
-        Ok(true) => Ok(StatusCode::NO_CONTENT),
-        Ok(false) => Err(StatusCode::NOT_FOUND),
-        Err(_) => Err(StatusCode::INTERNAL_SERVER_ERROR),
-    }
+) -> AppResult<StatusCode> {
+    company_service::delete(&state.pool, &user, id).await?;
+    Ok(StatusCode::NO_CONTENT)
 }

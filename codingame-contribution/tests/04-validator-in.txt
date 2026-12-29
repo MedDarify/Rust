@@ -1,0 +1,12 @@
+11
+new map
+borrow map p
+borrow map q
+borrow map s
+read s
+read map
+read q
+read p
+write map
+borrow map t
+read t

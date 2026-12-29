@@ -1,0 +1,254 @@
+syntax = "proto3";
+package kerf.sales;
+
+import "kerf/common.proto";
+
+// Customers, quotes, orders and the money they bring.
+service Sales {
+  rpc ListCustomers(kerf.Empty) returns (CustomerList);
+  rpc GetCustomer(kerf.Id) returns (CustomerDetail);
+  rpc SaveCustomer(Customer) returns (Customer);
+  rpc ListProducts(kerf.Empty) returns (ProductList);
+  rpc SetPrice(Product) returns (Product);
+
+  rpc ListQuotes(QuoteQuery) returns (QuoteList);
+  rpc GetQuote(kerf.Id) returns (Quote);
+  rpc SaveQuote(SaveQuoteRequest) returns (Quote);
+  rpc MoveQuote(MoveQuoteRequest) returns (Quote);
+
+  rpc ListOrders(OrderQuery) returns (OrderPage);
+  rpc GetOrder(kerf.Id) returns (Order);
+  // Asks production for a work order per line.
+  rpc PlanOrder(kerf.Id) returns (Order);
+  // Takes the parts from stock, then writes the invoice. Puts them back when that fails.
+  rpc ShipOrder(kerf.Id) returns (Order);
+  rpc CancelOrder(kerf.Id) returns (Order);
+  // Production tells what became of a work order.
+  rpc NoteWorkOrder(WorkOrderNote) returns (kerf.Empty);
+
+  rpc ListInvoices(InvoiceQuery) returns (InvoiceList);
+  rpc GetInvoice(kerf.Id) returns (Invoice);
+  rpc RecordPayment(PaymentRequest) returns (Invoice);
+  rpc ListPayments(kerf.Empty) returns (PaymentList);
+  rpc GetPrices(LineIds) returns (PriceList);
+
+  rpc GetSummary(kerf.Empty) returns (SalesSummary);
+  rpc GetAnalytics(kerf.Range) returns (SalesAnalytics);
+  rpc Search(kerf.Text) returns (kerf.Hits);
+}
+
+message Customer {
+  string id = 1;
+  string name = 2;
+  string contact = 3;
+  string email = 4;
+  string city = 5;
+  // Days until an invoice is due.
+  int32 terms = 6;
+  int32 open_orders = 7;
+  int64 revenue = 8;
+  int64 owed = 9;
+}
+
+message CustomerList {
+  repeated Customer customers = 1;
+}
+
+message CustomerDetail {
+  Customer customer = 1;
+  repeated Order orders = 2;
+  repeated Quote quotes = 3;
+  repeated Invoice invoices = 4;
+}
+
+message Product {
+  string sku = 1;
+  string name = 2;
+  int64 price = 3;
+}
+
+message ProductList {
+  repeated Product products = 1;
+}
+
+message Line {
+  string id = 1;
+  string sku = 2;
+  string name = 3;
+  int32 qty = 4;
+  int64 price = 5;
+  optional string work_order_id = 6;
+  optional string work_order = 7;
+  // PLANNED, RUNNING, HOLD, DONE or CANCELLED, as production last said.
+  optional string work_status = 8;
+}
+
+message Quote {
+  string id = 1;
+  string number = 2;
+  string customer_id = 3;
+  string customer = 4;
+  // DRAFT, SENT, WON, LOST or EXPIRED
+  string status = 5;
+  string created_at = 6;
+  string valid_until = 7;
+  string wanted = 8;
+  int64 total = 9;
+  repeated Line lines = 10;
+  optional string order_id = 11;
+  string note = 12;
+}
+
+message QuoteQuery {
+  string status = 1;
+}
+
+message QuoteList {
+  repeated Quote quotes = 1;
+}
+
+message NewLine {
+  string sku = 1;
+  int32 qty = 2;
+  int64 price = 3;
+}
+
+message SaveQuoteRequest {
+  // Empty for a new quote. Only a draft can be changed.
+  string id = 1;
+  string customer_id = 2;
+  string valid_until = 3;
+  string wanted = 4;
+  string note = 5;
+  repeated NewLine lines = 6;
+}
+
+message MoveQuoteRequest {
+  string id = 1;
+  // SEND, WIN or LOSE. Winning makes the order.
+  string action = 2;
+}
+
+message Order {
+  string id = 1;
+  string number = 2;
+  string customer_id = 3;
+  string customer = 4;
+  // OPEN, MAKING, READY, SHIPPED or CANCELLED
+  string status = 5;
+  string created_at = 6;
+  string promised = 7;
+  optional string shipped_at = 8;
+  int64 total = 9;
+  repeated Line lines = 10;
+  optional string quote_id = 11;
+  optional string invoice_id = 12;
+  bool late = 13;
+}
+
+message OrderQuery {
+  string q = 1;
+  string status = 2;
+  int32 page = 3;
+}
+
+message OrderPage {
+  repeated Order orders = 1;
+  int32 total = 2;
+}
+
+message WorkOrderNote {
+  string line_id = 1;
+  string work_order_id = 2;
+  string number = 3;
+  string status = 4;
+}
+
+message Payment {
+  string id = 1;
+  string invoice_id = 2;
+  string invoice = 3;
+  string customer = 4;
+  int64 amount = 5;
+  // TRANSFER, CARD or CHECK
+  string method = 6;
+  string at = 7;
+  string actor = 8;
+}
+
+message PaymentList {
+  repeated Payment payments = 1;
+}
+
+message Invoice {
+  string id = 1;
+  string number = 2;
+  string order_id = 3;
+  string order = 4;
+  string customer_id = 5;
+  string customer = 6;
+  string issued = 7;
+  string due = 8;
+  int64 amount = 9;
+  int64 paid = 10;
+  // OPEN, PARTIAL, PAID or OVERDUE
+  string status = 11;
+  repeated Line lines = 12;
+  repeated Payment payments = 13;
+}
+
+message InvoiceQuery {
+  string status = 1;
+}
+
+message InvoiceList {
+  repeated Invoice invoices = 1;
+  int64 open = 2;
+  int64 overdue = 3;
+}
+
+message PaymentRequest {
+  string invoice_id = 1;
+  int64 amount = 2;
+  string method = 3;
+  // Made by the browser, so a double click pays once.
+  string key = 4;
+}
+
+message LineIds {
+  repeated string ids = 1;
+}
+
+message LinePrice {
+  string id = 1;
+  int64 total = 2;
+}
+
+message PriceList {
+  repeated LinePrice prices = 1;
+}
+
+message SalesSummary {
+  int64 shipped_month = 1;
+  int64 shipped_before = 2;
+  int32 open_orders = 3;
+  int32 late_orders = 4;
+  int32 ready_orders = 5;
+  int64 backlog = 6;
+  int64 owed = 7;
+  int64 overdue = 8;
+  int32 open_quotes = 9;
+  repeated kerf.Point revenue = 10;
+}
+
+message SalesAnalytics {
+  repeated kerf.Point revenue = 1;
+  repeated kerf.Point customers = 2;
+  repeated kerf.Point products = 3;
+  repeated kerf.Point ageing = 4;
+  repeated kerf.Point quotes = 5;
+  int64 revenue_now = 6;
+  int64 revenue_before = 7;
+  double win_rate = 8;
+  double win_rate_before = 9;
+}

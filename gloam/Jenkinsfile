@@ -1,0 +1,130 @@
+// Source → checks and API tests → images → smoke test → deploy (only when asked).
+// Every step runs in Docker, so Jenkins itself needs no Node.js.
+pipeline {
+    agent any
+
+    parameters {
+        booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Also start the new version on this computer.')
+    }
+
+    options {
+        timestamps()
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
+    environment {
+        CI_NAME = "gloam-ci-${BUILD_NUMBER}"
+        BACK_CHECK = "gloam-backend-check:${BUILD_NUMBER}"
+        FRONT_CHECK = "gloam-frontend-check:${BUILD_NUMBER}"
+        // docker-compose.yml names both images with it.
+        IMAGE_TAG = "${BUILD_NUMBER}"
+        // docker-compose.yml asks for it, also for a command that does not use it.
+        POSTGRES_PASSWORD = 'ci'
+    }
+
+    stages {
+        stage('Source') {
+            steps {
+                script {
+                    if (fileExists('/project/Jenkinsfile')) {
+                        // The job in ci/jenkins.yaml: the folder on this computer, without .env and build output.
+                        sh 'rm -rf gloam && mkdir gloam && tar -C /project --exclude=./.env --exclude=node_modules --exclude=.next --exclude=dist --exclude=reports --exclude=./docs -cf - . | tar -C gloam -xf -'
+                    } else {
+                        checkout scm
+                    }
+                    env.APP = fileExists('gloam/docker-compose.yml') ? 'gloam' : '.'
+                }
+            }
+        }
+
+        stage('Check images') {
+            parallel {
+                stage('Backend') { steps { dir("${env.APP}/backend") { sh 'docker build --progress=plain --target check -t $BACK_CHECK .' } } }
+                stage('Frontend') { steps { dir("${env.APP}/frontend") { sh 'docker build --progress=plain --target check -t $FRONT_CHECK .' } } }
+            }
+        }
+
+        stage('Checks') {
+            parallel {
+                stage('Backend checks') {
+                    steps {
+                        // Lint, types and unit tests, then the API tests on a Postgres that lives in memory and is thrown away.
+                        sh '''
+                            docker network create $CI_NAME-net
+                            docker run -d --name $CI_NAME-db --network $CI_NAME-net --network-alias db --memory 512m --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD=ci postgres:17-alpine
+                            for i in $(seq 30); do docker exec $CI_NAME-db pg_isready -h 127.0.0.1 -q && break; sleep 1; done
+                            docker create --name $CI_NAME-back --network $CI_NAME-net -e DATABASE_URL=postgres://postgres:ci@db:5432/postgres $BACK_CHECK sh -c 'npm run check && npm run test:api'
+                            # One test compares the types of the web app with the back end.
+                            docker cp -q $APP/frontend $CI_NAME-back:/frontend
+                            docker start -a $CI_NAME-back
+                        '''
+                    }
+                    post { always { dir("${env.APP}/backend") { sh 'rm -rf reports && docker cp -q $CI_NAME-back:/app/reports . || true'; junit testResults: 'reports/*.xml', allowEmptyResults: true } } }
+                }
+                stage('Frontend checks') {
+                    steps { sh 'docker run --name $CI_NAME-front $FRONT_CHECK' }
+                    post { always { dir("${env.APP}/frontend") { sh 'rm -rf reports && docker cp -q $CI_NAME-front:/app/reports . || true'; junit testResults: 'reports/*.xml', allowEmptyResults: true } } }
+                }
+            }
+        }
+
+        stage('Images') {
+            steps { dir(env.APP) { sh 'docker compose build backend && docker compose build frontend' } }
+        }
+
+        stage('Smoke test') {
+            steps {
+                dir(env.APP) {
+                    // The whole app once more under another name, on free ports, with an empty database and the sample workspace.
+                    sh '''
+                        export SAMPLE_PASSWORD=smoke-test-only OTEL_EXPORTER_OTLP_ENDPOINT= DB_PORT=0 BACKEND_PORT=0 FRONTEND_PORT=0
+                        docker compose -p $CI_NAME up -d --no-build --wait db backend frontend
+                        docker compose -p $CI_NAME exec -T -e SAMPLE_PASSWORD frontend node --input-type=module - < ci/smoke.mjs
+                    '''
+                }
+            }
+            post {
+                failure { dir(env.APP) { sh 'docker compose -p $CI_NAME logs --tail 40 || true' } }
+                // Last of all, so the lines above still find the containers.
+                cleanup { dir(env.APP) { sh 'docker compose -p $CI_NAME down -v --remove-orphans || true' } }
+            }
+        }
+
+        stage('Deploy') {
+            when { expression { params.DEPLOY } }
+            steps {
+                dir(env.APP) {
+                    withCredentials([file(credentialsId: 'gloam-env', variable: 'ENV_FILE')]) {
+                        // A database that runs keeps running as it is. Only what this build made is replaced.
+                        sh '''
+                            unset POSTGRES_PASSWORD
+                            docker compose -p gloam --env-file "$ENV_FILE" up -d --no-build --no-recreate --wait db jaeger
+                            docker compose -p gloam --env-file "$ENV_FILE" up -d --no-build --no-deps --wait backend
+                            docker compose -p gloam --env-file "$ENV_FILE" up -d --no-build --no-deps --wait frontend
+                            docker tag gloam-backend:$IMAGE_TAG gloam-backend:latest
+                            docker tag gloam-frontend:$IMAGE_TAG gloam-frontend:latest
+                        '''
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            // Only what this build made.
+            sh '''
+                docker rm -fv $CI_NAME-back $CI_NAME-front $CI_NAME-db >/dev/null 2>&1 || true
+                docker network rm $CI_NAME-net >/dev/null 2>&1 || true
+                docker image rm $BACK_CHECK $FRONT_CHECK >/dev/null 2>&1 || true
+            '''
+            script {
+                // A version that runs keeps its image, so an older one can be started again.
+                if (!params.DEPLOY) sh 'docker image rm gloam-backend:$IMAGE_TAG gloam-frontend:$IMAGE_TAG >/dev/null 2>&1 || true'
+            }
+        }
+    }
+}

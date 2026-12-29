@@ -1,0 +1,9 @@
+8
+new ink
+borrow ink pot
+read ink
+write ink
+write pot
+move ink jar
+read ink
+read pot

@@ -1,0 +1,101 @@
+100
+new oz
+read oz
+read oz
+read oz
+borrow oz pt
+borrow_mut oz qz
+new jq
+read qz
+borrow oz sw
+borrow_mut jq qx
+borrow oz lw
+write qx
+read sw
+read qx
+borrow_mut oz ot
+write oz
+new et
+write et
+move jq nv
+borrow_mut oz mx
+read mx
+read et
+borrow et mw
+write et
+borrow et bt
+borrow_mut et ly
+borrow et dq
+new ev
+new ox
+borrow oz my
+write oz
+borrow_mut et gx
+borrow_mut oz cy
+borrow ox dy
+write ox
+borrow ev pv
+read gx
+read nv
+read nv
+borrow ox hq
+borrow_mut ox gt
+borrow_mut et ux
+borrow nv rv
+borrow ox iq
+borrow ev oq
+borrow nv fz
+read ev
+borrow ox jy
+write nv
+borrow et mv
+borrow ev by
+borrow_mut oz rx
+read oz
+write ox
+move ox oy
+move nv bv
+move et gy
+borrow gy ez
+write bv
+move oz kq
+borrow_mut bv kt
+read ez
+read gy
+move bv pq
+borrow_mut kq mq
+read oq
+read pq
+new sv
+write kq
+move oy cw
+borrow_mut cw lt
+borrow_mut cw ty
+write lt
+read jq
+write oy
+read et
+write lt
+write rx
+write oy
+write iq
+read iq
+write rx
+read lt
+write iq
+read by
+read kq
+read cy
+read mv
+read sv
+read cy
+read ty
+read gy
+write mv
+write mq
+write et
+write ty
+write sv
+write jq
+read bv
+read ox

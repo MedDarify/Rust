@@ -1,0 +1,6 @@
+5
+new note
+borrow note view
+read view
+write view
+read note

@@ -1,0 +1,9 @@
+8
+new book
+borrow book ann
+borrow book bob
+read ann
+read book
+read bob
+write book
+read book

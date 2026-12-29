@@ -1,5 +1,6 @@
 mod config;
 mod controllers;
+mod core;
 mod db;
 mod models;
 mod routes;
@@ -29,12 +30,18 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let pool = db::init_pool(&config.database_url).await?;
     tracing::info!("database pool ready");
 
+    if let Some(password) = &config.demo_password {
+        core::demo::load(&pool, password)
+            .await
+            .map_err(|error| format!("could not load the demo data: {error:?}"))?;
+    }
+
     let state = AppState {
         pool,
         jwt_secret: config.jwt_secret,
+        cookie_secure: config.cookie_secure,
+        login_limiter: Default::default(),
     };
-
-    tracing::info!(jwt_secret_len = state.jwt_secret.len(), "auth configured");
 
     let app = routes::build_router(state, config.cors_origin);
 

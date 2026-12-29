@@ -1,0 +1,7 @@
+6
+new list
+write list
+borrow list peek
+read list
+read peek
+write peek

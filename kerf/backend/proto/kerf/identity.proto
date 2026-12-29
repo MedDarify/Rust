@@ -1,0 +1,175 @@
+syntax = "proto3";
+package kerf.identity;
+
+import "kerf/common.proto";
+
+// Who may use Kerf, and what everyone did.
+service Identity {
+  rpc GetSetup(kerf.Empty) returns (Setup);
+  rpc RunSetup(SetupRequest) returns (SignedIn);
+
+  rpc SignIn(SignInRequest) returns (SignedIn);
+  rpc SignOut(Token) returns (kerf.Empty);
+  // Turns the cookie of a browser into a person. The gateway asks this for every request.
+  rpc Check(Token) returns (User);
+  rpc ChangePassword(ChangePasswordRequest) returns (kerf.Empty);
+  rpc ListSessions(Token) returns (SessionList);
+  rpc EndSession(EndSessionRequest) returns (kerf.Empty);
+
+  rpc ListUsers(kerf.Empty) returns (UserList);
+  rpc UpdateUser(UpdateUserRequest) returns (User);
+  rpc ListInvites(kerf.Empty) returns (InviteList);
+  rpc CreateInvite(CreateInviteRequest) returns (NewInvite);
+  rpc RevokeInvite(kerf.Id) returns (kerf.Empty);
+  rpc GetInvite(Token) returns (Invite);
+  rpc AcceptInvite(AcceptInviteRequest) returns (SignedIn);
+
+  rpc GetCompany(kerf.Empty) returns (Company);
+  rpc UpdateCompany(Company) returns (Company);
+
+  // The other services send what happened here. Sending the same event twice is fine.
+  rpc Record(ActivityBatch) returns (kerf.Empty);
+  rpc ListActivity(ActivityQuery) returns (ActivityPage);
+}
+
+message Company {
+  string name = 1;
+  string timezone = 2;
+  string city = 3;
+}
+
+message Setup {
+  // True until the first admin exists.
+  bool needed = 1;
+  // True when the sample company is loaded, so the sign-in page can show its people.
+  bool sample = 2;
+  optional Company company = 3;
+}
+
+message SetupRequest {
+  Company company = 1;
+  string name = 2;
+  string email = 3;
+  string password = 4;
+}
+
+message SignInRequest {
+  string email = 1;
+  string password = 2;
+  string device = 3;
+}
+
+message Token {
+  string token = 1;
+}
+
+message User {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  // ADMIN, PLANNER, OPERATOR, BUYER, QUALITY, SALES or FINANCE
+  string role = 4;
+  string title = 5;
+  bool active = 6;
+  optional string last_seen = 7;
+}
+
+message UserList {
+  repeated User users = 1;
+}
+
+message SignedIn {
+  string token = 1;
+  User user = 2;
+}
+
+message ChangePasswordRequest {
+  string token = 1;
+  string current = 2;
+  string next = 3;
+}
+
+message Session {
+  string id = 1;
+  string device = 2;
+  string created_at = 3;
+  string last_used = 4;
+  bool current = 5;
+}
+
+message SessionList {
+  repeated Session sessions = 1;
+}
+
+message EndSessionRequest {
+  string token = 1;
+  string id = 2;
+}
+
+message UpdateUserRequest {
+  string id = 1;
+  optional string role = 2;
+  optional bool active = 3;
+  optional string name = 4;
+  optional string title = 5;
+}
+
+message Invite {
+  string id = 1;
+  string email = 2;
+  string role = 3;
+  string invited_by = 4;
+  string expires_at = 5;
+}
+
+message InviteList {
+  repeated Invite invites = 1;
+}
+
+message CreateInviteRequest {
+  string email = 1;
+  string role = 2;
+}
+
+message NewInvite {
+  Invite invite = 1;
+  // Shown once. The database only keeps its hash.
+  string token = 2;
+}
+
+message AcceptInviteRequest {
+  string token = 1;
+  string name = 2;
+  string password = 3;
+}
+
+message Activity {
+  string id = 1;
+  string at = 2;
+  string actor = 3;
+  // The agent whose suggestion the person approved.
+  optional string agent = 4;
+  // The service it happened in.
+  string service = 5;
+  string area = 6;
+  string action = 7;
+  string detail = 8;
+  // The page it belongs to, such as "work-orders/<id>".
+  optional string target = 9;
+}
+
+message ActivityBatch {
+  repeated Activity events = 1;
+}
+
+message ActivityQuery {
+  string q = 1;
+  string area = 2;
+  string target = 3;
+  int32 page = 4;
+}
+
+message ActivityPage {
+  repeated Activity events = 1;
+  int32 total = 2;
+}

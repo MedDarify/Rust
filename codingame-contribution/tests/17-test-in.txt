@@ -1,0 +1,101 @@
+100
+new iw
+read iw
+write iw
+read iw
+write iw
+read iw
+write iw
+read iw
+read iw
+borrow iw nv
+borrow iw ow
+read ow
+read iw
+new qx
+borrow qx eq
+read qx
+borrow_mut iw sv
+read qx
+read qx
+read sv
+borrow qx ox
+borrow qx bx
+borrow qx sw
+write sv
+write qx
+read sv
+borrow_mut iw mw
+borrow_mut iw ux
+borrow qx tq
+move qx jv
+borrow_mut iw cv
+borrow jv tv
+move iw rz
+borrow rz oy
+move jv az
+new hv
+read rz
+move rz kz
+write kz
+write kz
+borrow az qz
+read az
+borrow az rv
+borrow hv gv
+borrow az nz
+new hw
+move hv lw
+borrow kz dz
+read az
+move lw tt
+read qz
+move hw ny
+borrow ny nq
+new my
+read rv
+borrow_mut az pt
+move my bt
+read nq
+read kz
+read kz
+read pt
+read pt
+new tx
+borrow ny ly
+new ax
+borrow kz ew
+read kz
+borrow bt ex
+read kz
+move kz ov
+borrow_mut bt qw
+move ny dw
+write rz
+read kz
+read iw
+write iw
+read rz
+write qw
+read qw
+read kz
+read my
+read ax
+read rz
+read iw
+write rz
+read qw
+write tt
+write tt
+write my
+write az
+write qw
+read iw
+read iw
+read pt
+write rz
+write ov
+write iw
+read tt
+write ny
+read hw

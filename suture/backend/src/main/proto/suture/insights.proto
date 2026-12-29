@@ -1,0 +1,51 @@
+syntax = "proto3";
+package suture;
+option java_package = "app.suture.proto";
+option java_multiple_files = true;
+import "suture/common.proto";
+
+// Reads across the services, says what it found and how sure it is. A person decides.
+service Insights {
+  rpc ListFindings(Find) returns (Findings);
+  rpc GetFinding(Id) returns (Finding);
+  rpc Decide(FindingDecision) returns (Finding);
+  rpc LookAgain(Empty) returns (Findings);
+  rpc ListRules(Empty) returns (Rules);
+  rpc SaveRule(Rule) returns (Rule);
+  rpc Ask(Question) returns (Answer);
+  rpc ListQuestions(Empty) returns (Questions);
+  rpc GetAnswer(Id) returns (Answer);
+  rpc ListReports(Empty) returns (Reports);
+  rpc WriteReport(ReportRequest) returns (Report);
+  rpc GetReport(Id) returns (Report);
+  rpc ApproveReport(Id) returns (Report);
+  rpc DropReport(Id) returns (Empty);
+}
+
+message Fact { string label = 1; string value = 2; string note = 3; string target = 4; }
+// "level" is MEASURED, LIKELY or UNPROVEN.
+message Sure { string label = 1; string level = 2; double score = 3; }
+message Node { string id = 1; string label = 2; string value = 3; string parent = 4; string level = 5; }
+message Finding {
+  string id = 1; string kind = 2; string title = 3; string summary = 4; string area = 5; string basis = 6; string clinic_id = 7;
+  int64 cents = 8; string impact = 9; repeated Fact facts = 10; repeated Sure sure = 11; repeated Node map = 12;
+  string action = 13; string target = 14; string status = 15; string found_at = 16; string decided_by = 17; string decided_at = 18; string note = 19;
+  repeated Slice chart = 20; string chart_title = 21; string unproven = 22;
+}
+message Findings { repeated Finding open = 1; repeated Finding decided = 2; string looked_at = 3; int32 claims = 4; int32 bookings = 5; }
+message FindingDecision { string id = 1; bool yes = 2; string note = 3; }
+message Rule { string kind = 1; bool active = 2; double limit = 3; string unit = 4; string name = 5; string about = 6; int32 found = 7; }
+message Rules { repeated Rule rules = 1; }
+message Question { string text = 1; string after = 2; }
+message Chart { string kind = 1; string title = 2; string note = 3; repeated Slice slices = 4; string unit = 5; }
+message NextStep { string title = 1; string note = 2; string label = 3; string target = 4; }
+message Answer {
+  string id = 1; string question = 2; string asked_at = 3; string headline = 4; string text = 5; repeated Chart charts = 6; repeated Sure sure = 7;
+  repeated Fact compared = 8; repeated Fact sources = 9; repeated NextStep steps = 10; repeated string ideas = 11; string unproven = 12; string answer_to = 13;
+}
+message Asked { string id = 1; string question = 2; string asked_at = 3; }
+message Questions { repeated Asked rows = 1; repeated string ideas = 2; }
+message ReportRequest { string kind = 1; string month = 2; string clinic_id = 3; }
+message ReportPart { string title = 1; string text = 2; Chart chart = 3; repeated Fact facts = 4; }
+message Report { string id = 1; string kind = 2; string title = 3; string month = 4; string clinic_id = 5; string status = 6; string written_at = 7; string written_by = 8; string approved_by = 9; string approved_at = 10; string summary = 11; repeated ReportPart parts = 12; }
+message Reports { repeated Report rows = 1; }

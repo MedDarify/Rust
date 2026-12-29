@@ -1,0 +1,10 @@
+9
+new red
+move red blue
+borrow_mut blue r
+write r
+move blue green
+write green
+move green pink
+read pink
+borrow green s

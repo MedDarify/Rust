@@ -1,0 +1,9 @@
+8
+new lake
+borrow lake fish
+borrow lake duck
+read duck
+read lake
+borrow_mut lake boat
+write boat
+read fish

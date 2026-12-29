@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Light, black and green. Green means "go" and "you are here", black carries the one
+ * card that matters most, and everything else stays white or grey.
+ * --pen is the ink of a signature and is used for nothing else.
+ */
+:root {
+  --page: #f2f5f3;
+  --sheet: #ffffff;
+  --ink: #0d1310;
+  --soft: #5a6660;
+  --line: #e4e9e6;
+  --brand: #0b8043;
+  --brand-soft: #e1f5e9;
+  --brand-line: #a9dfbf;
+  --night: #0a0f0c;
+  --night-glow: #0f7a43;
+  --warn: #f5b638;
+  --warn-soft: #fff3d9;
+  --warn-ink: #7a4b00;
+  --bad: #d92d3a;
+  --bad-soft: #fde9ea;
+  --bad-ink: #b0202c;
+  --good: #0b7a40;
+  --good-soft: #e1f5e9;
+  --pen: #0b8043;
+
+  --stock: #0f9150;
+  --pricing: #e08600;
+  --care: #4a6fd8;
+  --risk: #d0487c;
+  --catalog: #17a2b0;
+  --quiet: #cfd8d3;
+
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: #edf1ee;
+  --secondary-foreground: var(--ink);
+  --muted: #f5f7f6;
+  --muted-foreground: var(--soft);
+  --accent: #edf1ee;
+  --accent-foreground: var(--ink);
+  --destructive: #c42431;
+  --border: var(--line);
+  --input: #d3dbd6;
+  --ring: #2fae6c;
+  --radius: 0.75rem;
+  --lift: 0 1px 2px rgb(13 40 25 / 0.05), 0 6px 20px -8px rgb(13 40 25 / 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --page: #090c0a;
+  --sheet: #131815;
+  --ink: #edf3ef;
+  --soft: #9aa8a0;
+  --line: #232b26;
+  --brand: #3fdc87;
+  --brand-soft: #11301f;
+  --brand-line: #1f6b41;
+  --night: #0c1a12;
+  --night-glow: #12693b;
+  --warn: #f2b53c;
+  --warn-soft: #33270d;
+  --warn-ink: #f7cf7c;
+  --bad: #ef5561;
+  --bad-soft: #391a1d;
+  --bad-ink: #ff9ea6;
+  --good: #5fe39b;
+  --good-soft: #11301f;
+  --pen: #3fdc87;
+
+  --stock: #2fb86e;
+  --pricing: #d08a1e;
+  --care: #5b86ea;
+  --risk: #db5c86;
+  --catalog: #2aa3b8;
+  --quiet: #38433d;
+
+  --primary-foreground: #04200f;
+  --secondary: #1f2722;
+  --muted: #1a201c;
+  --accent: #1f2722;
+  --destructive: #ff7f89;
+  --input: #333e38;
+  --ring: #3fdc87;
+  --lift: 0 0 0 1px var(--line);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument);
+  --font-num: var(--font-bricolage);
+  --font-pen: var(--font-signature);
+  --color-page: var(--page);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ink: var(--bad-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-pen: var(--pen);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-page text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility wide {
+  letter-spacing: -0.03em;
+}
+@utility figure {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+/* The big numbers. */
+@utility numeral {
+  font-family: var(--font-num);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+/* The soft shadow under a white card. In the dark it is a thin line. */
+@utility lift {
+  box-shadow: var(--lift);
+}
+/* Black, with green light coming in from one corner. */
+@utility night {
+  background: radial-gradient(110% 130% at 100% 0%, var(--night-glow), transparent 58%), var(--night);
+  color: #fff;
+}
+
+/* The pen writes from left to right. */
+@keyframes write {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% 0);
+  }
+}
+@utility write {
+  animation: write 0.7s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,14 @@
+13
+new sea
+new sand
+borrow_mut sea wave
+borrow sand foot
+write wave
+read sand
+write wave
+read foot
+write sand
+borrow_mut sand dig
+read sea
+write sand
+write dig

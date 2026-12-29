@@ -1,0 +1,11 @@
+version: v2
+clean: true
+plugins:
+  # The services and their clients, for NestJS.
+  - local: ./node_modules/.bin/protoc-gen-ts_proto
+    out: src/gen
+    opt: [nestJs=true, addGrpcMetadata=true, forceLong=number, useNullAsOptional=true, useOptionals=none, outputClientImpl=false, importSuffix=.js]
+  # The same messages as plain types, for the browser.
+  - local: ./node_modules/.bin/protoc-gen-ts_proto
+    out: ../frontend/src/gen
+    opt: [onlyTypes=true, forceLong=number, useOptionals=none, outputServices=none]

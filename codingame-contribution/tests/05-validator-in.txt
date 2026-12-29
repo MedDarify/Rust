@@ -1,0 +1,8 @@
+7
+new total
+read total
+borrow total before
+read before
+write total
+read total
+read before

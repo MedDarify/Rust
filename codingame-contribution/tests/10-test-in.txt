@@ -1,0 +1,5 @@
+4
+new car
+borrow car key
+move car truck
+read key

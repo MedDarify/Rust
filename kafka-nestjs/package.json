@@ -1,0 +1,34 @@
+{
+  "name": "kafka-nestjs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "kafka": "docker compose up -d --wait",
+    "kafka:stop": "docker compose down",
+    "build": "nest build",
+    "start": "concurrently -k -c green,yellow,cyan \"npm:start:*\"",
+    "start:orders": "node --disable-warning=TimeoutNegativeWarning dist/orders/main.js",
+    "start:payments": "node --disable-warning=TimeoutNegativeWarning dist/payments/main.js",
+    "start:notifications": "node --disable-warning=TimeoutNegativeWarning dist/notifications/main.js",
+    "demo": "node demo.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/microservices": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "kafkajs": "^2.2.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.1.0",
+    "@types/node": "^24.19.5",
+    "concurrently": "^10.1.0",
+    "typescript": "^6.0.3"
+  }
+}

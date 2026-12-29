@@ -1,0 +1,207 @@
+name: porchlight
+
+# The same for all four services of the back end. They share one image and start with different commands.
+x-service: &service
+    image: porchlight-backend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ ALL ]
+    security_opt: [ "no-new-privileges:true" ]
+x-env: &env
+    DATABASE_URL: postgres://${POSTGRES_USER:-porchlight}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-porchlight}
+    KAFKA_BROKERS: kafka:19092
+    OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT-http://jaeger:4318}
+
+services:
+    db:
+        image: postgres:17-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${POSTGRES_DB:-porchlight}
+            POSTGRES_USER: ${POSTGRES_USER:-porchlight}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        ports:
+            # This computer only, so the database is not open to the network.
+            - "127.0.0.1:${DB_PORT:-5439}:5432"
+        healthcheck:
+            test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+            interval: 3s
+            timeout: 5s
+            retries: 20
+        security_opt: [ "no-new-privileges:true" ]
+
+    # The post office between the services. One server is enough for one computer.
+    kafka:
+        image: apache/kafka:4.4.0
+        restart: unless-stopped
+        environment:
+            # "broker" keeps the messages, "controller" manages the cluster. Here one server does both.
+            KAFKA_NODE_ID: 1
+            KAFKA_PROCESS_ROLES: broker,controller
+            KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+            KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+            # Two doors: kafka:19092 for the containers, localhost:9094 for programs on this computer.
+            KAFKA_LISTENERS: DOCKER://:19092,HOST://:9092,CONTROLLER://:9093
+            KAFKA_ADVERTISED_LISTENERS: DOCKER://kafka:19092,HOST://localhost:${KAFKA_PORT:-9094}
+            KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: DOCKER:PLAINTEXT,HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+            KAFKA_INTER_BROKER_LISTENER_NAME: DOCKER
+            # There is one server, so there is one copy of everything.
+            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+            KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+            KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+            KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+            # The services make the topics (backend/src/shared/kafka.ts), so a typing mistake never makes a new one.
+            KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+            KAFKA_LOG_DIRS: /var/lib/kafka/data
+            KAFKA_HEAP_OPTS: -Xms256m -Xmx384m
+        volumes:
+            - kafka_data:/var/lib/kafka/data
+        ports:
+            - "127.0.0.1:${KAFKA_PORT:-9094}:9092"
+        healthcheck:
+            test: [ "CMD", "/opt/kafka/bin/kafka-broker-api-versions.sh", "--bootstrap-server", "localhost:19092" ]
+            interval: 5s
+            timeout: 10s
+            retries: 20
+        security_opt: [ "no-new-privileges:true" ]
+
+    # The REST API for the web app. It owns the main database and tells the others what happens.
+    api:
+        <<: *service
+        build: ./backend
+        command: [ "node", "--disable-warning=TimeoutNegativeWarning", "--import", "./dist/shared/tracing.js", "dist/api/main.js" ]
+        depends_on:
+            db: { condition: service_healthy }
+            kafka: { condition: service_healthy }
+        environment:
+            <<: *env
+            OTEL_SERVICE_NAME: api
+            PORT: 4900
+            PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3800}
+            COOKIE_SECURE: ${COOKIE_SECURE:-false}
+            SHOP_TIMEZONE: ${SHOP_TIMEZONE:-America/New_York}
+            SAMPLE_PASSWORD: ${SAMPLE_PASSWORD:-}
+        ports:
+            - "127.0.0.1:${API_PORT:-4900}:4900"
+        healthcheck:
+            test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:4900/api/health" ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            # The first start also writes the sample shop.
+            start_period: 60s
+
+    # The AI team. Listens to what people say and answers.
+    helpers:
+        <<: *service
+        command: [ "node", "--disable-warning=TimeoutNegativeWarning", "--import", "./dist/shared/tracing.js", "dist/helpers/main.js" ]
+        depends_on:
+            api: { condition: service_healthy }
+        environment:
+            KAFKA_BROKERS: kafka:19092
+            OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT-http://jaeger:4318}
+            OTEL_SERVICE_NAME: helpers
+            ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+    # Texts, emails and reminders, at the right time.
+    courier:
+        <<: *service
+        command: [ "node", "--disable-warning=TimeoutNegativeWarning", "--import", "./dist/shared/tracing.js", "dist/courier/main.js" ]
+        depends_on:
+            api: { condition: service_healthy }
+        environment:
+            <<: *env
+            OTEL_SERVICE_NAME: courier
+
+    # Counts everything that happens and answers questions about it.
+    results:
+        <<: *service
+        command: [ "node", "--disable-warning=TimeoutNegativeWarning", "--import", "./dist/shared/tracing.js", "dist/results/main.js" ]
+        depends_on:
+            api: { condition: service_healthy }
+        environment:
+            <<: *env
+            OTEL_SERVICE_NAME: results
+
+    # Next.js. It passes /api/* on to the api, so the browser sees one site.
+    frontend:
+        build:
+            context: ./frontend
+            args:
+                API_URL: http://api:4900
+        image: porchlight-frontend:${IMAGE_TAG:-latest}
+        restart: unless-stopped
+        depends_on:
+            api: { condition: service_healthy }
+        ports:
+            - "${FRONTEND_PORT:-3800}:3000"
+        healthcheck:
+            test: [ "CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1" ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            start_period: 10s
+        security_opt: [ "no-new-privileges:true" ]
+
+    # Shows the way of every question: from the web app through the api and Kafka to the helpers and back.
+    jaeger:
+        image: jaegertracing/jaeger:2.11.0
+        restart: unless-stopped
+        environment:
+            MEMORY_MAX_TRACES: 5000
+        ports:
+            - "127.0.0.1:${JAEGER_PORT:-16690}:16686"
+        security_opt: [ "no-new-privileges:true" ]
+
+    # A look inside Kafka. It starts only when you ask for it:  docker compose --profile tools up -d kafka-ui
+    kafka-ui:
+        profiles: [ tools ]
+        image: kafbat/kafka-ui:v1.5.1
+        restart: unless-stopped
+        depends_on:
+            kafka: { condition: service_healthy }
+        environment:
+            KAFKA_CLUSTERS_0_NAME: porchlight
+            KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:19092
+            KAFKA_CLUSTERS_0_READONLY: "true"
+            JAVA_OPTS: -Xmx256m
+        ports:
+            - "127.0.0.1:${KAFKA_UI_PORT:-8092}:8080"
+
+    # The pipeline. It starts only when you ask for it:  docker compose --profile ci up -d --build jenkins
+    jenkins:
+        profiles: [ ci ]
+        build: ./ci
+        image: porchlight-jenkins
+        restart: unless-stopped
+        environment:
+            JENKINS_USER: ${JENKINS_USER:-admin}
+            JENKINS_PASSWORD: ${JENKINS_PASSWORD:-}
+            JENKINS_PORT: ${JENKINS_PORT:-8091}
+        ports:
+            # This computer only. Whoever controls this Jenkins controls Docker here.
+            - "127.0.0.1:${JENKINS_PORT:-8091}:8080"
+        volumes:
+            - jenkins_home:/var/jenkins_home
+            - .:/project:ro
+            - /var/run/docker.sock:/var/run/docker.sock
+        secrets: [ porchlight_env ]
+        # The group that owns the Docker socket. 0 fits Docker Desktop, on Linux use:  stat -c %g /var/run/docker.sock
+        group_add: [ "${DOCKER_GID:-0}" ]
+        healthcheck:
+            test: [ "CMD-SHELL", "curl -sf http://127.0.0.1:8080/login >/dev/null || exit 1" ]
+            interval: 10s
+            timeout: 5s
+            retries: 12
+            start_period: 90s
+
+secrets:
+    porchlight_env:
+        file: ./.env
+
+volumes:
+    db_data:
+    kafka_data:
+    jenkins_home:

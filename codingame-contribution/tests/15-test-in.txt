@@ -1,0 +1,101 @@
+100
+new px
+borrow_mut px dx
+write dx
+borrow_mut px ov
+read ov
+new mz
+new cv
+borrow_mut px rq
+write mz
+new gq
+move gq tw
+write tw
+borrow_mut px pz
+write mz
+borrow_mut cv ey
+borrow_mut px iq
+borrow_mut tw iy
+borrow px nv
+borrow_mut tw rz
+borrow_mut cv hv
+borrow cv tt
+read nv
+read tt
+read rz
+read cv
+read cv
+borrow_mut mz iv
+borrow mz qy
+read cv
+read nv
+write rz
+write px
+borrow_mut mz gx
+borrow tw bw
+move px mv
+read tw
+move mz ry
+move cv nx
+read nx
+borrow_mut mv iz
+write tw
+borrow_mut tw cx
+write iz
+write nx
+borrow mv iw
+read nx
+move ry nq
+borrow_mut mv uw
+borrow_mut nx hx
+borrow_mut tw mx
+borrow_mut tw qt
+read nq
+read tw
+borrow_mut nq uy
+borrow mv av
+borrow_mut mv nz
+borrow_mut nx pt
+borrow_mut nx jy
+read jy
+new rv
+read nx
+borrow_mut mv rt
+borrow_mut nx oy
+read nq
+borrow_mut rv oq
+read tw
+move nq dz
+borrow tw jz
+borrow nx dt
+new my
+read nx
+borrow dz ut
+write rt
+borrow_mut rv bz
+read mv
+borrow_mut mv ex
+read mv
+read my
+new cz
+borrow_mut my ft
+borrow_mut mv bx
+borrow_mut my aq
+write bz
+borrow nx fy
+borrow_mut my qv
+move dz lx
+borrow_mut lx ux
+write bx
+move my fv
+borrow_mut lx jw
+new kq
+new ct
+borrow_mut kq dw
+read nx
+borrow_mut ct uz
+borrow_mut fv gz
+write uz
+write bx
+borrow_mut nx tq
+borrow_mut mv et

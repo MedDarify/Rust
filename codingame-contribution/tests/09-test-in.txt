@@ -1,0 +1,6 @@
+5
+new song
+borrow_mut song edit
+borrow song listen
+read listen
+write edit

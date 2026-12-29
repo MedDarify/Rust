@@ -1,40 +1,56 @@
 use axum::{
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
     Json,
 };
 use uuid::Uuid;
 
 use crate::{
-    models::{CreateDepartment, Department},
+    core::{access::CurrentUser, error::AppResult, extract::Body},
+    models::{CompanyFilter, CreateDepartment, Department, UpdateDepartment},
     services::department_service,
     state::AppState,
 };
 
-pub async fn list(State(state): State<AppState>) -> Result<Json<Vec<Department>>, StatusCode> {
-    department_service::list(&state.pool)
-        .await
-        .map(Json)
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+pub async fn list(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Query(filter): Query<CompanyFilter>,
+) -> AppResult<Json<Vec<Department>>> {
+    Ok(Json(department_service::list(&state.pool, &user, filter.company_id).await?))
+}
+
+pub async fn get_by_id(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Path(id): Path<Uuid>,
+) -> AppResult<Json<Department>> {
+    Ok(Json(department_service::get_by_id(&state.pool, &user, id).await?))
 }
 
 pub async fn create(
     State(state): State<AppState>,
-    Json(payload): Json<CreateDepartment>,
-) -> Result<(StatusCode, Json<Department>), StatusCode> {
-    department_service::create(&state.pool, payload)
-        .await
-        .map(|d| (StatusCode::CREATED, Json(d)))
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+    user: CurrentUser,
+    Body(payload): Body<CreateDepartment>,
+) -> AppResult<(StatusCode, Json<Department>)> {
+    let created = department_service::create(&state.pool, &user, payload).await?;
+    Ok((StatusCode::CREATED, Json(created)))
+}
+
+pub async fn update(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Path(id): Path<Uuid>,
+    Body(payload): Body<UpdateDepartment>,
+) -> AppResult<Json<Department>> {
+    Ok(Json(department_service::update(&state.pool, &user, id, payload).await?))
 }
 
 pub async fn delete(
     State(state): State<AppState>,
+    user: CurrentUser,
     Path(id): Path<Uuid>,
-) -> Result<StatusCode, StatusCode> {
-    match department_service::delete(&state.pool, id).await {
-        Ok(true) => Ok(StatusCode::NO_CONTENT),
-        Ok(false) => Err(StatusCode::NOT_FOUND),
-        Err(_) => Err(StatusCode::INTERNAL_SERVER_ERROR),
-    }
+) -> AppResult<StatusCode> {
+    department_service::delete(&state.pool, &user, id).await?;
+    Ok(StatusCode::NO_CONTENT)
 }

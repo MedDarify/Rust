@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * An examination room by a window: cool white paper, black ink, and one deep green for what a person can do.
+ * Coral and ochre only ever mean trouble and "look at this".
+ */
+:root {
+  --page: #f2f5f2;
+  --sheet: #ffffff;
+  --well: #eaefeb;
+  --ink: #0d1512;
+  --soft: #55615b;
+  --line: #dde4df;
+  --green: #0b5d41;
+  --green-deep: #073c2b;
+  --mint: #d3ecdf;
+  --mint-line: #9fd0b8;
+  --warn: #c98412;
+  --warn-soft: #fbf0d9;
+  --warn-ink: #7a4d00;
+  --bad: #d4573b;
+  --bad-soft: #fbe8e2;
+  --bad-ink: #a3341b;
+  --info: #3f6fc4;
+  --info-soft: #e5ecf9;
+  --info-ink: #28508f;
+  --good: #0b5d41;
+  --good-soft: #dff1e8;
+  --quiet: #c3cdc7;
+  /* Chart colors, checked for color blindness against the white sheet. */
+  --c1: #1f7f58;
+  --c2: #3f6fc4;
+  --c3: #c98412;
+  --c4: #9a4fa0;
+  --c5: #d4573b;
+
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--green);
+  --primary-foreground: #ffffff;
+  --secondary: var(--well);
+  --secondary-foreground: var(--ink);
+  --muted: #f5f8f6;
+  --muted-foreground: var(--soft);
+  --accent: var(--well);
+  --accent-foreground: var(--ink);
+  --destructive: #b63a20;
+  --border: var(--line);
+  --input: #cbd5cf;
+  --ring: #1f7f58;
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0c1210;
+  --sheet: #141c19;
+  --well: #1f2925;
+  --ink: #edf3ef;
+  --soft: #9caba4;
+  --line: #26322d;
+  --green: #6fd1a4;
+  --green-deep: #0a3527;
+  --mint: #173d2f;
+  --mint-line: #2d6b52;
+  --warn: #dea03a;
+  --warn-soft: #33270f;
+  --warn-ink: #f0c67d;
+  --bad: #ea7355;
+  --bad-soft: #3a1d15;
+  --bad-ink: #ffa58c;
+  --info: #6c98ea;
+  --info-soft: #1a2740;
+  --info-ink: #a9c4f7;
+  --good: #7fdab0;
+  --good-soft: #17382b;
+  --quiet: #44534c;
+  --c1: #35a172;
+  --c2: #5b8ae0;
+  --c3: #c98d1f;
+  --c4: #b46cb8;
+  --c5: #dd6a4c;
+
+  --primary-foreground: #06231a;
+  --muted: #19231f;
+  --destructive: #ff9378;
+  --input: #3a4841;
+  --ring: #6fd1a4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-hanken);
+  --font-serif: var(--font-source);
+  --color-page: var(--page);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-mint: var(--mint);
+  --color-mint-line: var(--mint-line);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ink: var(--bad-ink);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-quiet: var(--quiet);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 9px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  /* Aceternity's spotlight */
+  --animate-spotlight: spotlight 2s ease 0.4s 1 forwards;
+  --animate-blink: blink 2s ease-in-out infinite;
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-page text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Sentences that say what was found, and big numbers. */
+@utility say {
+  font-family: var(--font-source);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  font-optical-sizing: auto;
+}
+@utility numeral {
+  font-family: var(--font-source);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+/* Numbers that stand under each other. */
+@utility figure {
+  font-variant-numeric: tabular-nums;
+}
+/* The thread: a row of stitches. It marks where you are and joins what belongs together. */
+@utility stitch {
+  background-image: linear-gradient(90deg, currentColor 62%, transparent 62%);
+  background-size: 9px 100%;
+  background-repeat: repeat-x;
+  border-radius: 1px;
+}
+@utility stitch-down {
+  background-image: linear-gradient(180deg, currentColor 62%, transparent 62%);
+  background-size: 100% 9px;
+  background-repeat: repeat-y;
+}
+/* Something that is not certain, or closed. */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, color-mix(in oklab, currentColor 14%, transparent) 0 4px, transparent 4px 9px);
+}
+@utility ring-focus {
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 45%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  header[data-shell],
+  nav,
+  [data-no-print] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

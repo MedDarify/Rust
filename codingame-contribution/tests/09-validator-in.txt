@@ -1,0 +1,8 @@
+7
+new film
+read film
+borrow_mut film cut
+write cut
+borrow film watch
+write cut
+read watch

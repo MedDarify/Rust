@@ -1,0 +1,105 @@
+name: wardline
+
+services:
+    db:
+        image: postgres:17-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${POSTGRES_DB:-wardline}
+            POSTGRES_USER: ${POSTGRES_USER:-wardline}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        ports:
+            # This computer only, so the database is not open to the network.
+            - "127.0.0.1:${DB_PORT:-5434}:5432"
+        healthcheck:
+            test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+            interval: 3s
+            timeout: 5s
+            retries: 20
+        security_opt: [ "no-new-privileges:true" ]
+
+    # NestJS + TypeORM
+    backend:
+        build: ./backend
+        image: wardline-backend:${IMAGE_TAG:-latest}
+        restart: unless-stopped
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            DATABASE_URL: postgres://${POSTGRES_USER:-wardline}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-wardline}
+            PORT: 4200
+            COOKIE_SECURE: ${COOKIE_SECURE:-false}
+            AGENT_INTERVAL_MINUTES: ${AGENT_INTERVAL_MINUTES:-15}
+            NETWORK_TIMEZONE: ${NETWORK_TIMEZONE:-UTC}
+            DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+        ports:
+            - "127.0.0.1:${BACKEND_PORT:-4200}:4200"
+        healthcheck:
+            test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:4200/api/health" ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            # The first start also writes the sample data.
+            start_period: 40s
+        read_only: true
+        cap_drop: [ ALL ]
+        security_opt: [ "no-new-privileges:true" ]
+
+    # Next.js. It passes /api/* on to the back end, so the browser sees one site.
+    frontend:
+        build:
+            context: ./frontend
+            args:
+                API_URL: http://backend:4200
+        image: wardline-frontend:${IMAGE_TAG:-latest}
+        restart: unless-stopped
+        depends_on:
+            backend:
+                condition: service_healthy
+        ports:
+            - "${FRONTEND_PORT:-3200}:3000"
+        healthcheck:
+            test: [ "CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1" ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+            start_period: 10s
+        security_opt: [ "no-new-privileges:true" ]
+
+    # The pipeline. It starts only when you ask for it:  docker compose --profile ci up -d --build jenkins
+    jenkins:
+        profiles: [ ci ]
+        build: ./ci
+        image: wardline-jenkins
+        restart: unless-stopped
+        environment:
+            JENKINS_USER: ${JENKINS_USER:-admin}
+            JENKINS_PASSWORD: ${JENKINS_PASSWORD:-}
+            JENKINS_PORT: ${JENKINS_PORT:-8085}
+        ports:
+            # This computer only. Whoever controls this Jenkins controls Docker here.
+            - "127.0.0.1:${JENKINS_PORT:-8085}:8080"
+        volumes:
+            - jenkins_home:/var/jenkins_home
+            - .:/project:ro
+            - /var/run/docker.sock:/var/run/docker.sock
+        secrets: [ wardline_env ]
+        # The group that owns the Docker socket. 0 fits Docker Desktop, on Linux use:  stat -c %g /var/run/docker.sock
+        group_add: [ "${DOCKER_GID:-0}" ]
+        healthcheck:
+            test: [ "CMD-SHELL", "curl -sf http://127.0.0.1:8080/login >/dev/null || exit 1" ]
+            interval: 10s
+            timeout: 5s
+            retries: 12
+            start_period: 90s
+
+secrets:
+    wardline_env:
+        file: ./.env
+
+volumes:
+    db_data:
+    jenkins_home:

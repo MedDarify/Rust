@@ -1,0 +1,384 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * A dispatch desk on a grey morning: white paper on warm grey, black ink, thin numbers.
+ * Violet is for what the agents say and for the one thing to press. Lime only means "better than before".
+ */
+:root {
+  --page: #e2e2df;
+  --frame: #f1f1ed;
+  --sheet: #ffffff;
+  --panel: #f5f5f1;
+  --well: #ebebe5;
+  --ink: #131312;
+  --soft: #5f5f59;
+  --line: #e4e4dd;
+  --brand: #5a2ee6;
+  --brand-ink: #4a21cb;
+  --tint: #f0edfe;
+  --tint-line: #d9d0fb;
+  --lime: #cdf353;
+  --lime-ink: #2c3a00;
+  --warn: #c98a0c;
+  --warn-soft: #fbf1cf;
+  --warn-ink: #745000;
+  --bad: #dc4530;
+  --bad-soft: #fde9e5;
+  --bad-ink: #b32c18;
+  --good: #0f7346;
+  --good-soft: #def5e7;
+  --night: #131312;
+  --night-soft: #b1b1a9;
+  --night-line: #33332f;
+  /* Chart colors, checked for color blindness on the white and the warm grey panel. */
+  --c1: #6a43e8;
+  --c2: #1b1b19;
+  --c3: #b87a00;
+  --c4: #079287;
+  --c5: #dc4530;
+  --quiet: #cfcfc6;
+
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--well);
+  --secondary-foreground: var(--ink);
+  --muted: #f7f7f4;
+  --muted-foreground: var(--soft);
+  --accent: var(--well);
+  --accent-foreground: var(--ink);
+  --destructive: #b32c18;
+  --border: var(--line);
+  --input: #d5d5cc;
+  --ring: #6a43e8;
+  --radius: 0.75rem;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0b0b0a;
+  --frame: #141413;
+  --sheet: #191918;
+  --panel: #212120;
+  --well: #2b2b29;
+  --ink: #f2f2ee;
+  --soft: #ababa3;
+  --line: #30302d;
+  --brand: #7552f2;
+  --brand-ink: #b5a3ff;
+  --tint: #262040;
+  --tint-line: #40346f;
+  --lime: #c3e94b;
+  --lime-ink: #1f2900;
+  --warn: #dca032;
+  --warn-soft: #362a0d;
+  --warn-ink: #f0ca78;
+  --bad: #ee6a54;
+  --bad-soft: #3d1b15;
+  --bad-ink: #ff9d8b;
+  --good: #63cf98;
+  --good-soft: #173526;
+  --night: #000000;
+  --night-line: #2b2b28;
+  --c1: #8f70f5;
+  --c2: #e5e5df;
+  --c3: #c98f24;
+  --c4: #12a89c;
+  --c5: #e2604b;
+  --quiet: #4b4b46;
+
+  --muted: #242423;
+  --destructive: #ff9d8b;
+  --input: #42423d;
+  --ring: #8f70f5;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-host);
+  --color-page: var(--page);
+  --color-frame: var(--frame);
+  --color-sheet: var(--sheet);
+  --color-panel: var(--panel);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-tint: var(--tint);
+  --color-tint-line: var(--tint-line);
+  --color-lime: var(--lime);
+  --color-lime-ink: var(--lime-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ink: var(--bad-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
+  --color-night-line: var(--night-line);
+  --color-quiet: var(--quiet);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
+
+  --animate-spotlight: spotlight 2s ease 0.4s 1 forwards;
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-page text-ink;
+    font-variant-ligatures: no-contextual; /* "4X2" in a vehicle number stays as it is */
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Big and light: titles, and numbers that stand alone. */
+@utility thin {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+}
+/* Numbers that stand under each other. */
+@utility figure {
+  font-variant-numeric: tabular-nums;
+}
+/* Something that is planned or not certain. */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, color-mix(in oklab, currentColor 16%, transparent) 0 3px, transparent 3px 8px);
+}
+@utility ring-focus {
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 45%, transparent);
+  }
+}
+@utility quiet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--quiet) transparent;
+}
+
+/* The map stands in our own paper colors. */
+.maplibregl-map {
+  font: inherit;
+  background: var(--panel);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+.dark .maplibregl-ctrl-attrib {
+  background: #0008;
+  color: var(--soft);
+}
+.dark .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+/* Marks on the map: a truck, a stop, a town. */
+.mark {
+  --at: var(--ink);
+  --on: var(--sheet);
+  display: grid;
+  place-items: center;
+  outline: none;
+  z-index: 2;
+}
+.mark[data-tone="warn"] {
+  --at: #a86c00;
+  --on: #fff;
+}
+.mark[data-tone="bad"] {
+  --at: #c93a26;
+  --on: #fff;
+}
+.mark[data-tone="brand"] {
+  --at: var(--brand);
+  --on: #fff;
+}
+.mark-dot {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: var(--at);
+  color: var(--on);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 0 0 2.5px var(--sheet), 0 3px 8px rgb(0 0 0 / 0.25);
+  transition: transform 0.18s;
+}
+.mark[data-tone="bad"] .mark-dot,
+.mark[data-tone="warn"] .mark-dot {
+  box-shadow: 0 0 0 2.5px var(--sheet), 0 0 0 7px color-mix(in oklab, var(--at) 28%, transparent);
+}
+.mark[data-kind="depot"] .mark-dot {
+  border-radius: 9px;
+}
+.mark[data-kind="from"] .mark-dot,
+.mark[data-kind="to"] .mark-dot {
+  min-width: 14px;
+  height: 14px;
+}
+.mark[data-kind="to"] .mark-dot {
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 4px var(--at), 0 0 0 2.5px var(--sheet), 0 3px 8px rgb(0 0 0 / 0.25);
+}
+.mark[data-kind="place"] {
+  z-index: 1;
+}
+.mark[data-kind="place"] .mark-dot {
+  min-width: 8px;
+  height: 8px;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 2px var(--soft);
+}
+.mark:hover .mark-dot,
+.mark[aria-pressed="true"] .mark-dot {
+  transform: scale(1.18);
+}
+.mark:focus-visible .mark-dot {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+.mark-text {
+  position: absolute;
+  left: calc(100% + 7px);
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+}
+.mark[data-kind="place"] .mark-text {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  left: calc(100% + 4px);
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  nav,
+  [data-no-print] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+/* Names on the 3D model of the roads. */
+.road-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.road-label[data-side="left"] {
+  justify-content: flex-end;
+  margin-left: -0.9rem;
+}
+.road-label[data-side="right"] {
+  margin-left: 0.8rem;
+}
+.road-label[data-side="under"] {
+  margin: 1.6rem 0 0 0.4rem;
+}
+.road-label[data-tone="small"] {
+  color: var(--soft);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.road-label[data-tone="bad"] span,
+.road-label[data-tone="brand"] span {
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.4rem;
+  background: #c93a26;
+  color: #fff;
+  font-size: 0.8125rem;
+}
+.road-label[data-tone="brand"] span {
+  background: #5a2ee6;
+}
+.road-label:not([style]) {
+  visibility: hidden;
+}

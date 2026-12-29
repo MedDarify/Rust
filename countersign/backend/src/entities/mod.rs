@@ -1,0 +1,22 @@
+//! One file per database table.
+pub mod users;
+pub mod stores;
+pub mod members;
+pub mod sessions;
+pub mod invites;
+pub mod channels;
+pub mod products;
+pub mod customers;
+pub mod orders;
+pub mod order_items;
+pub mod refund_requests;
+pub mod agents;
+pub mod decisions;
+pub mod purchase_orders;
+pub mod activities;
+pub mod alerts;
+pub mod segments;
+pub mod messages;
+pub mod traffic;
+pub mod api_keys;
+pub mod shares;

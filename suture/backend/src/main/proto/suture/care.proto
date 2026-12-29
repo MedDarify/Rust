@@ -1,0 +1,63 @@
+syntax = "proto3";
+package suture;
+option java_package = "app.suture.proto";
+option java_multiple_files = true;
+import "suture/common.proto";
+
+// Patients and what happened to them.
+service Care {
+  rpc ListPatients(Find) returns (Patients);
+  rpc GetPatient(Id) returns (PatientFile);
+  rpc SavePatient(Patient) returns (Patient);
+  rpc AddAllergy(Allergy) returns (Empty);
+  rpc AddMedicine(Medicine) returns (Empty);
+  rpc RenewMedicine(Renewal) returns (Empty);
+  rpc StopMedicine(Id) returns (Empty);
+  rpc SeeResult(Id) returns (Empty);
+  rpc SendMessage(Message) returns (Empty);
+  rpc GetWork(Find) returns (ClinicalWork);
+  rpc GetVisit(Id) returns (VisitFile);
+  rpc StartVisit(Id) returns (Visit);
+  rpc SaveNote(Visit) returns (VisitFile);
+  rpc SettleMedicine(Settle) returns (VisitFile);
+  rpc SignVisit(Id) returns (Visit);
+  rpc Search(Find) returns (Hits);
+  rpc GetCounts(Find) returns (PatientCounts);
+}
+
+message Patient {
+  string id = 1; string record_no = 2; string name = 3; string born = 4; string sex = 5;
+  string phone = 6; string email = 7; string payer = 8; string member_no = 9; string clinic_id = 10;
+  string since = 11; string last_visit = 12; string state = 13; int32 allergies = 14; int32 unread = 15;
+  string follow_up = 16;
+}
+message Patients { repeated Patient rows = 1; int32 total = 2; int32 pages = 3; repeated Slice waiting = 4; int32 active = 5; int32 overdue = 6; }
+message Allergy { string id = 1; string patient_id = 2; string name = 3; string reaction = 4; string year = 5; }
+message Problem { string id = 1; string patient_id = 2; string name = 3; string since = 4; string state = 5; }
+message Medicine { string id = 1; string patient_id = 2; string name = 3; string dose = 4; string how = 5; string runs_out = 6; int32 refills = 7; string state = 8; string patient_name = 9;
+  // Add it although the patient is allergic to it.
+  bool sure = 10; }
+message Renewal { string id = 1; int32 days = 2; }
+message TestResult {
+  string id = 1; string patient_id = 2; string name = 3; string kind = 4; double value = 5; string unit = 6;
+  double low = 7; double high = 8; string taken_on = 9; string reading = 10; string seen_by = 11; bool flagged = 12; string patient_name = 13;
+}
+message Message { string id = 1; string patient_id = 2; bool from_patient = 3; string body = 4; string at = 5; string author = 6; bool seen = 7; string patient_name = 8; }
+message Visit {
+  string id = 1; string patient_id = 2; string patient_name = 3; string staff_id = 4; string staff_name = 5; string clinic_id = 6;
+  string at = 7; string kind = 8; string reason = 9; string status = 10;
+  string story = 11; string findings = 12; string assessment = 13; string plan = 14;
+  string service_code = 15; string signed_by = 16; string signed_at = 17; int32 version = 18;
+}
+message PatientFile {
+  Patient patient = 1; repeated Allergy allergies = 2; repeated Problem problems = 3; repeated Medicine medicines = 4;
+  repeated TestResult results = 5; repeated Message messages = 6; repeated Visit visits = 7;
+  // What a clinician would want to know before the next visit, with where it was read.
+  repeated Brief brief = 8;
+}
+message Brief { string text = 1; string source = 2; string tone = 3; }
+message Mismatch { string medicine_id = 1; string name = 2; string listed = 3; string written = 4; }
+message Settle { string visit_id = 1; string medicine_id = 2; bool note_is_right = 3; }
+message VisitFile { Visit visit = 1; repeated Mismatch mismatches = 2; repeated string missing = 3; Patient patient = 4; repeated Allergy allergies = 5; repeated Medicine medicines = 6; repeated TestResult results = 7; }
+message ClinicalWork { repeated Visit open = 1; repeated TestResult results = 2; repeated Medicine renewals = 3; repeated Message messages = 4; repeated Slice notes = 5; int32 signed_week = 6; int32 oldest_days = 7; int32 open_total = 8; }
+message PatientCounts { int32 active = 1; int32 total = 2; int32 overdue = 3; int32 fresh = 4; }

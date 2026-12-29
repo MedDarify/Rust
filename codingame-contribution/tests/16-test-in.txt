@@ -1,0 +1,101 @@
+100
+new ex
+borrow_mut ex lv
+read ex
+read ex
+read ex
+borrow_mut ex dq
+new kt
+read dq
+borrow_mut kt lt
+borrow ex ft
+borrow kt qt
+read qt
+borrow_mut ex lq
+write kt
+read lq
+write ex
+new iq
+write iq
+borrow_mut iq gy
+borrow_mut kt hy
+borrow_mut kt tw
+borrow ex sy
+read sy
+borrow kt lw
+borrow ex pw
+borrow_mut iq pv
+borrow ex kv
+borrow_mut kt nv
+borrow iq oq
+borrow iq ty
+move kt ny
+borrow_mut ex mq
+new gz
+borrow gz hq
+move iq et
+borrow ex mx
+borrow et sv
+borrow gz gq
+read ex
+read et
+borrow ex mz
+write ny
+borrow et oy
+borrow_mut et fz
+move gz cw
+read et
+borrow_mut cw qw
+read qw
+borrow_mut ny pz
+borrow_mut ny bv
+write cw
+borrow cw sz
+write et
+write bv
+borrow_mut et uw
+borrow_mut et tv
+read ny
+new st
+read ny
+read mz
+move cw ct
+write ex
+borrow_mut ny bw
+borrow_mut ex ly
+write ny
+borrow et ky
+borrow_mut ex kx
+borrow ct bt
+borrow_mut st lx
+write kx
+read ct
+write ny
+write bw
+write et
+read ky
+write bw
+read iq
+read mx
+read ky
+write sz
+read kt
+write kx
+read ly
+write kt
+write kx
+read mx
+write kt
+read iq
+write uw
+write et
+write sz
+write qw
+read sz
+write mz
+write kx
+write cw
+write tv
+read iq
+write gz
+write tv

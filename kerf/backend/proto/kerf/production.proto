@@ -1,0 +1,465 @@
+syntax = "proto3";
+package kerf.production;
+
+import "kerf/common.proto";
+
+// The shop floor: machines, work orders, quality and maintenance.
+service Production {
+  rpc GetFloor(kerf.Empty) returns (Floor);
+  // Sends a message every time something changes on the floor.
+  rpc WatchFloor(kerf.Empty) returns (stream FloorEvent);
+  rpc GetWorkCenter(kerf.Id) returns (WorkCenterDetail);
+  rpc SetWorkCenterState(SetStateRequest) returns (WorkCenter);
+
+  rpc ListWorkOrders(WorkOrderQuery) returns (WorkOrderPage);
+  rpc GetWorkOrder(kerf.Id) returns (WorkOrderDetail);
+  rpc CreateWorkOrder(CreateWorkOrderRequest) returns (WorkOrder);
+  rpc MoveWorkOrder(MoveRequest) returns (WorkOrder);
+  rpc StartOperation(kerf.Id) returns (Operation);
+  rpc ReportOperation(ReportRequest) returns (Operation);
+  rpc ListRoutings(kerf.Empty) returns (RoutingList);
+
+  rpc GetSchedule(ScheduleQuery) returns (Schedule);
+  rpc MoveOperation(MoveOperationRequest) returns (Operation);
+
+  rpc ListInspections(InspectionQuery) returns (InspectionList);
+  rpc RecordInspection(RecordInspectionRequest) returns (Inspection);
+  rpc ListNcrs(NcrQuery) returns (NcrList);
+  rpc OpenNcr(OpenNcrRequest) returns (Ncr);
+  rpc CloseNcr(CloseNcrRequest) returns (Ncr);
+
+  rpc ListTickets(TicketQuery) returns (TicketList);
+  rpc OpenTicket(OpenTicketRequest) returns (Ticket);
+  rpc MoveTicket(MoveRequest) returns (Ticket);
+
+  rpc GetCosts(CostQuery) returns (CostList);
+  rpc GetSummary(kerf.Empty) returns (ProductionSummary);
+  rpc GetAnalytics(kerf.Range) returns (ProductionAnalytics);
+  rpc Search(kerf.Text) returns (kerf.Hits);
+}
+
+message WorkCenter {
+  string id = 1;
+  string code = 2;
+  string name = 3;
+  // MILL, LATHE, LASER, BRAKE, WELD, PAINT, ASSEMBLY or INSPECT
+  string kind = 4;
+  // RUNNING, SETUP, IDLE or DOWN
+  string state = 5;
+  string state_since = 6;
+  optional string state_note = 7;
+  int64 hourly_rate = 8;
+  int32 capacity_minutes = 9;
+  // Where it stands on the floor, in meters.
+  double x = 10;
+  double y = 11;
+  optional RunningJob job = 12;
+  // Of the last 24 hours, 0 to 1.
+  double oee = 13;
+}
+
+message RunningJob {
+  string operation_id = 1;
+  string work_order_id = 2;
+  string number = 3;
+  string item_name = 4;
+  string operation = 5;
+  int32 qty = 6;
+  int32 good = 7;
+  int32 scrap = 8;
+  string operator = 9;
+}
+
+message Floor {
+  repeated WorkCenter centers = 1;
+}
+
+message FloorEvent {
+  // PART, STATE, ORDER, QUALITY or TICKET
+  string kind = 1;
+  string at = 2;
+  string text = 3;
+  optional WorkCenter center = 4;
+  optional string work_order_id = 5;
+}
+
+message SetStateRequest {
+  string id = 1;
+  string state = 2;
+  // Why it stands still. Needed for DOWN.
+  string reason = 3;
+}
+
+message Downtime {
+  string id = 1;
+  string reason = 2;
+  string from = 3;
+  optional string to = 4;
+  int32 minutes = 5;
+}
+
+message OeeDay {
+  string day = 1;
+  double availability = 2;
+  double performance = 3;
+  double quality = 4;
+  double oee = 5;
+}
+
+message WorkCenterDetail {
+  WorkCenter center = 1;
+  repeated Operation queue = 2;
+  repeated Downtime downtimes = 3;
+  repeated Ticket tickets = 4;
+  repeated OeeDay days = 5;
+}
+
+message WorkOrder {
+  string id = 1;
+  string number = 2;
+  string sku = 3;
+  string item_name = 4;
+  int32 qty = 5;
+  int32 good = 6;
+  int32 scrap = 7;
+  // PLANNED, RELEASED, RUNNING, HOLD, DONE or CANCELLED
+  string status = 8;
+  // LOW, NORMAL, HIGH or RUSH
+  string priority = 9;
+  string due = 10;
+  string created_at = 11;
+  optional string finished_at = 12;
+  string customer = 13;
+  optional string order_id = 14;
+  optional string order_number = 15;
+  // The operation that is next or running.
+  optional string at_operation = 16;
+  optional string at_center = 17;
+  int32 steps = 18;
+  int32 steps_done = 19;
+  // When the last operation is planned to end.
+  optional string planned_end = 20;
+  optional string hold_reason = 21;
+  bool late = 22;
+}
+
+message Operation {
+  string id = 1;
+  string work_order_id = 2;
+  string number = 3;
+  string item_name = 4;
+  int32 seq = 5;
+  string name = 6;
+  string center_id = 7;
+  string center_name = 8;
+  // WAITING, READY, RUNNING or DONE
+  string status = 9;
+  int32 qty = 10;
+  int32 good = 11;
+  int32 scrap = 12;
+  double setup_minutes = 13;
+  double run_minutes = 14;
+  double planned_minutes = 15;
+  double actual_minutes = 16;
+  string planned_start = 17;
+  string planned_end = 18;
+  optional string started_at = 19;
+  optional string finished_at = 20;
+  optional string operator = 21;
+  string priority = 22;
+  string due = 23;
+}
+
+message WorkOrderQuery {
+  string q = 1;
+  // Empty for all, OPEN for everything that isn't done, or one status.
+  string status = 2;
+  int32 page = 3;
+}
+
+message WorkOrderPage {
+  repeated WorkOrder orders = 1;
+  int32 total = 2;
+  repeated kerf.Point counts = 3;
+}
+
+message Cost {
+  int64 material = 1;
+  int64 labor = 2;
+  int64 machine = 3;
+  int64 overhead = 4;
+  int64 total = 5;
+}
+
+message WorkOrderDetail {
+  WorkOrder order = 1;
+  repeated Operation operations = 2;
+  repeated Inspection inspections = 3;
+  repeated Ncr ncrs = 4;
+  Cost estimate = 5;
+  Cost actual = 6;
+  // Materials as the supply service sees them.
+  repeated Material materials = 7;
+}
+
+message Material {
+  string item_id = 1;
+  string sku = 2;
+  string name = 3;
+  string unit = 4;
+  double need = 5;
+  double reserved = 6;
+  double issued = 7;
+  double available = 8;
+}
+
+message CreateWorkOrderRequest {
+  string sku = 1;
+  int32 qty = 2;
+  string due = 3;
+  string priority = 4;
+  string customer = 5;
+  optional string order_id = 6;
+  optional string order_number = 7;
+  // The order line it is made for. The same line never gets two work orders.
+  optional string line_id = 8;
+}
+
+message MoveRequest {
+  string id = 1;
+  // Work order: RELEASE, HOLD, RESUME or CANCEL. Ticket: START or DONE.
+  string action = 2;
+  string reason = 3;
+}
+
+message ReportRequest {
+  string id = 1;
+  int32 good = 2;
+  int32 scrap = 3;
+  // Finishes the operation and hands the parts to the next one.
+  bool finish = 4;
+}
+
+message RoutingStep {
+  int32 seq = 1;
+  string name = 2;
+  string kind = 3;
+  double setup_minutes = 4;
+  double run_minutes = 5;
+}
+
+message Routing {
+  string sku = 1;
+  string name = 2;
+  repeated RoutingStep steps = 3;
+}
+
+message RoutingList {
+  repeated Routing routings = 1;
+}
+
+message ScheduleQuery {
+  string from = 1;
+  int32 days = 2;
+}
+
+message Schedule {
+  string from = 1;
+  string to = 2;
+  repeated WorkCenter centers = 3;
+  repeated Operation operations = 4;
+}
+
+message MoveOperationRequest {
+  string id = 1;
+  string center_id = 2;
+  string start = 3;
+}
+
+message Measure {
+  string name = 1;
+  double nominal = 2;
+  double tolerance = 3;
+  string unit = 4;
+  optional double value = 5;
+}
+
+message Inspection {
+  string id = 1;
+  string number = 2;
+  string work_order_id = 3;
+  string work_order = 4;
+  string item_name = 5;
+  // FIRST_ARTICLE, IN_PROCESS or FINAL
+  string kind = 6;
+  // PENDING, PASSED or FAILED
+  string status = 7;
+  repeated Measure measures = 8;
+  optional string inspector = 9;
+  string created_at = 10;
+  optional string done_at = 11;
+}
+
+message InspectionQuery {
+  string status = 1;
+}
+
+message InspectionList {
+  repeated Inspection inspections = 1;
+}
+
+message RecordInspectionRequest {
+  string id = 1;
+  repeated double values = 2;
+}
+
+message Ncr {
+  string id = 1;
+  string number = 2;
+  string work_order_id = 3;
+  string work_order = 4;
+  string item_name = 5;
+  string title = 6;
+  string detail = 7;
+  int32 qty = 8;
+  // MINOR or MAJOR
+  string severity = 9;
+  // OPEN or CLOSED
+  string status = 10;
+  // REWORK, SCRAP, USE_AS_IS or RETURN
+  optional string disposition = 11;
+  string opened_by = 12;
+  string opened_at = 13;
+  optional string closed_at = 14;
+}
+
+message NcrQuery {
+  string status = 1;
+}
+
+message NcrList {
+  repeated Ncr ncrs = 1;
+}
+
+message OpenNcrRequest {
+  string work_order_id = 1;
+  string title = 2;
+  string detail = 3;
+  int32 qty = 4;
+  string severity = 5;
+}
+
+message CloseNcrRequest {
+  string id = 1;
+  string disposition = 2;
+}
+
+message Ticket {
+  string id = 1;
+  string number = 2;
+  string center_id = 3;
+  string center_name = 4;
+  string title = 5;
+  string detail = 6;
+  // LOW, NORMAL or HIGH
+  string severity = 7;
+  // OPEN, STARTED or DONE
+  string status = 8;
+  string opened_by = 9;
+  string opened_at = 10;
+  optional string closed_at = 11;
+}
+
+message TicketQuery {
+  string status = 1;
+}
+
+message TicketList {
+  repeated Ticket tickets = 1;
+}
+
+message OpenTicketRequest {
+  string center_id = 1;
+  string title = 2;
+  string detail = 3;
+  string severity = 4;
+  // The same key never opens two tickets.
+  optional string key = 5;
+}
+
+message CostQuery {
+  int32 days = 1;
+}
+
+message JobCost {
+  string work_order_id = 1;
+  string number = 2;
+  string item_name = 3;
+  string customer = 4;
+  int32 qty = 5;
+  string status = 6;
+  optional string line_id = 7;
+  Cost estimate = 8;
+  Cost actual = 9;
+  // What the customer pays. Filled in by the gateway from the sales service.
+  optional int64 price = 10;
+  optional string finished_at = 11;
+}
+
+message CostList {
+  repeated JobCost jobs = 1;
+}
+
+message ProductionSummary {
+  int32 open_orders = 1;
+  int32 late_orders = 2;
+  int32 running = 3;
+  int32 centers = 4;
+  int32 down = 5;
+  int32 parts_today = 6;
+  int32 open_ncrs = 7;
+  int32 pending_inspections = 8;
+  int32 open_tickets = 9;
+  double on_time = 10;
+  OeeDay oee = 11;
+  repeated kerf.Point started = 12;
+  repeated kerf.Point finished = 13;
+  Cost cost_mix = 14;
+}
+
+message ProductionAnalytics {
+  repeated OeeDay oee = 1;
+  repeated CenterLoad centers = 2;
+  repeated kerf.Point downtime = 3;
+  repeated Output output = 4;
+  repeated kerf.Point defects = 5;
+  repeated ProductCost products = 6;
+  double on_time = 7;
+  double on_time_before = 8;
+  double lead_days = 9;
+  double lead_days_before = 10;
+  double scrap_rate = 11;
+  double scrap_rate_before = 12;
+  double oee_now = 13;
+  double oee_before = 14;
+}
+
+message CenterLoad {
+  string name = 1;
+  double running = 2;
+  double down = 3;
+  double idle = 4;
+  double oee = 5;
+}
+
+message Output {
+  string label = 1;
+  int32 good = 2;
+  int32 scrap = 3;
+}
+
+message ProductCost {
+  string name = 1;
+  int64 estimate = 2;
+  int64 actual = 3;
+}

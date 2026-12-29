@@ -1,0 +1,102 @@
+spring:
+  threads.virtual.enabled: true
+  main.banner-mode: "off"
+  thymeleaf.check-template-location: false
+  jpa.open-in-view: false
+  lifecycle.timeout-per-shutdown-phase: 10s
+  grpc.client.channel:
+    identity.target: ${IDENTITY_URL:localhost:6001}
+    care.target: ${CARE_URL:localhost:6002}
+    schedule.target: ${SCHEDULE_URL:localhost:6003}
+    billing.target: ${BILLING_URL:localhost:6004}
+    insights.target: ${INSIGHTS_URL:localhost:6005}
+  # Every service shows itself to the monitor, once MONITOR is on.
+  boot.admin.client:
+    enabled: ${MONITOR:false}
+    url: ${MONITOR_SERVER:http://localhost:8190}
+    username: ${MONITOR_USER:monitor}
+    password: ${MONITOR_PASSWORD:monitor}
+    instance: { service-host-type: ip, metadata.tags.app: suture }
+suture:
+  internal-token: ${INTERNAL_TOKEN:dev-only}
+  demo-password: ${DEMO_PASSWORD:}
+  demo-months: ${DEMO_MONTHS:13}
+  simulate: ${SIMULATE:false}
+  undo-minutes: ${UNDO_MINUTES:10}
+management:
+  endpoints.web.exposure.include: health,info,metrics,loggers,env,beans,mappings,scheduledtasks,threaddump,flyway
+  endpoint:
+    health.show-details: always
+    env.show-values: never
+  info.java.enabled: true
+  tracing.sampling.probability: ${TRACE_SHARE:1.0}
+  opentelemetry.tracing.export.otlp.endpoint: ${OTLP_ENDPOINT:http://localhost:4318}/v1/traces
+  tracing.export.otlp.enabled: ${TRACES:false}
+  logging.export.otlp.enabled: false
+  otlp.metrics.export.enabled: false
+logging.level:
+  org.hibernate.orm.connections.pooling: warn
+  org.flywaydb: warn
+server:
+  shutdown: graceful
+
+---
+spring:
+  config.activate.on-profile: service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5436/suture_${spring.application.name}}?reWriteBatchedInserts=true
+    username: ${DATABASE_USER:suture}
+    password: ${POSTGRES_PASSWORD:suture}
+    hikari: { maximum-pool-size: 8, minimum-idle: 1 }
+  jpa:
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.time_zone: UTC
+  flyway.locations: classpath:db/common,classpath:db/${spring.application.name}
+  grpc.server.port: ${GRPC_PORT:6000}
+server.port: ${PORT:0}
+springdoc: { api-docs.enabled: false, swagger-ui.enabled: false }
+
+---
+spring:
+  config.activate.on-profile: identity
+  application.name: identity
+---
+spring:
+  config.activate.on-profile: care
+  application.name: care
+---
+spring:
+  config.activate.on-profile: schedule
+  application.name: schedule
+---
+spring:
+  config.activate.on-profile: billing
+  application.name: billing
+---
+spring:
+  config.activate.on-profile: insights
+  application.name: insights
+---
+spring:
+  config.activate.on-profile: gateway
+  application.name: gateway
+  grpc.server.enabled: false
+server:
+  port: ${PORT:4400}
+  forward-headers-strategy: framework
+  compression: { enabled: true, mime-types: "application/json" }
+springdoc:
+  api-docs: { path: /api/openapi.json, enabled: true }
+  swagger-ui: { path: /api/docs, enabled: true }
+---
+spring:
+  config.activate.on-profile: monitor
+  application.name: monitor
+  grpc.server.enabled: false
+  boot.admin:
+    client.enabled: false
+    discovery.enabled: false
+    ui: { title: Suture monitor, brand: Suture monitor }
+  security.user: { name: "${MONITOR_USER:monitor}", password: "${MONITOR_PASSWORD:monitor}" }
+server.port: ${PORT:8190}
+springdoc: { api-docs.enabled: false, swagger-ui.enabled: false }

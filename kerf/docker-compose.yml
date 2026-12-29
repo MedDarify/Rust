@@ -1,0 +1,156 @@
+name: kerf
+
+x-service: &service
+  image: ${BACKEND_IMAGE:-kerf-backend:latest}
+  build: { context: ./backend, args: { RELEASE: "${RELEASE:-local}" } }
+  restart: unless-stopped
+  depends_on:
+    db: { condition: service_healthy }
+  healthcheck:
+    test: ["CMD", "node", "dist/common/healthcheck.js"]
+    interval: 10s
+    timeout: 4s
+    start_period: 90s
+    start_interval: 1s
+  mem_limit: 420m
+
+x-env: &env
+  NODE_ENV: production
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Run "node ci/env.mjs" first}
+  COMPANY_TIMEZONE: ${COMPANY_TIMEZONE:-UTC}
+  DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+  IDENTITY_URL: identity:5001
+  PRODUCTION_URL: production:5002
+  SUPPLY_URL: supply:5003
+  SALES_URL: sales:5004
+  AGENTS_URL: agents:5005
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  OBSERVE_APP_KEY: ${OBSERVE_APP_KEY:-}
+  OBSERVE_APP_SECRET: ${OBSERVE_APP_SECRET:-}
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kerf
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "node ci/env.mjs" first}
+    ports: ["127.0.0.1:${DB_PORT:-5435}:5432"]
+    volumes: [db:/var/lib/postgresql]
+    configs: [{ source: databases, target: /docker-entrypoint-initdb.d/databases.sql }]
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U kerf -d kerf_agents -c 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+      start_interval: 1s
+
+  identity:
+    <<: *service
+    command: ["identity"]
+    environment: { <<: *env, SERVICE_NAME: identity, DATABASE_URL: "postgres://kerf:${POSTGRES_PASSWORD}@db:5432/kerf_identity" }
+  production:
+    <<: *service
+    command: ["production"]
+    environment: { <<: *env, SERVICE_NAME: production, DATABASE_URL: "postgres://kerf:${POSTGRES_PASSWORD}@db:5432/kerf_production", SIMULATE: "${SIMULATE:-false}" }
+  supply:
+    <<: *service
+    command: ["supply"]
+    environment: { <<: *env, SERVICE_NAME: supply, DATABASE_URL: "postgres://kerf:${POSTGRES_PASSWORD}@db:5432/kerf_supply" }
+  sales:
+    <<: *service
+    command: ["sales"]
+    environment: { <<: *env, SERVICE_NAME: sales, DATABASE_URL: "postgres://kerf:${POSTGRES_PASSWORD}@db:5432/kerf_sales" }
+  agents:
+    <<: *service
+    command: ["agents"]
+    environment: { <<: *env, SERVICE_NAME: agents, DATABASE_URL: "postgres://kerf:${POSTGRES_PASSWORD}@db:5432/kerf_agents", AGENT_INTERVAL_MINUTES: "${AGENT_INTERVAL_MINUTES:-10}" }
+
+  gateway:
+    <<: *service
+    command: ["gateway"]
+    environment: { <<: *env, SERVICE_NAME: gateway, PORT: 4300, COOKIE_SECURE: "${COOKIE_SECURE:-false}", JAEGER_URL: "http://localhost:${JAEGER_PORT:-16686}" }
+    ports: ["${API_PORT:-4300}:4300"]
+    depends_on: [identity, production, supply, sales, agents]
+
+  web:
+    image: ${FRONTEND_IMAGE:-kerf-frontend:latest}
+    build:
+      context: ./frontend
+      args: { RELEASE: "${RELEASE:-local}", OBSERVE_PUBLIC_KEY: "${OBSERVE_PUBLIC_KEY:-}" }
+      secrets: [observe_upload_token]
+    restart: unless-stopped
+    environment: { API_URL: "http://gateway:4300" }
+    ports: ["${APP_PORT:-3300}:3300"]
+    depends_on: [gateway]
+    mem_limit: 400m
+
+  jaeger:
+    image: jaegertracing/jaeger:2.11.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:${JAEGER_PORT:-16686}:16686"]
+    mem_limit: 300m
+
+  # The pipeline. Both start only when you ask for them:  docker compose --profile ci up -d --build jenkins sonarqube
+  jenkins:
+    profiles: [ci]
+    build: ./ci
+    image: kerf-jenkins
+    restart: unless-stopped
+    environment:
+      JENKINS_USER: ${JENKINS_USER:-admin}
+      JENKINS_PASSWORD: ${JENKINS_PASSWORD:-}
+      JENKINS_PORT: ${JENKINS_PORT:-8086}
+      SONAR_PORT: ${SONAR_PORT:-9000}
+      SONAR_PASSWORD: ${SONAR_PASSWORD:-}
+    # This computer only. Whoever controls this Jenkins controls Docker here.
+    ports: ["127.0.0.1:${JENKINS_PORT:-8086}:8080"]
+    volumes:
+      - jenkins:/var/jenkins_home
+      - .:/project:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    secrets: [kerf_env]
+    group_add: ["${DOCKER_GID:-0}"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8080/login >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+    mem_limit: 1200m
+
+  # Keeps its results in its own small database, which is fine for one team on one computer.
+  sonarqube:
+    profiles: [ci]
+    image: sonarqube:community
+    restart: unless-stopped
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      SONAR_WEB_JAVAOPTS: -Xmx512m
+      SONAR_CE_JAVAOPTS: -Xmx640m
+      SONAR_SEARCH_JAVAOPTS: -Xms512m -Xmx512m -XX:MaxDirectMemorySize=256m
+    ports: ["127.0.0.1:${SONAR_PORT:-9000}:9000"]
+    volumes: [sonar_data:/opt/sonarqube/data, sonar_extensions:/opt/sonarqube/extensions]
+    mem_limit: 2600m
+
+# Postgres runs this once, on its first start. Every service has a database of its own, and only talks to that one.
+configs:
+  databases:
+    content: |
+      CREATE DATABASE kerf_identity;
+      CREATE DATABASE kerf_production;
+      CREATE DATABASE kerf_supply;
+      CREATE DATABASE kerf_sales;
+      CREATE DATABASE kerf_agents;
+
+secrets:
+  observe_upload_token: { environment: OBSERVE_UPLOAD_TOKEN }
+  kerf_env:
+    file: ./.env
+
+volumes:
+  db:
+  jenkins:
+  sonar_data:
+  sonar_extensions:

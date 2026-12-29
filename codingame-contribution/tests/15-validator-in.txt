@@ -1,0 +1,101 @@
+100
+new qv
+read qv
+write qv
+borrow_mut qv by
+read by
+borrow_mut qv rv
+borrow_mut qv jv
+borrow qv gx
+borrow qv fq
+new ox
+borrow ox gz
+borrow qv fv
+borrow qv tw
+new mv
+borrow_mut mv mx
+write ox
+borrow qv tq
+new pw
+borrow_mut pw bq
+borrow qv hw
+borrow qv aw
+borrow pw qt
+read tq
+read pw
+read aw
+borrow pw hq
+read hw
+write mv
+write qv
+borrow qv cw
+borrow_mut mv mz
+new ax
+read ox
+write ax
+borrow pw ux
+read pw
+read hq
+write mz
+borrow ox eq
+borrow_mut ox nv
+borrow_mut mv rt
+borrow_mut qv qx
+new iy
+borrow_mut pw tv
+borrow_mut pw qq
+write iy
+borrow_mut ox cq
+borrow_mut qv kx
+borrow_mut ox nw
+borrow ox rx
+borrow_mut iy jx
+borrow qv ct
+borrow_mut ax ft
+read pw
+new iv
+borrow ox hx
+borrow qv az
+borrow_mut ax gt
+read ax
+move mv uw
+move qv dt
+read dt
+borrow pw dx
+write ox
+borrow dt ht
+move iv iw
+borrow pw lt
+borrow_mut pw ay
+borrow_mut iw sz
+borrow pw py
+borrow uw bz
+read ax
+borrow_mut dt ly
+write iw
+read pw
+borrow_mut dt fw
+borrow_mut iw kv
+borrow pw kz
+read kz
+write uw
+borrow ox aq
+borrow_mut iw ry
+move ox ot
+borrow iw ny
+borrow ot pz
+borrow_mut iy pq
+write iw
+borrow uw tt
+new sw
+borrow_mut ot dy
+borrow ot oy
+write iw
+borrow_mut dt jz
+borrow pw at
+read py
+borrow sw sx
+read iw
+borrow_mut pw mw
+borrow iw cx
+borrow sw st

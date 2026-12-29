@@ -1,0 +1,7 @@
+6
+new cup
+read cup
+move cup mug
+write mug
+write cup
+read mug

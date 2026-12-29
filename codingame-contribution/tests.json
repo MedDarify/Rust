@@ -1,0 +1,189 @@
+[
+ {
+  "title": "Simple move",
+  "test": {
+   "in": "4\nnew box\nwrite box\nmove box crate\nread box",
+   "out": "4 MOVED"
+  },
+  "validator": {
+   "in": "6\nnew cup\nread cup\nmove cup mug\nwrite mug\nwrite cup\nread mug",
+   "out": "5 MOVED"
+  }
+ },
+ {
+  "title": "Valid program",
+  "test": {
+   "in": "6\nnew a\nborrow a r\nread r\nwrite a\nmove a b\nread b",
+   "out": "OK"
+  },
+  "validator": {
+   "in": "7\nnew x\nborrow_mut x r\nwrite r\nread x\nmove x y\nborrow y s\nread s",
+   "out": "OK"
+  }
+ },
+ {
+  "title": "Write through a shared reference",
+  "test": {
+   "in": "5\nnew note\nborrow note view\nread view\nwrite view\nread note",
+   "out": "4 READONLY"
+  },
+  "validator": {
+   "in": "6\nnew list\nwrite list\nborrow list peek\nread list\nread peek\nwrite peek",
+   "out": "6 READONLY"
+  }
+ },
+ {
+  "title": "Two shared references",
+  "test": {
+   "in": "8\nnew book\nborrow book ann\nborrow book bob\nread ann\nread book\nread bob\nwrite book\nread book",
+   "out": "OK"
+  },
+  "validator": {
+   "in": "11\nnew map\nborrow map p\nborrow map q\nborrow map s\nread s\nread map\nread q\nread p\nwrite map\nborrow map t\nread t",
+   "out": "OK"
+  }
+ },
+ {
+  "title": "Write while shared",
+  "test": {
+   "in": "4\nnew score\nborrow score old\nwrite score\nread old",
+   "out": "3 BORROWED"
+  },
+  "validator": {
+   "in": "7\nnew total\nread total\nborrow total before\nread before\nwrite total\nread total\nread before",
+   "out": "5 BORROWED"
+  }
+ },
+ {
+  "title": "Read while exclusive",
+  "test": {
+   "in": "5\nnew page\nborrow_mut page pen\nwrite pen\nread page\nwrite pen",
+   "out": "4 BORROWED"
+  },
+  "validator": {
+   "in": "7\nnew wall\nwrite wall\nborrow_mut wall brush\nread brush\nwrite brush\nread wall\nread brush",
+   "out": "6 BORROWED"
+  }
+ },
+ {
+  "title": "Two exclusive references",
+  "test": {
+   "in": "5\nnew door\nborrow_mut door left\nborrow_mut door right\nwrite left\nwrite right",
+   "out": "3 BORROWED"
+  },
+  "validator": {
+   "in": "6\nnew road\nborrow_mut road east\nwrite east\nborrow_mut road west\nwrite west\nread east",
+   "out": "4 BORROWED"
+  }
+ },
+ {
+  "title": "Shared then exclusive",
+  "test": {
+   "in": "7\nnew tree\nborrow tree bird\nborrow tree cat\nread bird\nborrow_mut tree axe\nread cat\nwrite axe",
+   "out": "5 BORROWED"
+  },
+  "validator": {
+   "in": "8\nnew lake\nborrow lake fish\nborrow lake duck\nread duck\nread lake\nborrow_mut lake boat\nwrite boat\nread fish",
+   "out": "6 BORROWED"
+  }
+ },
+ {
+  "title": "Exclusive then shared",
+  "test": {
+   "in": "5\nnew song\nborrow_mut song edit\nborrow song listen\nread listen\nwrite edit",
+   "out": "3 BORROWED"
+  },
+  "validator": {
+   "in": "7\nnew film\nread film\nborrow_mut film cut\nwrite cut\nborrow film watch\nwrite cut\nread watch",
+   "out": "5 BORROWED"
+  }
+ },
+ {
+  "title": "Move while borrowed",
+  "test": {
+   "in": "4\nnew car\nborrow car key\nmove car truck\nread key",
+   "out": "3 BORROWED"
+  },
+  "validator": {
+   "in": "6\nnew ship\nborrow_mut ship crew\nwrite crew\nmove ship ferry\nread ferry\nread crew",
+   "out": "4 BORROWED"
+  }
+ },
+ {
+  "title": "References never used again",
+  "test": {
+   "in": "7\nnew sun\nborrow_mut sun a\nborrow_mut sun b\nborrow sun c\nwrite sun\nmove sun star\nread star",
+   "out": "OK"
+  },
+  "validator": {
+   "in": "9\nnew sky\nborrow sky a\nborrow_mut sky b\nwrite sky\nborrow_mut sky c\nread sky\nmove sky air\nborrow_mut air d\nwrite air",
+   "out": "OK"
+  }
+ },
+ {
+  "title": "Chain of moves",
+  "test": {
+   "in": "8\nnew one\nmove one two\nmove two three\nborrow three r\nread r\nmove three four\nread four\nmove two five",
+   "out": "8 MOVED"
+  },
+  "validator": {
+   "in": "9\nnew red\nmove red blue\nborrow_mut blue r\nwrite r\nmove blue green\nwrite green\nmove green pink\nread pink\nborrow green s",
+   "out": "9 MOVED"
+  }
+ },
+ {
+  "title": "Several variables",
+  "test": {
+   "in": "13\nnew sea\nnew sand\nborrow_mut sea wave\nborrow sand foot\nwrite wave\nread sand\nwrite wave\nread foot\nwrite sand\nborrow_mut sand dig\nread sea\nwrite sand\nwrite dig",
+   "out": "12 BORROWED"
+  },
+  "validator": {
+   "in": "14\nnew hat\nnew coat\nnew shoe\nborrow hat h\nborrow_mut coat c\nmove shoe boot\nread hat\nwrite c\nwrite boot\nread h\nwrite hat\nborrow coat d\nread c\nread d",
+   "out": "12 BORROWED"
+  }
+ },
+ {
+  "title": "Several errors",
+  "test": {
+   "in": "7\nnew egg\nborrow_mut egg hen\nborrow egg fox\nwrite fox\nmove egg nest\nread egg\nread hen",
+   "out": "3 BORROWED"
+  },
+  "validator": {
+   "in": "8\nnew ink\nborrow ink pot\nread ink\nwrite ink\nwrite pot\nmove ink jar\nread ink\nread pot",
+   "out": "4 BORROWED"
+  }
+ },
+ {
+  "title": "Long valid program",
+  "test": {
+   "in": "100\nnew px\nborrow_mut px dx\nwrite dx\nborrow_mut px ov\nread ov\nnew mz\nnew cv\nborrow_mut px rq\nwrite mz\nnew gq\nmove gq tw\nwrite tw\nborrow_mut px pz\nwrite mz\nborrow_mut cv ey\nborrow_mut px iq\nborrow_mut tw iy\nborrow px nv\nborrow_mut tw rz\nborrow_mut cv hv\nborrow cv tt\nread nv\nread tt\nread rz\nread cv\nread cv\nborrow_mut mz iv\nborrow mz qy\nread cv\nread nv\nwrite rz\nwrite px\nborrow_mut mz gx\nborrow tw bw\nmove px mv\nread tw\nmove mz ry\nmove cv nx\nread nx\nborrow_mut mv iz\nwrite tw\nborrow_mut tw cx\nwrite iz\nwrite nx\nborrow mv iw\nread nx\nmove ry nq\nborrow_mut mv uw\nborrow_mut nx hx\nborrow_mut tw mx\nborrow_mut tw qt\nread nq\nread tw\nborrow_mut nq uy\nborrow mv av\nborrow_mut mv nz\nborrow_mut nx pt\nborrow_mut nx jy\nread jy\nnew rv\nread nx\nborrow_mut mv rt\nborrow_mut nx oy\nread nq\nborrow_mut rv oq\nread tw\nmove nq dz\nborrow tw jz\nborrow nx dt\nnew my\nread nx\nborrow dz ut\nwrite rt\nborrow_mut rv bz\nread mv\nborrow_mut mv ex\nread mv\nread my\nnew cz\nborrow_mut my ft\nborrow_mut mv bx\nborrow_mut my aq\nwrite bz\nborrow nx fy\nborrow_mut my qv\nmove dz lx\nborrow_mut lx ux\nwrite bx\nmove my fv\nborrow_mut lx jw\nnew kq\nnew ct\nborrow_mut kq dw\nread nx\nborrow_mut ct uz\nborrow_mut fv gz\nwrite uz\nwrite bx\nborrow_mut nx tq\nborrow_mut mv et",
+   "out": "OK"
+  },
+  "validator": {
+   "in": "100\nnew qv\nread qv\nwrite qv\nborrow_mut qv by\nread by\nborrow_mut qv rv\nborrow_mut qv jv\nborrow qv gx\nborrow qv fq\nnew ox\nborrow ox gz\nborrow qv fv\nborrow qv tw\nnew mv\nborrow_mut mv mx\nwrite ox\nborrow qv tq\nnew pw\nborrow_mut pw bq\nborrow qv hw\nborrow qv aw\nborrow pw qt\nread tq\nread pw\nread aw\nborrow pw hq\nread hw\nwrite mv\nwrite qv\nborrow qv cw\nborrow_mut mv mz\nnew ax\nread ox\nwrite ax\nborrow pw ux\nread pw\nread hq\nwrite mz\nborrow ox eq\nborrow_mut ox nv\nborrow_mut mv rt\nborrow_mut qv qx\nnew iy\nborrow_mut pw tv\nborrow_mut pw qq\nwrite iy\nborrow_mut ox cq\nborrow_mut qv kx\nborrow_mut ox nw\nborrow ox rx\nborrow_mut iy jx\nborrow qv ct\nborrow_mut ax ft\nread pw\nnew iv\nborrow ox hx\nborrow qv az\nborrow_mut ax gt\nread ax\nmove mv uw\nmove qv dt\nread dt\nborrow pw dx\nwrite ox\nborrow dt ht\nmove iv iw\nborrow pw lt\nborrow_mut pw ay\nborrow_mut iw sz\nborrow pw py\nborrow uw bz\nread ax\nborrow_mut dt ly\nwrite iw\nread pw\nborrow_mut dt fw\nborrow_mut iw kv\nborrow pw kz\nread kz\nwrite uw\nborrow ox aq\nborrow_mut iw ry\nmove ox ot\nborrow iw ny\nborrow ot pz\nborrow_mut iy pq\nwrite iw\nborrow uw tt\nnew sw\nborrow_mut ot dy\nborrow ot oy\nwrite iw\nborrow_mut dt jz\nborrow pw at\nread py\nborrow sw sx\nread iw\nborrow_mut pw mw\nborrow iw cx\nborrow sw st",
+   "out": "OK"
+  }
+ },
+ {
+  "title": "Long program, late conflict",
+  "test": {
+   "in": "100\nnew ex\nborrow_mut ex lv\nread ex\nread ex\nread ex\nborrow_mut ex dq\nnew kt\nread dq\nborrow_mut kt lt\nborrow ex ft\nborrow kt qt\nread qt\nborrow_mut ex lq\nwrite kt\nread lq\nwrite ex\nnew iq\nwrite iq\nborrow_mut iq gy\nborrow_mut kt hy\nborrow_mut kt tw\nborrow ex sy\nread sy\nborrow kt lw\nborrow ex pw\nborrow_mut iq pv\nborrow ex kv\nborrow_mut kt nv\nborrow iq oq\nborrow iq ty\nmove kt ny\nborrow_mut ex mq\nnew gz\nborrow gz hq\nmove iq et\nborrow ex mx\nborrow et sv\nborrow gz gq\nread ex\nread et\nborrow ex mz\nwrite ny\nborrow et oy\nborrow_mut et fz\nmove gz cw\nread et\nborrow_mut cw qw\nread qw\nborrow_mut ny pz\nborrow_mut ny bv\nwrite cw\nborrow cw sz\nwrite et\nwrite bv\nborrow_mut et uw\nborrow_mut et tv\nread ny\nnew st\nread ny\nread mz\nmove cw ct\nwrite ex\nborrow_mut ny bw\nborrow_mut ex ly\nwrite ny\nborrow et ky\nborrow_mut ex kx\nborrow ct bt\nborrow_mut st lx\nwrite kx\nread ct\nwrite ny\nwrite bw\nwrite et\nread ky\nwrite bw\nread iq\nread mx\nread ky\nwrite sz\nread kt\nwrite kx\nread ly\nwrite kt\nwrite kx\nread mx\nwrite kt\nread iq\nwrite uw\nwrite et\nwrite sz\nwrite qw\nread sz\nwrite mz\nwrite kx\nwrite cw\nwrite tv\nread iq\nwrite gz\nwrite tv",
+   "out": "51 BORROWED"
+  },
+  "validator": {
+   "in": "100\nnew oz\nread oz\nread oz\nread oz\nborrow oz pt\nborrow_mut oz qz\nnew jq\nread qz\nborrow oz sw\nborrow_mut jq qx\nborrow oz lw\nwrite qx\nread sw\nread qx\nborrow_mut oz ot\nwrite oz\nnew et\nwrite et\nmove jq nv\nborrow_mut oz mx\nread mx\nread et\nborrow et mw\nwrite et\nborrow et bt\nborrow_mut et ly\nborrow et dq\nnew ev\nnew ox\nborrow oz my\nwrite oz\nborrow_mut et gx\nborrow_mut oz cy\nborrow ox dy\nwrite ox\nborrow ev pv\nread gx\nread nv\nread nv\nborrow ox hq\nborrow_mut ox gt\nborrow_mut et ux\nborrow nv rv\nborrow ox iq\nborrow ev oq\nborrow nv fz\nread ev\nborrow ox jy\nwrite nv\nborrow et mv\nborrow ev by\nborrow_mut oz rx\nread oz\nwrite ox\nmove ox oy\nmove nv bv\nmove et gy\nborrow gy ez\nwrite bv\nmove oz kq\nborrow_mut bv kt\nread ez\nread gy\nmove bv pq\nborrow_mut kq mq\nread oq\nread pq\nnew sv\nwrite kq\nmove oy cw\nborrow_mut cw lt\nborrow_mut cw ty\nwrite lt\nread jq\nwrite oy\nread et\nwrite lt\nwrite rx\nwrite oy\nwrite iq\nread iq\nwrite rx\nread lt\nwrite iq\nread by\nread kq\nread cy\nread mv\nread sv\nread cy\nread ty\nread gy\nwrite mv\nwrite mq\nwrite et\nwrite ty\nwrite sv\nwrite jq\nread bv\nread ox",
+   "out": "52 BORROWED"
+  }
+ },
+ {
+  "title": "Long program, late move error",
+  "test": {
+   "in": "100\nnew iw\nread iw\nwrite iw\nread iw\nwrite iw\nread iw\nwrite iw\nread iw\nread iw\nborrow iw nv\nborrow iw ow\nread ow\nread iw\nnew qx\nborrow qx eq\nread qx\nborrow_mut iw sv\nread qx\nread qx\nread sv\nborrow qx ox\nborrow qx bx\nborrow qx sw\nwrite sv\nwrite qx\nread sv\nborrow_mut iw mw\nborrow_mut iw ux\nborrow qx tq\nmove qx jv\nborrow_mut iw cv\nborrow jv tv\nmove iw rz\nborrow rz oy\nmove jv az\nnew hv\nread rz\nmove rz kz\nwrite kz\nwrite kz\nborrow az qz\nread az\nborrow az rv\nborrow hv gv\nborrow az nz\nnew hw\nmove hv lw\nborrow kz dz\nread az\nmove lw tt\nread qz\nmove hw ny\nborrow ny nq\nnew my\nread rv\nborrow_mut az pt\nmove my bt\nread nq\nread kz\nread kz\nread pt\nread pt\nnew tx\nborrow ny ly\nnew ax\nborrow kz ew\nread kz\nborrow bt ex\nread kz\nmove kz ov\nborrow_mut bt qw\nmove ny dw\nwrite rz\nread kz\nread iw\nwrite iw\nread rz\nwrite qw\nread qw\nread kz\nread my\nread ax\nread rz\nread iw\nwrite rz\nread qw\nwrite tt\nwrite tt\nwrite my\nwrite az\nwrite qw\nread iw\nread iw\nread pt\nwrite rz\nwrite ov\nwrite iw\nread tt\nwrite ny\nread hw",
+   "out": "73 MOVED"
+  },
+  "validator": {
+   "in": "100\nnew gv\nwrite gv\nborrow_mut gv kq\nwrite kq\nread gv\nwrite gv\nborrow gv gt\nborrow_mut gv gw\nborrow_mut gv lz\nnew ez\nborrow_mut gv bz\nread ez\nborrow_mut gv nz\nborrow_mut ez nv\nwrite gv\nborrow_mut ez jy\nread ez\nborrow_mut ez oz\nborrow_mut gv py\nborrow gv oq\nread oz\nread ez\nborrow ez mv\nborrow ez nt\nborrow ez ax\nborrow_mut ez sw\nborrow gv mq\nborrow_mut gv bx\nborrow_mut gv uy\nwrite uy\nwrite gv\nborrow gv ny\nborrow ez uv\nborrow_mut gv it\nborrow_mut gv ky\nread ky\nwrite ky\nborrow_mut gv jx\nwrite ez\nread jx\nborrow ez lq\nwrite jx\nborrow gv hw\nborrow ez ut\nborrow gv rv\nborrow_mut ez by\nborrow_mut ez gq\nborrow ez px\nborrow ez et\nread ez\nborrow gv lx\nread rv\nnew bw\nborrow bw mt\nborrow_mut gv tz\nborrow gv qw\nborrow_mut bw kz\nborrow bw dy\nborrow ez kx\nread dy\nborrow_mut ez ty\nwrite bw\nnew sq\nborrow ez rw\nborrow gv rq\nmove bw aw\nborrow aw ux\nborrow sq kt\nwrite aw\nborrow sq nw\nborrow_mut sq hq\nwrite aw\nwrite hq\nwrite gv\nread bw\nwrite hq\nread aw\nread hq\nwrite sq\nread hq\nwrite bw\nwrite ez\nwrite ez\nread bw\nread gv\nread ez\nread hq\nread sq\nread rw\nwrite bw\nread hq\nread ez\nread rw\nwrite aw\nwrite ez\nread rw\nread gv\nwrite sq\nwrite gv\nwrite hq",
+   "out": "75 MOVED"
+  }
+ }
+]

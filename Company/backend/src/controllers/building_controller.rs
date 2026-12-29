@@ -1,40 +1,56 @@
 use axum::{
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
     Json,
 };
 use uuid::Uuid;
 
 use crate::{
-    models::{Building, CreateBuilding},
+    core::{access::CurrentUser, error::AppResult, extract::Body},
+    models::{Building, CompanyFilter, CreateBuilding, UpdateBuilding},
     services::building_service,
     state::AppState,
 };
 
-pub async fn list(State(state): State<AppState>) -> Result<Json<Vec<Building>>, StatusCode> {
-    building_service::list(&state.pool)
-        .await
-        .map(Json)
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+pub async fn list(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Query(filter): Query<CompanyFilter>,
+) -> AppResult<Json<Vec<Building>>> {
+    Ok(Json(building_service::list(&state.pool, &user, filter.company_id).await?))
+}
+
+pub async fn get_by_id(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Path(id): Path<Uuid>,
+) -> AppResult<Json<Building>> {
+    Ok(Json(building_service::get_by_id(&state.pool, &user, id).await?))
 }
 
 pub async fn create(
     State(state): State<AppState>,
-    Json(payload): Json<CreateBuilding>,
-) -> Result<(StatusCode, Json<Building>), StatusCode> {
-    building_service::create(&state.pool, payload)
-        .await
-        .map(|b| (StatusCode::CREATED, Json(b)))
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+    user: CurrentUser,
+    Body(payload): Body<CreateBuilding>,
+) -> AppResult<(StatusCode, Json<Building>)> {
+    let created = building_service::create(&state.pool, &user, payload).await?;
+    Ok((StatusCode::CREATED, Json(created)))
+}
+
+pub async fn update(
+    State(state): State<AppState>,
+    user: CurrentUser,
+    Path(id): Path<Uuid>,
+    Body(payload): Body<UpdateBuilding>,
+) -> AppResult<Json<Building>> {
+    Ok(Json(building_service::update(&state.pool, &user, id, payload).await?))
 }
 
 pub async fn delete(
     State(state): State<AppState>,
+    user: CurrentUser,
     Path(id): Path<Uuid>,
-) -> Result<StatusCode, StatusCode> {
-    match building_service::delete(&state.pool, id).await {
-        Ok(true) => Ok(StatusCode::NO_CONTENT),
-        Ok(false) => Err(StatusCode::NOT_FOUND),
-        Err(_) => Err(StatusCode::INTERNAL_SERVER_ERROR),
-    }
+) -> AppResult<StatusCode> {
+    building_service::delete(&state.pool, &user, id).await?;
+    Ok(StatusCode::NO_CONTENT)
 }

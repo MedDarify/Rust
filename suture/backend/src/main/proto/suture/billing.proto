@@ -1,0 +1,64 @@
+syntax = "proto3";
+package suture;
+option java_package = "app.suture.proto";
+option java_multiple_files = true;
+import "suture/common.proto";
+
+// Claims, denials, appeals and money. Every amount is in whole cents.
+service Billing {
+  rpc GetMonth(Find) returns (MoneyMonth);
+  rpc GetRevenue(Find) returns (Revenue);
+  rpc ListClaims(Find) returns (Claims);
+  rpc GetClaim(Id) returns (ClaimFile);
+  rpc SendClaims(Ids) returns (Moved);
+  rpc FixClaim(ClaimFix) returns (Claim);
+  rpc WriteOff(Reason) returns (Claim);
+  rpc GetAppeals(Find) returns (Appeals);
+  rpc ApproveAppeals(Ids) returns (Batch);
+  rpc UndoBatch(Id) returns (Batch);
+  rpc ListBatches(Empty) returns (Batches);
+  rpc ListDeposits(Find) returns (Deposits);
+  rpc GetDeposit(Id) returns (DepositFile);
+  rpc SettleDeposit(Reason) returns (Deposit);
+  rpc ListInvoices(Find) returns (Invoices);
+  rpc TakePayment(PaymentRequest) returns (Invoice);
+  rpc Refund(PaymentRequest) returns (Invoice);
+  rpc GetPatientMoney(Id) returns (PatientMoney);
+  rpc Compare(Find) returns (Comparison);
+  rpc Search(Find) returns (Hits);
+}
+
+message Ids { repeated string ids = 1; string note = 2; }
+message Moved { int32 count = 1; int64 cents = 2; }
+message Reason { string id = 1; string text = 2; }
+message Payer { string code = 1; string name = 2; string kind = 3; }
+message Claim {
+  string id = 1; string claim_no = 2; string appointment_id = 3; string patient_id = 4; string patient_name = 5; string clinic_id = 6;
+  string staff_name = 7; string payer = 8; string service_code = 9; string service = 10; string kind = 11; string service_day = 12;
+  int64 cents = 13; int64 paid_cents = 14; string status = 15; string denial = 16; string denial_text = 17; string appeal_by = 18;
+  string auth_no = 19; bool has_note = 20; string member_no = 21; string sent_on = 22; string answered_on = 23; bool reworked = 24; int32 version = 25;
+}
+message Claims { repeated Claim rows = 1; int32 total = 2; int32 pages = 3; int64 cents = 4; repeated Slice by_status = 5; }
+message ClaimEvent { string at = 1; string text = 2; string actor = 3; string tone = 4; }
+message ClaimFile { Claim claim = 1; repeated ClaimEvent events = 2; repeated Slice similar = 3; }
+message ClaimFix { string id = 1; string auth_no = 2; string member_no = 3; int32 version = 4; }
+message Cell { string clinic_id = 1; string payer = 2; int64 allowed = 3; int64 paid = 4; int64 denied = 5; int64 waiting = 6; int64 draft = 7; int32 claims = 8; int32 denials = 9; }
+message Why { string clinic_id = 1; string payer = 2; string denial = 3; int32 claims = 4; int64 cents = 5; int32 can_appeal = 6; int64 appeal_cents = 7; }
+message DenialFlow { int32 claims = 1; int32 denied = 2; int32 reworked = 3; int32 recovered = 4; int32 untouched = 5; int32 waiting = 6; int32 written_off = 7; int64 recovered_cents = 8; double days = 9; int32 oldest_days = 10; }
+message MoneyMonth { repeated Cell cells = 1; repeated Why why = 2; DenialFlow flow = 3; int64 allowed_before = 4; int64 paid_before = 5; int32 denied_before = 6; int32 claims_before = 7; int32 drafts = 8; int64 draft_cents = 9; int32 open_denials = 10; repeated Payer payers = 11; }
+message RevenueMonth { string month = 1; string payer = 2; int64 paid = 3; int64 allowed = 4; }
+message Aging { string payer = 1; int64 fresh = 2; int64 month = 3; int64 older = 4; double days = 5; }
+message CohortCell { string month = 1; int32 after = 2; double share = 3; }
+message Revenue { repeated RevenueMonth months = 1; repeated Aging aging = 2; repeated CohortCell cohort = 3; repeated Payer payers = 4; }
+message Step { string label = 1; int64 cents = 2; string kind = 3; }
+message Comparison { repeated Step steps = 1; repeated Slice denials = 2; int64 now = 3; int64 before = 4; string cause = 5; int32 cause_claims = 6; int64 cause_cents = 7; string cause_payer = 8; string since = 9; repeated Slice kinds = 10; string now_label = 11; string before_label = 12; int32 claims_looked = 13; }
+message Appeals { repeated Claim ready = 1; repeated Claim held = 2; int64 ready_cents = 3; int64 held_cents = 4; double chance = 5; int32 looked_at = 6; }
+message Batch { string id = 1; int32 claims = 2; int64 cents = 3; string status = 4; string leaves_at = 5; string approved_by = 6; string created_at = 7; string title = 8; }
+message Batches { repeated Batch rows = 1; }
+message Deposit { string id = 1; string reference = 2; string payer = 3; string day = 4; int64 cents = 5; int64 expected = 6; string status = 7; string note = 8; int32 claims = 9; }
+message Deposits { repeated Deposit rows = 1; int64 cents = 2; int32 open = 3; int64 open_cents = 4; }
+message DepositFile { Deposit deposit = 1; repeated Claim claims = 2; }
+message Invoice { string id = 1; string invoice_no = 2; string patient_id = 3; string patient_name = 4; string clinic_id = 5; int64 cents = 6; int64 paid_cents = 7; string issued_on = 8; string due_on = 9; string status = 10; string about = 11; }
+message Invoices { repeated Invoice rows = 1; int32 total = 2; int32 pages = 3; int64 open_cents = 4; int64 late_cents = 5; }
+message PaymentRequest { string id = 1; int64 cents = 2; string method = 3; string note = 4; }
+message PatientMoney { repeated Claim claims = 1; repeated Invoice invoices = 2; int64 open_cents = 3; repeated Payer payers = 4; }

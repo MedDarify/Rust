@@ -1,0 +1,54 @@
+"use client";
+
+import { ReceiptText, Stethoscope, UserRound } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { useCalm, useCan } from "@/lib/hooks";
+import type { Hit } from "@/lib/types";
+import { showFinder, useStoreDispatch, useStoreState } from "@/store";
+import { api } from "@/store/api";
+import { NAV } from "./nav";
+
+export function Finder() {
+  const open = useStoreState((s) => s.ui.finder);
+  const dispatch = useStoreDispatch();
+  const [q, setQ] = useState("");
+  const calm = useCalm(q.trim(), 160);
+  const long = calm.length > 1;
+  const { currentData: hits } = api.useSearchQuery(calm, { skip: !long });
+  const can = useCan();
+  const router = useRouter();
+  const close = () => {
+    dispatch(showFinder(false));
+    setQ("");
+  };
+  const go = (href: string) => {
+    close();
+    router.push(href);
+  };
+  const pages = NAV.filter((p) => (!p.area || can(p.area)) && p.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const groups: [string, Hit[], typeof UserRound, (h: Hit) => string][] = long && hits
+    ? [["Patients", hits.patients, UserRound, (h) => `/app/patients/${h.id}`], ["Staff", hits.staff, Stethoscope, (h) => `/app/staff?q=${encodeURIComponent(h.title)}`], ["Claims", hits.claims, ReceiptText, (h) => `/app/billing/${h.id}`]]
+    : [];
+  // Enter opens the best match. When the matches change, the first one is picked again.
+  const first = groups.find(([, list]) => list.length)?.[1][0].id ?? pages[0]?.href ?? "";
+  const [picked, setPicked] = useState({ first, value: first });
+  return (
+    <CommandDialog open={open} onOpenChange={(o) => !o && close()} title="Find" description="Find a patient, a colleague, a claim or a page">
+      {/* The server already filtered, so the list shows what it gets. */}
+      <Command shouldFilter={false} value={picked.first === first ? picked.value : first} onValueChange={(value) => setPicked({ first, value })}>
+        <CommandInput placeholder="Name, MRN or claim number" value={q} onValueChange={setQ} />
+        <CommandList className="max-h-[min(60dvh,26rem)]">
+          <CommandEmpty>Nothing found.</CommandEmpty>
+          {groups.map(([name, list, Icon, href]) => list.length > 0 && (
+            <CommandGroup key={name} heading={name}>
+              {list.map((h) => <CommandItem key={h.id} value={h.id} onSelect={() => go(href(h))}><Icon /><span className="truncate">{h.title}</span><span className="ml-auto truncate text-xs text-soft">{h.sub}</span></CommandItem>)}
+            </CommandGroup>
+          ))}
+          {pages.length > 0 && <CommandGroup heading="Pages">{pages.map((p) => <CommandItem key={p.href} value={p.href} onSelect={() => go(p.href)}><p.icon />{p.name}</CommandItem>)}</CommandGroup>}
+        </CommandList>
+      </Command>
+    </CommandDialog>
+  );
+}

@@ -1,0 +1,52 @@
+# Read by the Configuration as Code plugin on every start.
+jenkins:
+  systemMessage: "Suture pipeline. Open the job “suture” and press Build with Parameters."
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_USER}"
+          password: "${JENKINS_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - file:
+              scope: GLOBAL
+              id: "suture-env"
+              description: "The .env file, for the deploy step"
+              fileName: ".env"
+              secretBytes: "${readFileBase64:/run/secrets/suture_env}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "sonar-admin"
+              description: "SonarQube on this computer"
+              username: "admin"
+              password: "${SONAR_PASSWORD}"
+
+unclassified:
+  location:
+    url: "http://localhost:${JENKINS_PORT}/"
+
+jobs:
+  - script: |
+      pipelineJob('suture') {
+        description('Checks, builds and (when you ask for it) deploys the folder on this computer, also what is not committed yet.')
+        parameters {
+          booleanParam('SONAR', true, 'Look at the code with SonarQube. Its gate can stop the build.')
+          booleanParam('DEPLOY', false, 'Also start the new version on this computer.')
+        }
+        logRotator { numToKeep(20) }
+        definition {
+          cps {
+            // The Jenkinsfile is read again for every build, so a change to it counts at once.
+            script("def file = node { readFile('/project/Jenkinsfile') }\nevaluate(file)")
+            sandbox()
+          }
+        }
+      }

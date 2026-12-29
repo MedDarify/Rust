@@ -1,0 +1,8 @@
+7
+new sun
+borrow_mut sun a
+borrow_mut sun b
+borrow sun c
+write sun
+move sun star
+read star

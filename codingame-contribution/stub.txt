@@ -1,0 +1,10 @@
+read n:int
+loop n read command:string(40)
+write answer
+
+INPUT
+n: The number of lines in the program.
+command: One command of the program, for example: borrow_mut x r
+
+OUTPUT
+The line number and the broken rule, or OK

@@ -1,0 +1,11 @@
+.env
+node_modules/
+.next/
+*.tsbuildinfo
+.DS_Store
+/backend/bin/
+/backend/coverage.out
+/backend/reports/
+/frontend/reports/
+/frontend/coverage/
+.scannerwork/

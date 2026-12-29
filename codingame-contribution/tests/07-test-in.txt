@@ -1,0 +1,6 @@
+5
+new door
+borrow_mut door left
+borrow_mut door right
+write left
+write right

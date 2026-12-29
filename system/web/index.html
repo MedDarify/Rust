@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company tasks</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark;
+  --page: #1a1a1a; --panel: #282828; --stripe: #303030; --raise: #3a3a3a;
+  --text: #f5f5f5; --soft: #a8a8a8; --line: #3e3e3e;
+  --brand: #ffa116; --low: #1cbbba; --mid: #ffb700; --high: #f8737a; --done: #2cbb5d;
+  --locked: #4a4a4a;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --page: #f0f0f0; --panel: #fff; --stripe: #f7f7f8; --raise: #e7e7e9;
+    --text: #1f1f1f; --soft: #616161; --line: #e2e2e4;
+    --brand: #b56a00; --low: #0a7f7f; --mid: #946200; --high: #d1303a; --done: #1c7f3e;
+    --locked: #c4c4c8;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+
+.top { background: var(--panel); border-bottom: 1px solid var(--line); }
+.top > div { max-width: 1160px; margin: auto; padding: 0 20px; min-height: 52px;
+  display: flex; align-items: center; gap: 24px; }
+.company { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+nav { display: flex; gap: 20px; align-self: stretch; }
+nav a { display: flex; align-items: center; color: var(--soft); text-decoration: none;
+  border-bottom: 2px solid transparent; border-top: 2px solid transparent; }
+nav a[aria-current] { color: var(--text); border-bottom-color: var(--text); }
+.server { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--soft);
+  white-space: nowrap; }
+.server svg { width: 24px; height: 24px; color: var(--brand); }
+.server.down { color: var(--high); }
+
+main { max-width: 1160px; margin: 24px auto; padding: 0 20px; display: grid; gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 312px; align-items: start; }
+aside { display: grid; gap: 16px; }
+.panel { background: var(--panel); border-radius: 8px; padding: 16px; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tools input { flex: 1 1 200px; min-width: 0; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 12px; }
+.tools button { padding: 6px 12px; border-radius: 6px; color: var(--soft); }
+.tools button[aria-pressed=true] { background: var(--raise); color: var(--text); }
+
+.cols { display: grid; grid-template-columns: 28px minmax(0, 1fr) 130px 76px 104px; gap: 12px;
+  align-items: center; width: 100%; padding: 11px 12px; text-align: left; }
+.labels { color: var(--soft); border-bottom: 1px solid var(--line); }
+.row:nth-child(even) { background: var(--panel); border-radius: 6px; }
+.row > button:hover .name { color: var(--brand); }
+.name { font-size: 15px; overflow-wrap: anywhere; }
+.who { color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.High { color: var(--high); } .Medium { color: var(--mid); } .Low { color: var(--low); }
+.late { color: var(--high); font-weight: 600; }
+.mark { width: 18px; height: 18px; display: block; }
+.more { padding: 0 12px 14px 52px; max-width: 72ch; color: var(--soft); }
+.more p { margin: 0 0 6px; color: var(--text); overflow-wrap: anywhere; }
+.more a { color: var(--brand); }
+.empty { padding: 32px 12px; color: var(--soft); }
+
+.solved { display: flex; align-items: center; gap: 18px; }
+.ring { width: 116px; height: 116px; flex: none; }
+.ring text { fill: var(--text); text-anchor: middle; }
+.split { flex: 1; display: grid; gap: 8px; }
+.split div { display: flex; justify-content: space-between; }
+.split b { color: var(--text); font-weight: 500; }
+
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; row-gap: 4px; }
+.cal span { height: 32px; display: grid; place-content: center; justify-items: center;
+  line-height: 1.2; }
+.cal .wd { color: var(--soft); }
+.cal .now { background: var(--done); color: #fff; border-radius: 50%; width: 32px; margin: auto; }
+.cal i { width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+.cal .now i { background: #fff; }
+.cal i.over { background: var(--high); }
+
+.person { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  width: 100%; padding: 14px 16px; text-align: left; border-radius: 8px; }
+.person:nth-child(odd) { background: var(--panel); }
+.person:hover .name, .person[aria-pressed=true] .name { color: var(--brand); }
+.minis { display: flex; } .minis > * { width: 34px; height: 38px; margin-left: -4px; }
+.sub { color: var(--soft); }
+
+.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+.badge { text-align: center; font-size: 13px; line-height: 1.35; }
+.badge .art { width: 68px; height: 76px; margin: 0 auto 6px; display: block; object-fit: contain; }
+.badge.no { color: var(--soft); }
+img.locked { filter: grayscale(1); opacity: .4; }
+.badge small { display: block; font-size: 12px; color: var(--soft); }
+
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .top > div { flex-wrap: wrap; gap: 0 20px; padding-top: 10px; }
+  nav { order: 3; width: 100%; } nav a { padding: 8px 0; }
+  .cols { grid-template-columns: 22px minmax(0, 1fr) 62px 84px; }
+  .cols .who { display: none; } .more { padding-left: 46px; }
+  .person { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <span class="company" id="company">Company</span>
+  <nav aria-label="Pages"><a href="#tasks">Tasks</a><a href="#people">People</a></nav>
+  <span class="server" id="server">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="10" stroke-width="2.4" stroke-dasharray="2 1.927"/>
+      <path d="M8.6 16.2V8h4.2a2.3 2.3 0 0 1 0 4.6H8.6m3.6 0 3.2 3.6" stroke-width="1.9"/>
+    </svg><span id="serverText">Rust server</span>
+  </span>
+</div></header>
+<main><section id="list"></section><aside id="side"></aside></main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const LEVELS = ['Low', 'Medium', 'High'];
+const FILTERS = { All: () => true, Todo: t => t.status === 'Todo',
+  'In progress': t => t.status === 'InProgress', Done: t => t.status === 'Done',
+  Overdue: t => t.overdue };
+let data, query = '', filter = 'All', open = null;
+
+// Badge art: color pair and glyph. A badges/<key>.png file replaces the drawing.
+const ART = {
+  'first-solve': ['#3ddc84', '#0c7a48', '<path d="m23 41 9 9 18-20"/>'],
+  'high-five': ['#ffc45c', '#c26a00', '<path d="M45 27H29l-2 13c9-5 19-1 19 7s-12 11-20 5"/>'],
+  'hard-mode': ['#ff8f8f', '#b3202f', '<path d="M40 22 25 43h11l-3 16 15-22H37z"/>'],
+  'clean-slate': ['#7fd8ff', '#1667a8', '<path d="M36 22c1 12 5 16 16 18-11 2-15 6-16 18-1-12-5-16-16-18 11-2 15-6 16-18z"/>'],
+  'delegator': ['#c9a6ff', '#6236b5', '<path d="M22 40h12m0 0 14-12M34 40l14 12M22 40h0M50 26h0M50 54h0"/>'],
+  'team-lead': ['#ffd84d', '#a37b00', '<path d="m22 51-2-22 10 9 6-13 6 13 10-9-2 22z"/>'],
+};
+function art(b, cls) {
+  const label = `${esc(b.name)}, ${b.earned ? 'earned' : 'not earned yet'}`;
+  if (data.art.includes(b.key))
+    return `<img class="${cls} ${b.earned ? '' : 'locked'}" src="/badges/${b.key}.png" alt="${label}">`;
+  const [hi, lo, glyph] = ART[b.key];
+  const [edge, face, ink] = b.earned ? [hi, lo, '#fff'] : ['var(--locked)', 'var(--panel)', 'var(--locked)'];
+  return `<svg class="${cls}" viewBox="0 0 72 80" role="img" aria-label="${label}"><title>${label}</title>
+    <path d="M36 4 67 22v36L36 76 5 58V22z" fill="${edge}" stroke="${edge}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M36 11 61 25.500v29L36 69 11 54.500v-29z" fill="${face}" stroke="${face}" stroke-width="3" stroke-linejoin="round"/>
+    ${b.earned ? '<path d="M36 11 61 25.500v14L11 50V25.500z" fill="#fff" opacity=".13"/>' : ''}
+    <g fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${glyph}</g></svg>`;
+}
+
+const mark = s => ({
+  Done: '<svg class="mark" viewBox="0 0 18 18" role="img" aria-label="Done"><path d="m3 9.500 4 4 8-9" fill="none" stroke="var(--done)" stroke-width="2"/></svg>',
+  InProgress: '<svg class="mark" viewBox="0 0 18 18" role="img" aria-label="In progress"><circle cx="9" cy="9" r="6" fill="none" stroke="var(--mid)" stroke-width="2"/><path d="M9 5a4 4 0 0 1 0 8z" fill="var(--mid)"/></svg>',
+  Todo: '<svg class="mark" viewBox="0 0 18 18" role="img" aria-label="Todo"></svg>',
+}[s]);
+
+const utc = iso => new Date(iso + 'T00:00:00Z');
+function due(t) {
+  if (!t.due) return '';
+  const days = (utc(t.due) - utc(data.today)) / 864e5;
+  if (t.overdue) return `<span class="late">${-days}d overdue</span>`;
+  if (t.status !== 'Done' && days < 2) return days ? 'Tomorrow' : 'Today';
+  return utc(t.due).toLocaleDateString(undefined, { timeZone: 'UTC', month: 'short', day: 'numeric',
+    year: t.due.slice(0, 4) === data.today.slice(0, 4) ? undefined : '2-digit' });
+}
+const person = id => data.people.find(p => p.id === id);
+
+function solved(tasks, heading) {
+  const total = tasks.length, done = tasks.filter(t => t.status === 'Done').length;
+  const C = 2 * Math.PI * 50;
+  let at = 0;
+  const arcs = LEVELS.map(l => {
+    const n = tasks.filter(t => t.priority === l).length;
+    const d = tasks.filter(t => t.priority === l && t.status === 'Done').length;
+    if (!n) return '';
+    const len = C * n / total, gap = n === total ? 0 : 5;
+    const arc = (size, o) => size > 0 ? `<circle cx="60" cy="60" r="50" fill="none" stroke="var(--${{Low:'low',Medium:'mid',High:'high'}[l]})"
+      stroke-width="6" opacity="${o}" stroke-dasharray="${size} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 60 60)"/>` : '';
+    const out = arc(len - gap, .25) + arc((len - gap) * d / n, 1);
+    at += len;
+    return out;
+  }).join('');
+  return `<div class="panel"><h2>${esc(heading)}</h2><div class="solved">
+    <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${done} of ${total} tasks done">${arcs}
+      <text x="60" y="62" font-size="28" font-weight="600">${done}</text>
+      <text x="60" y="80" font-size="13">of ${total} done</text></svg>
+    <div class="split">${LEVELS.map(l => { const g = tasks.filter(t => t.priority === l);
+      return `<div><span class="${l}">${l}</span><b>${g.filter(t => t.status === 'Done').length}/${g.length}</b></div>`; }).join('')}
+    </div></div></div>`;
+}
+
+function calendar() {
+  const [y, m, d] = data.today.split('-').map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1)), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(w => `<span class="wd">${w}</span>`).join('')
+    + '<span></span>'.repeat(first.getUTCDay());
+  for (let i = 1; i <= days; i++) {
+    const iso = `${data.today.slice(0, 8)}${String(i).padStart(2, '0')}`;
+    const on = data.tasks.filter(t => t.due === iso && t.status !== 'Done');
+    const tip = on.length ? ` title="${esc('Due: ' + on.map(t => t.title).join(', '))}"` : '';
+    cells += `<span class="${i === d ? 'now' : ''}"${tip}>${i}${on.length ? `<i class="${on.some(t => t.overdue) ? 'over' : ''}"></i>` : ''}</span>`;
+  }
+  const name = first.toLocaleDateString(undefined, { timeZone: 'UTC', month: 'long', year: 'numeric' });
+  return `<div class="panel"><h2>Due in ${esc(name)}</h2><div class="cal">${cells}</div></div>`;
+}
+
+function badgePanel(p) {
+  const n = p.badges.filter(b => b.earned).length;
+  return `<div class="panel"><h2>${n} of ${p.badges.length} badges</h2><div class="badges">${p.badges.map(b =>
+    `<div class="badge ${b.earned ? '' : 'no'}">${art(b, 'art')}${esc(b.name)}<small>${esc(b.how)}${b.earned ? '' : ` (${b.have}/${b.need})`}</small></div>`).join('')}</div></div>`;
+}
+
+function topBadges() {
+  const rows = data.people.map(p => [p, p.badges.filter(b => b.earned)]).filter(r => r[1].length)
+    .sort((a, b) => b[1].length - a[1].length).slice(0, 5);
+  return `<div class="panel"><h2>Most badges</h2>${rows.map(([p, got]) =>
+    `<button class="person" style="padding:6px 0;background:none" data-person="${p.id}"><span class="name">${esc(p.name)}</span>
+     <span class="minis">${got.map(b => art(b, '')).join('')}</span></button>`).join('')
+    || '<span class="sub">Finish a task to earn the first one.</span>'}</div>`;
+}
+
+function rows() {
+  const q = query.trim().toLowerCase();
+  const list = data.tasks.filter(FILTERS[filter]).filter(t =>
+    `${t.id}. ${t.title} ${t.description} ${person(t.assignee)?.name ?? ''}`.toLowerCase().includes(q));
+  $('rows').innerHTML = list.map(t => {
+    const who = person(t.assignee);
+    return `<div class="row"><button class="cols" data-task="${t.id}" aria-expanded="${open === t.id}">
+      ${mark(t.status)}<span class="name">${t.id}. ${esc(t.title)}</span><span class="who">${esc(who?.name)}</span>
+      <span class="${t.priority}">${t.priority}</span><span>${due(t)}</span></button>
+      ${open === t.id ? `<div class="more"><p>${esc(t.description) || 'No description.'}</p>
+        Assigned to ${who ? `<a href="#person-${who.id}">${esc(who.name)}</a>` : 'nobody'}${t.assigned_by ? ` by ${esc(t.assigned_by)}` : ''}</div>` : ''}</div>`;
+  }).join('') || `<div class="empty">${data.tasks.length ? 'No tasks match. Clear the search or choose All.' : 'No tasks yet. Create one in the terminal app under Tasks.'}</div>`;
+}
+
+function render() {
+  const hash = location.hash.slice(1) || 'tasks', people = hash.startsWith('pe');
+  document.querySelectorAll('nav a').forEach(a =>
+    a.hash === (people ? '#people' : '#tasks') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('company').textContent = document.title = data.company;
+  if (!people) {
+    if (!$('rows')) {
+      $('list').innerHTML = `<div class="tools"><input id="q" type="search" placeholder="Search tasks or people" aria-label="Search tasks or people">
+        ${Object.keys(FILTERS).map(f => `<button data-filter="${f}">${f}</button>`).join('')}</div>
+        <div class="cols labels"><span></span><span>Title</span><span class="who">Assigned to</span><span>Priority</span><span>Due</span></div>
+        <div id="rows"></div>`;
+      $('q').value = query;
+      $('q').oninput = e => { query = e.target.value; rows(); };
+    }
+    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
+    rows();
+    $('side').innerHTML = solved(data.tasks, 'Progress') + calendar() + topBadges();
+    return;
+  }
+  const p = person(Number(hash.split('-')[1])) ?? data.people[0];
+  $('list').innerHTML = data.people.map(e => `<button class="person" data-person="${e.id}" aria-pressed="${e === p}">
+    <span><span class="name">${esc(e.name)}</span> <span class="sub">@${esc(e.username)}</span><br>
+    <span class="sub">${esc(e.department)}, ${esc(e.roles)}</span></span>
+    <span class="minis">${e.badges.filter(b => b.earned).map(b => art(b, '')).join('')}</span></button>`).join('')
+    || '<div class="empty">Nobody here yet. Hire someone in the terminal app under People.</div>';
+  $('side').innerHTML = p ? badgePanel(p) + solved(data.tasks.filter(t => t.assignee === p.id), p.name) : '';
+}
+
+document.onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { task, person: who, filter: f } = b.dataset;
+  if (who) { location.hash = `person-${who}`; return; }
+  if (f) { filter = f; render(); }
+  if (task) { open = open === +task ? null : +task; rows(); document.querySelector(`[data-task="${task}"]`)?.focus(); }
+};
+onhashchange = () => data && render();
+
+let last = '';
+async function load() {
+  let text, message = '';
+  try {
+    const res = await fetch('/api/dashboard');
+    text = await res.text();
+    if (!res.ok) message = JSON.parse(text).error;
+    $('serverText').textContent = 'Rust server';
+    $('server').classList.remove('down');
+  } catch {
+    $('serverText').textContent = 'Server stopped';
+    $('server').classList.add('down');
+    message = 'The server is not running. Start it with: cargo run -- serve';
+    if (data) return;
+  }
+  if (message) {
+    data = null; last = '';
+    $('list').innerHTML = `<div class="panel">${esc(message)}</div>`;
+    $('side').innerHTML = '';
+  } else if (text !== last) {   // Redraw only on real changes, to keep focus and scroll.
+    last = text; data = JSON.parse(text); render();
+  }
+}
+load();
+setInterval(() => document.hidden || load(), 5000);
+</script>
+</body>
+</html>

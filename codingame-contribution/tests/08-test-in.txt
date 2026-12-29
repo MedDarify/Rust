@@ -1,0 +1,8 @@
+7
+new tree
+borrow tree bird
+borrow tree cat
+read bird
+borrow_mut tree axe
+read cat
+write axe

@@ -1,0 +1,44 @@
+A small language uses the ownership rules of Rust. Find the first line of a program that breaks a rule. Knowing Rust is not required.
+
+<<Commands>>
+
+{{new x}} : creates the variable x.
+{{move x y}} : moves the value of x into a new variable y. x becomes unusable.
+{{borrow x r}} : creates r, a shared reference to the variable x.
+{{borrow_mut x r}} : creates r, an exclusive reference to the variable x.
+{{read a}} : reads the variable a, or reads through the reference a.
+{{write a}} : changes the variable a, or writes through the reference a.
+
+<<Active references>>
+
+A reference is <<active>> after the line that creates it and before the last line of the program that names it. A reference that is never named again is never active.
+
+<<Rules>>
+
+<<MOVED:>> a variable cannot be named again after its value was moved.
+
+<<READONLY:>> {{write}} cannot be used on a shared reference.
+
+<<BORROWED:>> a variable cannot be accessed directly in these cases:
+- {{read x}} or {{borrow x r}} while an exclusive reference to x is active.
+- {{write x}}, {{move x y}} or {{borrow_mut x r}} while any reference to x is active.
+
+Reading or writing through a reference is not a direct access to the variable.
+
+A line never breaks more than one rule, provided that all lines before it are valid.
+
+Input
+
+<<Line 1:>> An integer [[n]], the number of lines in the program.
+<<Next [[n]] lines:>> One command per line, as described above.
+
+Output
+
+<<Line 1:>> The number of the first invalid line (the first line is 1) and the name of the broken rule, separated by a space. If all lines are valid, {{OK}}.
+
+Constraints
+
+2 ≤ [[n]] ≤ 100
+Names contain 1 to 10 lowercase letters.
+Each variable or reference is created once, before any other line names it.
+The first name after {{move}}, {{borrow}} and {{borrow_mut}} is always a variable, never a reference.

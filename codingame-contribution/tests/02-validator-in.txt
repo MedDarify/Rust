@@ -1,0 +1,8 @@
+7
+new x
+borrow_mut x r
+write r
+read x
+move x y
+borrow y s
+read s

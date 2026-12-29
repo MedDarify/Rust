@@ -1,0 +1,2412 @@
+{
+  "nodes": {
+    "89215767": {
+      "id": "89215767",
+      "label": "IdentityModule",
+      "metadata": {
+        "type": "module",
+        "global": false,
+        "dynamic": false,
+        "internal": false
+      }
+    },
+    "203550704": {
+      "id": "203550704",
+      "label": "ExternalContextCreator",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "ExternalContextCreator",
+        "initTime": 1.6110000000000184
+      }
+    },
+    "211246865": {
+      "id": "211246865",
+      "label": "ObjectivesRegistry",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "ObjectivesRegistry",
+        "initTime": 2.0143329999999935
+      }
+    },
+    "225063248": {
+      "id": "225063248",
+      "label": "InternalCoreModule",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "InternalCoreModule",
+        "initTime": 1.9676660000000084
+      }
+    },
+    "266839889": {
+      "id": "266839889",
+      "label": "EntityManager",
+      "parent": "-1026304274",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "TypeOrmCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "EntityManager",
+        "initTime": 1.5458340000000135
+      }
+    },
+    "324770863": {
+      "id": "324770863",
+      "label": "BullObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "BullObserveAgentService",
+        "initTime": 2.0931249999999864
+      }
+    },
+    "370875153": {
+      "id": "370875153",
+      "label": "ModuleRef",
+      "parent": "89215767",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "IdentityModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ModuleRef"
+      }
+    },
+    "400681591": {
+      "id": "400681591",
+      "label": "DiscoveryService",
+      "parent": "-643397745",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "DiscoveryModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "DiscoveryService",
+        "initTime": 1.598040999999995
+      }
+    },
+    "420103877": {
+      "id": "420103877",
+      "label": "GraphQLObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "GraphQLObserveAgentService",
+        "initTime": 2.1903330000000096
+      }
+    },
+    "555176277": {
+      "id": "555176277",
+      "label": "InternalCoreModule",
+      "metadata": {
+        "type": "module",
+        "global": true,
+        "dynamic": true,
+        "internal": true
+      }
+    },
+    "596265659": {
+      "id": "596265659",
+      "label": "ObserveModule",
+      "metadata": {
+        "type": "module",
+        "global": true,
+        "dynamic": true,
+        "internal": false
+      }
+    },
+    "671882984": {
+      "id": "671882984",
+      "label": "Reflector",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "Reflector",
+        "initTime": 1.8277500000000089
+      }
+    },
+    "731684192": {
+      "id": "731684192",
+      "label": "TypeOrmCoreModule",
+      "parent": "-1026304274",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "TypeOrmCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "TypeOrmCoreModule",
+        "initTime": 1.575540999999987
+      }
+    },
+    "1180385188": {
+      "id": "1180385188",
+      "label": "HttpObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "HttpObserveAgentService",
+        "initTime": 2.2347910000000013
+      }
+    },
+    "1434456218": {
+      "id": "1434456218",
+      "label": "Reflector",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": true,
+        "token": "Reflector",
+        "initTime": 2.3121249999999804
+      }
+    },
+    "1471528371": {
+      "id": "1471528371",
+      "label": "ScheduleObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "ScheduleObserveAgentService",
+        "initTime": 2.0837499999999807
+      }
+    },
+    "1475573941": {
+      "id": "1475573941",
+      "label": "ModuleRef",
+      "parent": "-2135742481",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "TypeOrmModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ModuleRef"
+      }
+    },
+    "1663619894": {
+      "id": "1663619894",
+      "label": "ApplicationConfig",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ApplicationConfig"
+      }
+    },
+    "1728402244": {
+      "id": "1728402244",
+      "label": "ASSERT_MODULE_OPTIONS",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "ASSERT_MODULE_OPTIONS",
+        "initTime": 1.8782500000000084
+      }
+    },
+    "1817334964": {
+      "id": "1817334964",
+      "label": "ModuleRef",
+      "parent": "-1026304274",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "TypeOrmCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ModuleRef"
+      }
+    },
+    "1919157847": {
+      "id": "1919157847",
+      "label": "REQUEST",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": false,
+        "scope": 2,
+        "transient": false,
+        "exported": true,
+        "token": "REQUEST"
+      }
+    },
+    "1996212872": {
+      "id": "1996212872",
+      "label": "OutgoingObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "OutgoingObserveAgentService",
+        "initTime": 2.0628750000000196
+      }
+    },
+    "2075644217": {
+      "id": "2075644217",
+      "label": "TypeOrmModuleOptions",
+      "parent": "-1026304274",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "TypeOrmCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "TypeOrmModuleOptions"
+      }
+    },
+    "2131668013": {
+      "id": "2131668013",
+      "label": "OBSERVE_OPTIONS",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "OBSERVE_OPTIONS"
+      }
+    },
+    "-1486320561": {
+      "id": "-1486320561",
+      "label": "ModuleRef",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ModuleRef"
+      }
+    },
+    "-651043398": {
+      "id": "-651043398",
+      "label": "ApplicationConfig",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ApplicationConfig"
+      }
+    },
+    "-255469305": {
+      "id": "-255469305",
+      "label": "INQUIRER",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 1,
+        "transient": true,
+        "exported": true,
+        "token": "INQUIRER"
+      }
+    },
+    "-26938366": {
+      "id": "-26938366",
+      "label": "ModulesContainer",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "ModulesContainer",
+        "initTime": 1.6068749999999739
+      }
+    },
+    "-326832201": {
+      "id": "-326832201",
+      "label": "HttpAdapterHost",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "HttpAdapterHost",
+        "initTime": 1.602125000000001
+      }
+    },
+    "-702581189": {
+      "id": "-702581189",
+      "label": "LazyModuleLoader",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "LazyModuleLoader",
+        "initTime": 1.595249999999993
+      }
+    },
+    "-1904419534": {
+      "id": "-1904419534",
+      "label": "SerializedGraph",
+      "parent": "555176277",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "InternalCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "SerializedGraph",
+        "initTime": 1.5897080000000017
+      }
+    },
+    "-274157484": {
+      "id": "-274157484",
+      "label": "IdentityModule",
+      "parent": "89215767",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "IdentityModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "IdentityModule",
+        "initTime": 1.588041000000004
+      }
+    },
+    "-1182541316": {
+      "id": "-1182541316",
+      "label": "ApplicationConfig",
+      "parent": "89215767",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "IdentityModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ApplicationConfig"
+      }
+    },
+    "-622722911": {
+      "id": "-622722911",
+      "label": "IdentityService",
+      "parent": "89215767",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "IdentityModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "IdentityService",
+        "initTime": 2.057916000000006
+      }
+    },
+    "-1725076860": {
+      "id": "-1725076860",
+      "label": "IdentityController",
+      "parent": "89215767",
+      "metadata": {
+        "type": "controller",
+        "internal": false,
+        "sourceModuleName": "IdentityModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "IdentityController",
+        "initTime": 0.08262500000000728
+      }
+    },
+    "-1757291264": {
+      "id": "-1757291264",
+      "label": "ObserveModule",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ObserveModule",
+        "initTime": 1.9591250000000002
+      }
+    },
+    "-87385215": {
+      "id": "-87385215",
+      "label": "ModuleRef",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ModuleRef"
+      }
+    },
+    "-1991405329": {
+      "id": "-1991405329",
+      "label": "OpenTelemetryInteropGate",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "OpenTelemetryInteropGate",
+        "initTime": 2.2997500000000173
+      }
+    },
+    "-1319253764": {
+      "id": "-1319253764",
+      "label": "AsyncLocalStorage",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": true,
+        "token": "AsyncLocalStorage"
+      }
+    },
+    "-611947571": {
+      "id": "-611947571",
+      "label": "OperationTraceRegistry",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "OperationTraceRegistry",
+        "initTime": 1.8376250000000027
+      }
+    },
+    "-863373952": {
+      "id": "-863373952",
+      "label": "TracerService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "TracerService",
+        "initTime": 2.273791999999986
+      }
+    },
+    "-487083848": {
+      "id": "-487083848",
+      "label": "LoggerPatcherService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "LoggerPatcherService",
+        "initTime": 1.830083000000002
+      }
+    },
+    "-1823059775": {
+      "id": "-1823059775",
+      "label": "RpcObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "RpcObserveAgentService",
+        "initTime": 2.2143330000000105
+      }
+    },
+    "-1814805087": {
+      "id": "-1814805087",
+      "label": "ObserveAgentWorker",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "ObserveAgentWorker",
+        "initTime": 2.1657920000000104
+      }
+    },
+    "-189988294": {
+      "id": "-189988294",
+      "label": "ObserveAgentSharedBuffer",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "ObserveAgentSharedBuffer",
+        "initTime": 2.0886660000000177
+      }
+    },
+    "-2113385034": {
+      "id": "-2113385034",
+      "label": "TraceSamplerService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "TraceSamplerService",
+        "initTime": 1.707125000000019
+      }
+    },
+    "-906145248": {
+      "id": "-906145248",
+      "label": "NodeRuntimeMetricsService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "NodeRuntimeMetricsService",
+        "initTime": 1.7014580000000024
+      }
+    },
+    "-1519852390": {
+      "id": "-1519852390",
+      "label": "StdoutForwarderService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "StdoutForwarderService",
+        "initTime": 2.1107920000000036
+      }
+    },
+    "-1145468947": {
+      "id": "-1145468947",
+      "label": "QueueObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "QueueObserveAgentService",
+        "initTime": 2.102499999999992
+      }
+    },
+    "-2025161224": {
+      "id": "-2025161224",
+      "label": "WsObserveAgentService",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "WsObserveAgentService",
+        "initTime": 2.073874999999987
+      }
+    },
+    "-866031189": {
+      "id": "-866031189",
+      "label": "OtlpTraceExporter",
+      "parent": "596265659",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "ObserveModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": false,
+        "token": "OtlpTraceExporter",
+        "initTime": 1.878707999999989
+      }
+    },
+    "-643397745": {
+      "id": "-643397745",
+      "label": "DiscoveryModule",
+      "metadata": {
+        "type": "module",
+        "global": false,
+        "dynamic": false,
+        "internal": false
+      }
+    },
+    "-1048394624": {
+      "id": "-1048394624",
+      "label": "DiscoveryModule",
+      "parent": "-643397745",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "DiscoveryModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "DiscoveryModule",
+        "initTime": 1.1638329999999826
+      }
+    },
+    "-501891371": {
+      "id": "-501891371",
+      "label": "ModuleRef",
+      "parent": "-643397745",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "DiscoveryModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ModuleRef"
+      }
+    },
+    "-1413161654": {
+      "id": "-1413161654",
+      "label": "ApplicationConfig",
+      "parent": "-643397745",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "DiscoveryModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ApplicationConfig"
+      }
+    },
+    "-438112115": {
+      "id": "-438112115",
+      "label": "MetadataScanner",
+      "parent": "-643397745",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "DiscoveryModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "MetadataScanner",
+        "initTime": 1.154042000000004
+      }
+    },
+    "-2135742481": {
+      "id": "-2135742481",
+      "label": "TypeOrmModule",
+      "metadata": {
+        "type": "module",
+        "global": false,
+        "dynamic": true,
+        "internal": false
+      }
+    },
+    "-1872891520": {
+      "id": "-1872891520",
+      "label": "TypeOrmModule",
+      "parent": "-2135742481",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "TypeOrmModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "TypeOrmModule",
+        "initTime": 1.1430000000000007
+      }
+    },
+    "-1068388246": {
+      "id": "-1068388246",
+      "label": "ApplicationConfig",
+      "parent": "-2135742481",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "TypeOrmModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ApplicationConfig"
+      }
+    },
+    "-1026304274": {
+      "id": "-1026304274",
+      "label": "TypeOrmCoreModule",
+      "metadata": {
+        "type": "module",
+        "global": true,
+        "dynamic": true,
+        "internal": false
+      }
+    },
+    "-2035045911": {
+      "id": "-2035045911",
+      "label": "ApplicationConfig",
+      "parent": "-1026304274",
+      "metadata": {
+        "type": "provider",
+        "internal": true,
+        "sourceModuleName": "TypeOrmCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "ApplicationConfig"
+      }
+    },
+    "-2103415210": {
+      "id": "-2103415210",
+      "label": "DataSource",
+      "parent": "-1026304274",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "TypeOrmCoreModule",
+        "durable": false,
+        "static": true,
+        "transient": false,
+        "exported": true,
+        "token": "DataSource",
+        "initTime": 1.034374999999983
+      }
+    },
+    "-1464343973": {
+      "id": "-1464343973",
+      "label": "TypeOrmDataSourceName",
+      "parent": "-1026304274",
+      "metadata": {
+        "type": "provider",
+        "internal": false,
+        "sourceModuleName": "TypeOrmCoreModule",
+        "durable": false,
+        "static": true,
+        "scope": 0,
+        "transient": false,
+        "exported": false,
+        "token": "TypeOrmDataSourceName"
+      }
+    }
+  },
+  "edges": {
+    "169974680": {
+      "source": "-1991405329",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OpenTelemetryInteropGate",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "OpenTelemetryInteropGate",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "169974680"
+    },
+    "184060730": {
+      "source": "-643397745",
+      "target": "555176277",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "DiscoveryModule",
+        "targetModuleName": "InternalCoreModule"
+      },
+      "id": "184060730"
+    },
+    "184251454": {
+      "source": "596265659",
+      "target": "-1026304274",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "ObserveModule",
+        "targetModuleName": "TypeOrmCoreModule"
+      },
+      "id": "184251454"
+    },
+    "189694679": {
+      "source": "1434456218",
+      "target": "671882984",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "InternalCoreModule",
+        "sourceClassName": "Reflector",
+        "targetClassName": "Reflector",
+        "sourceClassToken": "Reflector",
+        "targetClassToken": "Reflector",
+        "targetModuleName": "InternalCoreModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor",
+        "internal": true
+      },
+      "id": "189694679"
+    },
+    "199531115": {
+      "source": "1180385188",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "HttpObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "HttpObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "199531115"
+    },
+    "273126315": {
+      "source": "-1145468947",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "QueueObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "QueueObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "273126315"
+    },
+    "279152798": {
+      "source": "89215767",
+      "target": "-1026304274",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "IdentityModule",
+        "targetModuleName": "TypeOrmCoreModule"
+      },
+      "id": "279152798"
+    },
+    "280090302": {
+      "source": "-1026304274",
+      "target": "596265659",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "TypeOrmCoreModule",
+        "targetModuleName": "ObserveModule"
+      },
+      "id": "280090302"
+    },
+    "286655318": {
+      "source": "-643397745",
+      "target": "596265659",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "DiscoveryModule",
+        "targetModuleName": "ObserveModule"
+      },
+      "id": "286655318"
+    },
+    "330786873": {
+      "source": "1996212872",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OutgoingObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "OutgoingObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "330786873"
+    },
+    "394220419": {
+      "source": "-611947571",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OperationTraceRegistry",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "OperationTraceRegistry",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "394220419"
+    },
+    "453616397": {
+      "source": "420103877",
+      "target": "-2113385034",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "TraceSamplerService",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "TraceSamplerService",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 4,
+        "injectionType": "constructor"
+      },
+      "id": "453616397"
+    },
+    "501302063": {
+      "source": "324770863",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "BullObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "BullObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "501302063"
+    },
+    "535578349": {
+      "source": "-1814805087",
+      "target": "-866031189",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentWorker",
+        "targetClassName": "OtlpTraceExporter",
+        "sourceClassToken": "ObserveAgentWorker",
+        "targetClassToken": "OtlpTraceExporter",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 4,
+        "injectionType": "constructor"
+      },
+      "id": "535578349"
+    },
+    "536011974": {
+      "source": "-487083848",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "LoggerPatcherService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "LoggerPatcherService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "536011974"
+    },
+    "621858764": {
+      "source": "420103877",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "621858764"
+    },
+    "756312543": {
+      "source": "-1145468947",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "QueueObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "QueueObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "756312543"
+    },
+    "779481274": {
+      "source": "-1823059775",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "RpcObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "RpcObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "779481274"
+    },
+    "819488232": {
+      "source": "1728402244",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ASSERT_MODULE_OPTIONS",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "ASSERT_MODULE_OPTIONS",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "819488232"
+    },
+    "857517337": {
+      "source": "-1814805087",
+      "target": "-906145248",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentWorker",
+        "targetClassName": "NodeRuntimeMetricsService",
+        "sourceClassToken": "ObserveAgentWorker",
+        "targetClassToken": "NodeRuntimeMetricsService",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "857517337"
+    },
+    "898832250": {
+      "source": "1996212872",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OutgoingObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "OutgoingObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "898832250"
+    },
+    "908756409": {
+      "source": "-1814805087",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentWorker",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "ObserveAgentWorker",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "908756409"
+    },
+    "950258542": {
+      "source": "324770863",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "BullObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "BullObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "950258542"
+    },
+    "968486427": {
+      "source": "89215767",
+      "target": "-2135742481",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "IdentityModule",
+        "targetModuleName": "TypeOrmModule"
+      },
+      "id": "968486427"
+    },
+    "1016111457": {
+      "source": "-2025161224",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "WsObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "WsObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 4,
+        "injectionType": "constructor"
+      },
+      "id": "1016111457"
+    },
+    "1038800808": {
+      "source": "-1757291264",
+      "target": "-326832201",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveModule",
+        "targetClassName": "HttpAdapterHost",
+        "sourceClassToken": "ObserveModule",
+        "targetClassToken": "HttpAdapterHost",
+        "targetModuleName": "InternalCoreModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor",
+        "internal": true
+      },
+      "id": "1038800808"
+    },
+    "1049182900": {
+      "source": "1471528371",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ScheduleObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "ScheduleObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "1049182900"
+    },
+    "1064306532": {
+      "source": "-189988294",
+      "target": "-866031189",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentSharedBuffer",
+        "targetClassName": "OtlpTraceExporter",
+        "sourceClassToken": "ObserveAgentSharedBuffer",
+        "targetClassToken": "OtlpTraceExporter",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "1064306532"
+    },
+    "1073450448": {
+      "source": "1996212872",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OutgoingObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "OutgoingObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "1073450448"
+    },
+    "1085417391": {
+      "source": "420103877",
+      "target": "-87385215",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "ModuleRef",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "ModuleRef",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 5,
+        "injectionType": "constructor",
+        "internal": true
+      },
+      "id": "1085417391"
+    },
+    "1164841456": {
+      "source": "211246865",
+      "target": "-438112115",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObjectivesRegistry",
+        "targetClassName": "MetadataScanner",
+        "sourceClassToken": "ObjectivesRegistry",
+        "targetClassToken": "MetadataScanner",
+        "targetModuleName": "DiscoveryModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "1164841456"
+    },
+    "1210370505": {
+      "source": "-866031189",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OtlpTraceExporter",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "OtlpTraceExporter",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "1210370505"
+    },
+    "1213711158": {
+      "source": "1180385188",
+      "target": "-326832201",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "HttpObserveAgentService",
+        "targetClassName": "HttpAdapterHost",
+        "sourceClassToken": "HttpObserveAgentService",
+        "targetClassToken": "HttpAdapterHost",
+        "targetModuleName": "InternalCoreModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor",
+        "internal": true
+      },
+      "id": "1213711158"
+    },
+    "1269871081": {
+      "source": "-863373952",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "TracerService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "TracerService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "1269871081"
+    },
+    "1271731105": {
+      "source": "420103877",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "1271731105"
+    },
+    "1321246066": {
+      "source": "596265659",
+      "target": "555176277",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "ObserveModule",
+        "targetModuleName": "InternalCoreModule"
+      },
+      "id": "1321246066"
+    },
+    "1323444311": {
+      "source": "-863373952",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "TracerService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "TracerService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "1323444311"
+    },
+    "1333345650": {
+      "source": "1471528371",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ScheduleObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "ScheduleObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "1333345650"
+    },
+    "1449074631": {
+      "source": "266839889",
+      "target": "-2103415210",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "TypeOrmCoreModule",
+        "sourceClassName": "EntityManager",
+        "targetClassName": "DataSource",
+        "sourceClassToken": "EntityManager",
+        "targetClassToken": "DataSource",
+        "targetModuleName": "TypeOrmCoreModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "1449074631"
+    },
+    "1454288893": {
+      "source": "-2135742481",
+      "target": "-1026304274",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "TypeOrmModule",
+        "targetModuleName": "TypeOrmCoreModule"
+      },
+      "id": "1454288893"
+    },
+    "1583342030": {
+      "source": "596265659",
+      "target": "-643397745",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "ObserveModule",
+        "targetModuleName": "DiscoveryModule"
+      },
+      "id": "1583342030"
+    },
+    "1584898168": {
+      "source": "-2025161224",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "WsObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "WsObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "1584898168"
+    },
+    "1635338963": {
+      "source": "-2135742481",
+      "target": "555176277",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "TypeOrmModule",
+        "targetModuleName": "InternalCoreModule"
+      },
+      "id": "1635338963"
+    },
+    "2072832432": {
+      "source": "-906145248",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "NodeRuntimeMetricsService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "NodeRuntimeMetricsService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "2072832432"
+    },
+    "2088415073": {
+      "source": "-1757291264",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveModule",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "ObserveModule",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "2088415073"
+    },
+    "2110358196": {
+      "source": "-487083848",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "LoggerPatcherService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "LoggerPatcherService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "2110358196"
+    },
+    "-835133231": {
+      "source": "-2113385034",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "TraceSamplerService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "TraceSamplerService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-835133231"
+    },
+    "-819848044": {
+      "source": "731684192",
+      "target": "-1464343973",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "TypeOrmCoreModule",
+        "sourceClassName": "TypeOrmCoreModule",
+        "targetClassName": "TypeOrmDataSourceName",
+        "sourceClassToken": "TypeOrmCoreModule",
+        "targetClassToken": "TypeOrmDataSourceName",
+        "targetModuleName": "TypeOrmCoreModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-819848044"
+    },
+    "-1463782886": {
+      "source": "731684192",
+      "target": "1817334964",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "TypeOrmCoreModule",
+        "sourceClassName": "TypeOrmCoreModule",
+        "targetClassName": "ModuleRef",
+        "sourceClassToken": "TypeOrmCoreModule",
+        "targetClassToken": "ModuleRef",
+        "targetModuleName": "TypeOrmCoreModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor",
+        "internal": true
+      },
+      "id": "-1463782886"
+    },
+    "-1047251261": {
+      "source": "-622722911",
+      "target": "-2103415210",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "IdentityModule",
+        "sourceClassName": "IdentityService",
+        "targetClassName": "DataSource",
+        "sourceClassToken": "IdentityService",
+        "targetClassToken": "DataSource",
+        "targetModuleName": "TypeOrmCoreModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-1047251261"
+    },
+    "-300883555": {
+      "source": "-1757291264",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveModule",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "ObserveModule",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "-300883555"
+    },
+    "-221187751": {
+      "source": "400681591",
+      "target": "-26938366",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "DiscoveryModule",
+        "sourceClassName": "DiscoveryService",
+        "targetClassName": "ModulesContainer",
+        "sourceClassToken": "DiscoveryService",
+        "targetClassToken": "ModulesContainer",
+        "targetModuleName": "InternalCoreModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor",
+        "internal": true
+      },
+      "id": "-221187751"
+    },
+    "-411305652": {
+      "source": "-866031189",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OtlpTraceExporter",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "OtlpTraceExporter",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-411305652"
+    },
+    "-1024145011": {
+      "source": "-866031189",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OtlpTraceExporter",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "OtlpTraceExporter",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-1024145011"
+    },
+    "-1525057354": {
+      "source": "211246865",
+      "target": "400681591",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObjectivesRegistry",
+        "targetClassName": "DiscoveryService",
+        "sourceClassToken": "ObjectivesRegistry",
+        "targetClassToken": "DiscoveryService",
+        "targetModuleName": "DiscoveryModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-1525057354"
+    },
+    "-921526413": {
+      "source": "-189988294",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentSharedBuffer",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "ObserveAgentSharedBuffer",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-921526413"
+    },
+    "-1479210153": {
+      "source": "-189988294",
+      "target": "211246865",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentSharedBuffer",
+        "targetClassName": "ObjectivesRegistry",
+        "sourceClassToken": "ObserveAgentSharedBuffer",
+        "targetClassToken": "ObjectivesRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-1479210153"
+    },
+    "-2040119062": {
+      "source": "-1725076860",
+      "target": "-622722911",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "IdentityModule",
+        "sourceClassName": "IdentityController",
+        "targetClassName": "IdentityService",
+        "sourceClassToken": "IdentityController",
+        "targetClassToken": "IdentityService",
+        "targetModuleName": "IdentityModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-2040119062"
+    },
+    "-610114557": {
+      "source": "-1991405329",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OpenTelemetryInteropGate",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "OpenTelemetryInteropGate",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-610114557"
+    },
+    "-372850915": {
+      "source": "-863373952",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "TracerService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "TracerService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-372850915"
+    },
+    "-2010227366": {
+      "source": "-863373952",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "TracerService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "TracerService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "-2010227366"
+    },
+    "-1787071689": {
+      "source": "1180385188",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "HttpObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "HttpObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-1787071689"
+    },
+    "-1671941332": {
+      "source": "1180385188",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "HttpObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "HttpObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "-1671941332"
+    },
+    "-553450371": {
+      "source": "1180385188",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "HttpObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "HttpObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 4,
+        "injectionType": "constructor"
+      },
+      "id": "-553450371"
+    },
+    "-372099896": {
+      "source": "1180385188",
+      "target": "-2113385034",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "HttpObserveAgentService",
+        "targetClassName": "TraceSamplerService",
+        "sourceClassToken": "HttpObserveAgentService",
+        "targetClassToken": "TraceSamplerService",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 5,
+        "injectionType": "constructor"
+      },
+      "id": "-372099896"
+    },
+    "-815831938": {
+      "source": "-1823059775",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "RpcObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "RpcObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-815831938"
+    },
+    "-505307703": {
+      "source": "-1823059775",
+      "target": "-26938366",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "RpcObserveAgentService",
+        "targetClassName": "ModulesContainer",
+        "sourceClassToken": "RpcObserveAgentService",
+        "targetClassToken": "ModulesContainer",
+        "targetModuleName": "InternalCoreModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor",
+        "internal": true
+      },
+      "id": "-505307703"
+    },
+    "-248841178": {
+      "source": "-1823059775",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "RpcObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "RpcObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "-248841178"
+    },
+    "-556692015": {
+      "source": "-1823059775",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "RpcObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "RpcObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 4,
+        "injectionType": "constructor"
+      },
+      "id": "-556692015"
+    },
+    "-436618614": {
+      "source": "-1823059775",
+      "target": "-2113385034",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "RpcObserveAgentService",
+        "targetClassName": "TraceSamplerService",
+        "sourceClassToken": "RpcObserveAgentService",
+        "targetClassToken": "TraceSamplerService",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 5,
+        "injectionType": "constructor"
+      },
+      "id": "-436618614"
+    },
+    "-1522808702": {
+      "source": "420103877",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-1522808702"
+    },
+    "-12943946": {
+      "source": "420103877",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-12943946"
+    },
+    "-1516380377": {
+      "source": "420103877",
+      "target": "400681591",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "DiscoveryService",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "DiscoveryService",
+        "targetModuleName": "DiscoveryModule",
+        "keyOrIndex": 6,
+        "injectionType": "constructor"
+      },
+      "id": "-1516380377"
+    },
+    "-1975962551": {
+      "source": "420103877",
+      "target": "-438112115",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "GraphQLObserveAgentService",
+        "targetClassName": "MetadataScanner",
+        "sourceClassToken": "GraphQLObserveAgentService",
+        "targetClassToken": "MetadataScanner",
+        "targetModuleName": "DiscoveryModule",
+        "keyOrIndex": 7,
+        "injectionType": "constructor"
+      },
+      "id": "-1975962551"
+    },
+    "-85379808": {
+      "source": "-1814805087",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentWorker",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "ObserveAgentWorker",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-85379808"
+    },
+    "-986940275": {
+      "source": "-1814805087",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ObserveAgentWorker",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "ObserveAgentWorker",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-986940275"
+    },
+    "-168421128": {
+      "source": "-1519852390",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "StdoutForwarderService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "StdoutForwarderService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-168421128"
+    },
+    "-818756979": {
+      "source": "-1519852390",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "StdoutForwarderService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "StdoutForwarderService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-818756979"
+    },
+    "-1312650735": {
+      "source": "-1519852390",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "StdoutForwarderService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "StdoutForwarderService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "-1312650735"
+    },
+    "-152441268": {
+      "source": "-1145468947",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "QueueObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "QueueObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-152441268"
+    },
+    "-1417833481": {
+      "source": "-1145468947",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "QueueObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "QueueObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "-1417833481"
+    },
+    "-1845366915": {
+      "source": "324770863",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "BullObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "BullObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 0,
+        "injectionType": "constructor"
+      },
+      "id": "-1845366915"
+    },
+    "-1278568461": {
+      "source": "324770863",
+      "target": "-1319253764",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "BullObserveAgentService",
+        "targetClassName": "AsyncLocalStorage",
+        "sourceClassToken": "BullObserveAgentService",
+        "targetClassToken": "AsyncLocalStorage",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "-1278568461"
+    },
+    "-1468484315": {
+      "source": "1471528371",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ScheduleObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "ScheduleObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-1468484315"
+    },
+    "-265338458": {
+      "source": "1471528371",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "ScheduleObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "ScheduleObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "-265338458"
+    },
+    "-1020610967": {
+      "source": "-2025161224",
+      "target": "2131668013",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "WsObserveAgentService",
+        "targetClassName": "OBSERVE_OPTIONS",
+        "sourceClassToken": "WsObserveAgentService",
+        "targetClassToken": "OBSERVE_OPTIONS",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 1,
+        "injectionType": "constructor"
+      },
+      "id": "-1020610967"
+    },
+    "-476575190": {
+      "source": "-2025161224",
+      "target": "-611947571",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "WsObserveAgentService",
+        "targetClassName": "OperationTraceRegistry",
+        "sourceClassToken": "WsObserveAgentService",
+        "targetClassToken": "OperationTraceRegistry",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 2,
+        "injectionType": "constructor"
+      },
+      "id": "-476575190"
+    },
+    "-1294822931": {
+      "source": "-2025161224",
+      "target": "-2113385034",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "WsObserveAgentService",
+        "targetClassName": "TraceSamplerService",
+        "sourceClassToken": "WsObserveAgentService",
+        "targetClassToken": "TraceSamplerService",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "-1294822931"
+    },
+    "-1699813556": {
+      "source": "1996212872",
+      "target": "-189988294",
+      "metadata": {
+        "type": "class-to-class",
+        "sourceModuleName": "ObserveModule",
+        "sourceClassName": "OutgoingObserveAgentService",
+        "targetClassName": "ObserveAgentSharedBuffer",
+        "sourceClassToken": "OutgoingObserveAgentService",
+        "targetClassToken": "ObserveAgentSharedBuffer",
+        "targetModuleName": "ObserveModule",
+        "keyOrIndex": 3,
+        "injectionType": "constructor"
+      },
+      "id": "-1699813556"
+    },
+    "-1319876732": {
+      "source": "89215767",
+      "target": "596265659",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "IdentityModule",
+        "targetModuleName": "ObserveModule"
+      },
+      "id": "-1319876732"
+    },
+    "-215135532": {
+      "source": "89215767",
+      "target": "555176277",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "IdentityModule",
+        "targetModuleName": "InternalCoreModule"
+      },
+      "id": "-215135532"
+    },
+    "-1777027914": {
+      "source": "-643397745",
+      "target": "-1026304274",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "DiscoveryModule",
+        "targetModuleName": "TypeOrmCoreModule"
+      },
+      "id": "-1777027914"
+    },
+    "-1045395683": {
+      "source": "-2135742481",
+      "target": "596265659",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "TypeOrmModule",
+        "targetModuleName": "ObserveModule"
+      },
+      "id": "-1045395683"
+    },
+    "-485008942": {
+      "source": "-1026304274",
+      "target": "555176277",
+      "metadata": {
+        "type": "module-to-module",
+        "sourceModuleName": "TypeOrmCoreModule",
+        "targetModuleName": "InternalCoreModule"
+      },
+      "id": "-485008942"
+    }
+  },
+  "entrypoints": {},
+  "extras": {
+    "orphanedEnhancers": [],
+    "attachedEnhancers": []
+  },
+  "status": "complete"
+}

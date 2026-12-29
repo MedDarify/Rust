@@ -1,0 +1,94 @@
+syntax = "proto3";
+package suture;
+option java_package = "app.suture.proto";
+option java_multiple_files = true;
+import "suture/common.proto";
+
+// Clinics, rooms, staff and the calendar.
+service Schedule {
+  rpc ListClinics(Empty) returns (Clinics);
+  rpc GetClinic(Find) returns (ClinicFile);
+  rpc SaveClinic(Clinic) returns (Clinic);
+  rpc AddClosedDay(ClosedDay) returns (Empty);
+  rpc RemoveClosedDay(Id) returns (Empty);
+  rpc GetCalendar(Find) returns (Calendar);
+  rpc GetMonth(Find) returns (Month);
+  rpc GetAppointment(Id) returns (Appointment);
+  rpc ListForPatient(Id) returns (Calendar);
+  rpc FindSlots(SlotRequest) returns (Slots);
+  rpc Book(BookRequest) returns (Appointment);
+  rpc Move(MoveRequest) returns (Appointment);
+  rpc SetStatus(StatusChange) returns (Appointment);
+  rpc ListWaiting(Find) returns (Waiting);
+  rpc AddWaiting(WaitingRow) returns (WaitingRow);
+  rpc DropWaiting(Id) returns (Empty);
+  rpc ListStaff(Find) returns (StaffList);
+  rpc GetStaff(Id) returns (StaffFile);
+  rpc SaveStaff(StaffMember) returns (StaffMember);
+  rpc GetWeek(Find) returns (Week);
+  rpc SaveShift(Shift) returns (Shift);
+  rpc DropShift(Id) returns (Empty);
+  rpc PublishWeek(Find) returns (Published);
+  rpc ListTimeOff(Find) returns (TimeOffList);
+  rpc AskTimeOff(TimeOff) returns (TimeOff);
+  rpc DecideTimeOff(Decision) returns (Empty);
+  rpc GetFlow(Find) returns (Flow);
+  rpc GetPulse(Find) returns (Pulse);
+  rpc GetLoad(Find) returns (Load);
+  rpc FillDay(FillRequest) returns (FillPlan);
+}
+
+message Clinic {
+  string id = 1; string name = 2; string address = 3; string phone = 4; int32 opens = 5; int32 closes = 6; string slug = 7;
+}
+message Clinics { repeated Clinic clinics = 1; }
+message ClosedDay { string id = 1; string clinic_id = 2; string day = 3; string reason = 4; }
+message Room { string id = 1; string clinic_id = 2; string name = 3; string kind = 4; string state = 5; string patient_name = 6; string staff_name = 7; string since = 8; string appointment_id = 9; }
+message ClinicFile {
+  Clinic clinic = 1; repeated Room rooms = 2; repeated ClosedDay closed = 3; repeated Appointment queue = 4; repeated StaffDay staff = 5;
+  ClinicNumbers now = 6; ClinicNumbers before = 7; repeated Slice hours = 8;
+}
+message ClinicNumbers { string clinic_id = 1; int32 booked = 2; int32 seen = 3; int32 no_shows = 4; int32 cancelled = 5; int32 left_early = 6; double wait = 7; double on_time = 8; double room_use = 9; int32 providers = 10; }
+message Appointment {
+  string id = 1; string patient_id = 2; string patient_name = 3; string patient_phone = 4; string staff_id = 5; string staff_name = 6;
+  string clinic_id = 7; string clinic_name = 8; string starts_at = 9; int32 minutes = 10; string kind = 11; string reason = 12;
+  string status = 13; string source = 14; string arrived_at = 15; string roomed_at = 16; string finished_at = 17; string room = 18; string note = 19; int32 version = 20;
+}
+message StaffDay { string id = 1; string name = 2; string title = 3; string clinic_id = 4; int32 from = 5; int32 to = 6; int32 late = 7; int32 booked = 8; int32 done = 9; bool off = 10; }
+message Calendar { repeated Appointment appointments = 1; repeated StaffDay staff = 2; repeated ClosedDay closed = 3; }
+message Day { string day = 1; int32 booked = 2; int32 capacity = 3; bool closed = 4; int32 no_shows = 5; }
+message Month { repeated Day days = 1; }
+message SlotRequest { string clinic_id = 1; string staff_id = 2; string from = 3; int32 minutes = 4; string appointment_id = 5; }
+message Slot { string staff_id = 1; string staff_name = 2; string starts_at = 3; }
+message Slots { repeated Slot slots = 1; string day = 2; string next_day = 3; }
+message BookRequest {
+  string patient_id = 1; string patient_name = 2; string patient_phone = 3; string staff_id = 4; string clinic_id = 5; string starts_at = 6; int32 minutes = 7;
+  string kind = 8; string reason = 9; string source = 10; string waiting_id = 11;
+}
+message MoveRequest { string id = 1; string staff_id = 2; string starts_at = 3; int32 version = 4; }
+message StatusChange { string id = 1; string status = 2; string reason = 3; }
+message WaitingRow { string id = 1; string patient_id = 2; string patient_name = 3; string patient_phone = 4; string clinic_id = 5; string kind = 6; string wants = 7; string since = 8; int32 minutes = 9; }
+message Waiting { repeated WaitingRow rows = 1; }
+message StaffMember {
+  string id = 1; string name = 2; string role = 3; string title = 4; string clinic_id = 5; string email = 6; string phone = 7;
+  string licence_no = 8; string licence_until = 9; string starts_on = 10; bool active = 11; int32 visits = 12; double on_time = 13; double hours = 14;
+}
+message StaffList { repeated StaffMember rows = 1; int32 licences_soon = 2; int32 off_today = 3; int32 open_shifts = 4; }
+message StaffFile { StaffMember member = 1; repeated Shift shifts = 2; repeated TimeOff time_off = 3; repeated Slice visits = 4; repeated Slice kinds = 5; double wait = 6; double no_show = 7; }
+message Shift { string id = 1; string staff_id = 2; string staff_name = 3; string clinic_id = 4; string day = 5; int32 from = 6; int32 to = 7; string role = 8; bool published = 9; string clash = 10; }
+message Week { repeated Shift shifts = 1; repeated StaffMember staff = 2; repeated TimeOff off = 3; int32 changes = 4; repeated ClosedDay closed = 5; }
+message Published { int32 count = 1; }
+message TimeOff { string id = 1; string staff_id = 2; string staff_name = 3; string from = 4; string to = 5; string reason = 6; string status = 7; string decided_by = 8; string clinic_id = 9; int32 booked = 10; string title = 11; }
+message TimeOffList { repeated TimeOff rows = 1; }
+message Decision { string id = 1; bool yes = 2; }
+message Flow {
+  int32 booked = 1; repeated Slice sources = 2; int32 arrived = 3; int32 no_show = 4; int32 cancelled = 5; int32 seen = 6; int32 left_early = 7;
+  repeated Slice kinds = 8; int32 follow_up = 9; double days_ahead = 10; double wait = 11; double minutes = 12; int32 booked_again = 13;
+}
+message HeatCell { int32 weekday = 1; int32 hour = 2; double wait = 3; int32 visits = 4; }
+message Pulse { repeated ClinicNumbers clinics = 1; repeated ClinicNumbers before = 2; repeated HeatCell heat = 3; repeated Slice no_show_days = 4; repeated Slice trend = 5; int32 booked_today = 6; int32 seen_today = 7; double wait_today = 8; repeated StaffDay late = 9; }
+message LoadDay { string day = 1; string clinic_id = 2; int32 booked = 3; int32 capacity = 4; int32 usual = 5; int32 low = 6; int32 high = 7; }
+message Load { repeated LoadDay days = 1; }
+message FillRequest { string clinic_id = 1; string day = 2; bool apply = 3; repeated string waiting_ids = 4; }
+message FillPlan { repeated FillStep steps = 1; int32 open_slots = 2; int32 booked = 3; }
+message FillStep { WaitingRow who = 1; Slot slot = 2; }
