@@ -1,0 +1,43 @@
+name: four-languages
+
+# Each service gets the same: one processor and 512 MB of memory.
+x-service: &service
+  depends_on: { db: { condition: service_healthy } }
+  cpus: 1
+  mem_limit: 512m
+
+services:
+  # Four processors, so the services never wait for it. The password is only for this computer: the database has no open port.
+  db:
+    image: postgres:17-alpine
+    command: [ "postgres", "-c", "max_connections=100", "-c", "shared_buffers=512MB" ]
+    environment: { POSTGRES_PASSWORD: four }
+    volumes: [ "./db.sql:/docker-entrypoint-initdb.d/db.sql:ro" ]
+    healthcheck:
+      # Over the network, because the database only opens that door when db.sql is done.
+      test: [ "CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "postgres" ]
+      interval: 1s
+      retries: 60
+    cpus: 4
+    mem_limit: 2g
+
+  nest:
+    <<: *service
+    build: ./nest
+    environment: { DATABASE_URL: "postgres://postgres:four@db:5432/nest" }
+    ports: [ "127.0.0.1:5101:8080" ]
+  java:
+    <<: *service
+    build: ./java
+    environment: { DATABASE_URL: "jdbc:postgresql://db:5432/java?user=postgres&password=four" }
+    ports: [ "127.0.0.1:5102:8080" ]
+  go:
+    <<: *service
+    build: ./go
+    environment: { DATABASE_URL: "postgres://postgres:four@db:5432/go?sslmode=disable" }
+    ports: [ "127.0.0.1:5103:8080" ]
+  rust:
+    <<: *service
+    build: ./rust
+    environment: { DATABASE_URL: "postgres://postgres:four@db:5432/rust" }
+    ports: [ "127.0.0.1:5104:8080" ]

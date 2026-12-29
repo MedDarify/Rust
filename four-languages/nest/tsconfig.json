@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "nodenext", "moduleResolution": "nodenext", "target": "ES2024",
+    "rootDir": "./src", "outDir": "./dist", "esModuleInterop": true,
+    "emitDecoratorMetadata": true, "experimentalDecorators": true,
+    "skipLibCheck": true, "strict": true, "strictPropertyInitialization": false, "types": ["node"]
+  },
+  "include": ["src"]
+}
